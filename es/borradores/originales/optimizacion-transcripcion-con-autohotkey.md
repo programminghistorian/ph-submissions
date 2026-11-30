@@ -7,8 +7,8 @@ date: YYYY-MM-DD
 authors:
 - Miguel Antonio Di Novella
 reviewers:
-- Forename Surname
-- Forename Surname
+- Alexandra Wingate
+- Inmaculada Asensio
 editors:
 - Nicolás Vaughan
 review-ticket: https://github.com/programminghistorian/ph-submissions/issues/707
@@ -26,11 +26,11 @@ doi: XX.XXXXX/phen0000
 
 Esta lección[^1] se integra en una serie de recursos didácticos de _Programming Historian_ dedicados al empleo de las recomendaciones de la Text Encoding Initiative (en adelante, TEI), basadas en XML, para la edición digital de textos. En ellos se abordan cuestiones como la estructura básica de un documento o las formas más adecuadas de organizarlo para obtener mejores resultados en su posterior consulta, tratamiento y publicación. Sin embargo, hay un aspecto importante que todavía no ha sido tratado con la profundidad que merece: el proceso mismo de transcripción de un texto.
 
-Aunque las herramientas de reconocimiento óptico de caracteres ([OCR](https://es.wikipedia.org/wiki/Reconocimiento_%C3%B3ptico_de_caracteres), por sus siglas en inglés) son cada vez más eficaces y el desarrollo de sistemas de reconocimiento de texto manuscrito ([HTR](https://es.wikipedia.org/wiki/Reconocimiento_de_escritura), por sus siglas en inglés) permite transcribir semiautomáticamente buena parte de las escrituras históricas, quienes trabajamos con documentos escritos en [letra cortesana o procesal](https://es.wikipedia.org/wiki/Escritura_espa%C3%B1ola_en_el_siglo_XV#Escritura_cortesana_del_siglo_XV) todavía no podemos confiar plenamente en estos mecanismos[^2]. De ahí que, en muchos casos, el proceso de transcripción siga siendo total o parcialmente manual.
+Aunque las herramientas de reconocimiento óptico de caracteres ([OCR](https://perma.cc/V5ZP-F2NC), por sus siglas en inglés) son cada vez más eficaces y el desarrollo de sistemas de reconocimiento de texto manuscrito ([HTR](https://perma.cc/RM6T-YNVA), por sus siglas en inglés) permite transcribir semiautomáticamente buena parte de las escrituras históricas, quienes trabajamos con documentos escritos en [letra cortesana o procesal](https://perma.cc/34L3-XVFT) todavía no podemos confiar plenamente en estos mecanismos[^2]. De ahí que, en muchos casos, el proceso de transcripción siga siendo total o parcialmente manual.
 
 Por ello, esta lección pretende ser útil si quieres optimizar tu flujo de transcripción manual o etiquetar un texto procedente de OCR, HTR o, en general, de una transcripción previa a la que todavía no hayas aplicado ningún marcado TEI.
 
-Ahora bien, ¿cómo puede un [_script_](https://es.wikipedia.org/wiki/Script) ayudarnos en nuestras tareas de humanidades digitales? Eso es lo que aprenderás en esta lección con la ayuda de AutoHotkey (en adelante, AHK), un lenguaje de programación para Windows gratuito, de código abierto y orientado a la automatización de tareas y a la creación de [macros](https://es.wikipedia.org/wiki/Macro). Partiendo de ejemplos sencillos, aprenderás a crear un script de AHK para insertar etiquetas TEI, expandir abreviaturas frecuentes y probar el flujo de transcripción en una interfaz de usuario mínima.
+Ahora bien, ¿cómo puede un [_script_](https://perma.cc/9WJ2-KHGT) ayudarnos en nuestras tareas de humanidades digitales? Eso es lo que aprenderás en esta lección con la ayuda de AutoHotkey (en adelante, AHK), un lenguaje de programación para Windows gratuito, de código abierto y orientado a la automatización de tareas y a la creación de [macros](https://perma.cc/PG7M-38RS). Partiendo de ejemplos sencillos, aprenderás a crear un script de AHK para insertar etiquetas TEI, expandir abreviaturas frecuentes y probar el flujo de transcripción en una interfaz de usuario mínima.
 
 Esta herramienta cuenta con antecedentes en el ámbito de la traducción[^3], y nuestra propuesta pretende ser una solución inspirada en los principios de la computación mínima (_minimal computing_)[^4].
 
@@ -46,13 +46,13 @@ Una vez finalizada la lección, esperamos que puedas:
 
 ## ¿Qué debes saber?
 
-Al tratarse de una lección centrada en la edición de textos con TEI, te recomendamos que antes hayas leído las dos lecciones de Nicolás Vaughan, tituladas _Introducción a la codificación de textos en TEI_([parte 1](https://programminghistorian.org/es/lecciones/introduccion-a-tei-1) y [parte 2](https://programminghistorian.org/es/lecciones/introduccion-a-tei-2)), y la guía de Susanna Allés-Torrent, titulada [_Introducción a la Text Encoding Initiative_](https://tthub.io/aprende/tutorial/introduccion-text-encoding-initiative). Si después quieres visualizar tus resultados _online_, también puedes consultar la lección de Gabriel Calarco y Gimena del Río Riande sobre [CETEIcean](https://programminghistorian.org/es/lecciones/publicar-archivos-tei-ceteicean).
+Al tratarse de una lección centrada en la edición de textos con TEI, te recomendamos que antes hayas leído las dos lecciones de Nicolás Vaughan, tituladas _Introducción a la codificación de textos en TEI_([parte 1](/es/lecciones/introduccion-a-tei-1) y [parte 2](/es/lecciones/introduccion-a-tei-2)), y la guía de Susanna Allés-Torrent, titulada [_Introducción a la Text Encoding Initiative_](https://perma.cc/8N9R-67H7). Si después quieres visualizar tus resultados _online_, también puedes consultar la lección de Gabriel Calarco y Gimena del Río Riande sobre [CETEIcean](/es/lecciones/publicar-archivos-tei-ceteicean).
 
-En particular, para la sección dedicada a las funciones, conviene que tengas algunas nociones básicas de programación. No necesitas experiencia avanzada: los fragmentos de código estarán acompañados de una explicación paso a paso. Sin embargo, te resultará útil entender qué es una función y cómo operan estructuras condicionales como `if`, puesto que AHK comparte algunos principios con otros lenguajes de programación como Python o R. Para reforzar estos conceptos, te recomendamos consultar las lecciones de William J. Turkel y Adam Crymble, [Reutilización de código y modularidad en Python](https://programminghistorian.org/es/lecciones/reutilizacion-de-codigo-y-modularidad) y [De HTML a lista de palabras (parte 2)](https://programminghistorian.org/es/lecciones/de-html-a-lista-de-palabras-2).
+En particular, para la sección dedicada a las funciones, conviene que tengas algunas nociones básicas de programación. No necesitas experiencia avanzada: los fragmentos de código estarán acompañados de una explicación paso a paso. Sin embargo, te resultará útil entender qué es una función y cómo operan estructuras condicionales como `if`, puesto que AHK comparte algunos principios con otros lenguajes de programación como Python o R. Para reforzar estos conceptos, te recomendamos consultar las lecciones de William J. Turkel y Adam Crymble, [Reutilización de código y modularidad en Python](/es/lecciones/reutilizacion-de-codigo-y-modularidad) y [De HTML a lista de palabras (parte 2)](/es/lecciones/de-html-a-lista-de-palabras-2).
 
 ## ¿Qué necesitas?
 
-El primer requisito es disponer de un computador con Windows. Aunque AHK es gratuito y de código abierto, su dependencia de este sistema operativo limita el alcance de la lección y excluye a quienes trabajan exclusivamente en otros sistemas. Sin embargo, hemos elegido esta herramienta porque permite automatizar tareas mediante scripts breves, sin necesidad de instalar entornos de programación complejos ni disponer de conocimientos avanzados. De este modo, ofrece a una amplia audiencia de humanidades digitales una vía accesible de entrada a la automatización, ya que Windows es el [sistema operativo para computadores de escritorio y portátiles más utilizado en el mundo](https://en.wikipedia.org/wiki/Usage_share_of_operating_systems#Desktop_and_laptop_computers)[^5].
+El primer requisito es disponer de un computador con Windows. Aunque AHK es gratuito y de código abierto, su dependencia de este sistema operativo limita el alcance de la lección y excluye a quienes trabajan exclusivamente en otros sistemas. Sin embargo, hemos elegido esta herramienta porque permite automatizar tareas mediante scripts breves, sin necesidad de instalar entornos de programación complejos ni disponer de conocimientos avanzados. De este modo, ofrece a una amplia audiencia de humanidades digitales una vía accesible de entrada a la automatización, ya que Windows es el [sistema operativo para computadores de escritorio y portátiles más utilizado en el mundo](https://perma.cc/4FAN-UFWU)[^5].
 
 Además de AHK, necesitarás contar con un editor de texto plano. Aunque podrías utilizar el Bloc de notas de Windows, conviene trabajar con un editor que cuente con funcionalidades avanzadas, como [Notepad++](https://notepad-plus-plus.org/) o [Visual Studio Code](https://code.visualstudio.com/), ya que facilitará la lectura y edición del código de tu script.
 
@@ -66,7 +66,7 @@ Algunos antivirus pueden identificar AHK o los scripts que hayas creado con esta
 
 ## ¿Qué son las 'hotkeys' y 'hotstrings'? Aprende con tu primer script
 
-Buena parte de lo que encontrarás en esta sección se basa en la [explicación introductoria de tidbit](https://www.autohotkey.com/docs/v2/Tutorial.htm), aunque aquí ajustaremos sus indicaciones al objetivo de esta lección. Te recomendamos consultarla no solo para resolver dudas, sino también para ampliar tus conocimientos y aprovechar al máximo las posibilidades de AHK.
+Buena parte de lo que encontrarás en esta sección se basa en la [explicación introductoria de tidbit](https://perma.cc/8GN2-TTZH), aunque aquí ajustaremos sus indicaciones al objetivo de esta lección. Te recomendamos consultarla no solo para resolver dudas, sino también para ampliar tus conocimientos y aprovechar al máximo las posibilidades de AHK.
 
 Lo primero que haremos será crear una carpeta en Windows, que llamaremos `ahk_scripts`. Puedes elegir la ubicación que prefieras. Una vez hecho esto, puedes crear tu script de dos formas:
 
@@ -91,7 +91,7 @@ Antes de ver cómo configurar una 'hotkey', conviene que conozcas cómo se repre
 | `Ctrl` | `^` (acento circunflejo) |
 | `Shift` | `+` (signo de suma) |
 
-Puedes consultar el resto de combinaciones posibles en la [documentación de AutoHotkey](https://www.autohotkey.com/docs/v2/Hotkeys.htm).
+Puedes consultar el resto de combinaciones posibles en la [documentación de AutoHotkey](https://perma.cc/6BDV-7S92).
 
 De igual manera, como ocurre en otros lenguajes de programación, AHK cuenta con funciones que permiten ejecutar distintas acciones. Por ahora, nos centraremos en dos funciones que usaremos en los primeros ejemplos:
 
@@ -106,11 +106,13 @@ De aquí en adelante usaremos `SendText`, una variante de `Send` destinada a env
 
 Asimismo, debes conocer una parte esencial de la sintaxis de AHK: los dobles dos puntos (`::`). En una 'hotkey', lo situado a la izquierda de los dobles dos puntos indica la combinación de teclas que debes pulsar. Lo situado a la derecha, o dentro del bloque delimitado por llaves (`{}`), indica la acción que se ejecutará.
 
-Dicho esto, creemos nuestra primera 'hotkey'. Para ello, abre el archivo que acabas de crear y escribe la siguiente línea. Con `Ctrl + Alt + H`, escribiremos en la ventana activa nuestro “Hola, mundo”:
+Dicho esto, creemos nuestra primera 'hotkey'. Para ello, abre el archivo que acabas de crear y escribe la siguiente línea. Con `Ctrl + Alt + H`, escribiremos en la ventana activa nuestro 'Hola, mundo':
+
 ```ahk
 ^!h::SendText "Hola, mundo"
 ```
 También puedes escribir la misma instrucción entre llaves, en forma de bloque:
+
 ```ahk
 ^!h::
 {
@@ -119,9 +121,9 @@ También puedes escribir la misma instrucción entre llaves, en forma de bloque:
 ```
 Recuerda: no uses ambas formas en el mismo script, solo una de ellas. Guárdalo y ejecútalo como lo harías con cualquier otro archivo asociado a un programa en Windows. En caso de que la extensión `.ahk` no estuviese asociada automáticamente con AHK, deberás seleccionar AutoHotkey en el listado de opciones que te ofrecerá Windows para abrir el archivo. Después, abre cualquier campo de texto y presiona _Ctrl + Alt + H_: ¡es tu primera 'hotkey' en funcionamiento!
 
-A partir de este punto, utilizaremos como ejemplo guía un fragmento de texto propuesto por Nicolás Vaughan en la parte 1 de su lección _Introducción a la codificación de textos en TEI_:
+A partir de este punto, utilizaremos como ejemplo guía un fragmento de texto propuesto por Nicolás Vaughan en la parte 1 de su lección [Introducción a la codificación de textos en TEI](/es/lecciones/introduccion-a-tei-1):
 
-> Hay muchas formas de codificar un texto. Por ejemplo, podemos encerrar entre asteriscos simples los nombres propios de personas: \*Simón Bolívar\*, \*Soledad Acosta\*, etc. Y entre asteriscos dobles los de lugares: \*\*Bogotá\*\*, \*\*Framingham\*\*, etc. Podemos también usar guiones bajos para indicar los nombres de obras y de libros: \_La divina comedia_\, \_Cien años de soledad_\, etc. Estos signos sirven para etiquetar o marcar el texto que encierran, para así identificar en el texto un determinado contenido. Como es fácil de imaginar, las posibilidades de codificación son casi infinitas.
+> Hay muchas formas de codificar un texto. Por ejemplo, podemos encerrar entre asteriscos simples los nombres propios de personas: 'Simón Bolívar', 'Soledad Acosta', etc. Y entre asteriscos dobles los de lugares: 'Bogotá', 'Framingham', etc. Podemos también usar guiones bajos para indicar los nombres de obras y de libros: 'La divina comedia', 'Cien años de soledad', etc. Estos signos sirven para etiquetar o marcar el texto que encierran, para así identificar en el texto un determinado contenido. Como es fácil de imaginar, las posibilidades de codificación son casi infinitas.
 
 A medida que avancemos, tomaremos fragmentos de este texto para ver cómo AHK nos puede ayudar en el proceso de marcado y automatización.
 
@@ -130,10 +132,12 @@ Hagamos ahora algo más específico para un flujo de trabajo orientado a la edic
 > `<gap>` (gap) indica un punto donde algún material ha sido omitido en una transcripción, bien por criterios de edición descritos en el encabezado TEI, bien como parte de una práctica habitual, o bien porque el material es ilegible o incomprensible [^7].
 
 Normalmente, este elemento puede contener atributos como `reason` o `agent`. Para este ejemplo, asumiremos que en nuestra edición solo nos interesa marcar, dentro de `<gap>`, el motivo del vacío:
+
 ```ahk
 !g::SendText '<gap reason=""/>'
 ```
 En este caso, `Alt + G` insertará lo siguiente:
+
 ```xml
 <gap reason=""/>
 ```
@@ -142,10 +146,12 @@ Por otro lado, el elemento `<supplied>` se define como sigue:
 > `<supplied>` (supplied) indica fragmentos de texto añadidos por el transcriptor o por el revisor en el lugar donde el original es ilegible porque presenta daños físicos, lagunas o por otros motivos [^8].
 
 Nuevamente, incluiremos solo el atributo `reason`:
+
 ```ahk
 !s::SendText '<supplied reason=""></supplied>'
 ```
 Como ves, el procedimiento es sencillo, aunque sería mucho más cómodo que el cursor se colocara directamente donde vamos a escribir. Para ello, podemos combinar dos instrucciones, una con `SendText` y la otra con `Send`: la primera inserta el texto literal, mientras que la segunda permite indicar que el cursor debe moverse tantas veces como queramos. En este caso, lo desplazamos hacia la izquierda, de manera que quede dentro del entrecomillado del atributo `reason`:
+
 ```ahk
 !s::
 {
@@ -153,6 +159,7 @@ Como ves, el procedimiento es sencillo, aunque sería mucho más cómodo que el 
     Send "{Left 13}"
 }
 ```
+
 <div class="alert alert-warning" markdown="1">
 El valor de `{Left N}` dependerá de la etiqueta de apertura; si cambias su nombre, deberás recalcular el número de desplazamientos a la izquierda que necesites.
 </div>
@@ -160,18 +167,23 @@ El valor de `{Left N}` dependerá de la etiqueta de apertura; si cambias su nomb
 En este caso, es necesario usar llaves, ya que nuestro script combina dos acciones. No olvides que no puedes usar una misma 'hotkey' en dos ocasiones: modifica o elimina la anterior.
 
 Ahora vamos a conocer la función `Run`. Como indicamos en la tabla, esta función permite abrir programas instalados en el computador, pero también puede utilizarse para abrir enlaces web. Por ejemplo, para abrir una página web con una combinación de teclas, puedes escribir:
+
 ```ahk
 !1::Run "https://www.google.com"
 ```
+
 Para abrir un programa, debes indicar el nombre del ejecutable (`.exe`). Por ejemplo, para abrir el Bloc de notas:
+
 ```ahk
 !2::Run "notepad.exe"
 ```
+
 <div class="alert alert-warning" markdown="1">
 En el caso de programas de terceros, conviene comprobar el nombre exacto del archivo del programa en la carpeta donde fue instalado y, si es necesario, indicar la ruta completa.
 </div>
 
 Abrir un único acceso directo puede ser útil, pero la mayor utilidad de la función `Run` aparece cuando necesitas abrir varios recursos que forman parte de tu flujo de trabajo. Por ejemplo, supongamos que necesitas abrir el Portal de Archivos Españoles (PARES) para buscar documentación, el _Diccionario de abreviaturas novohispanas_ (DICABENOVO) y LibreOffice Writer para transcribir:
+
 ```ahk
 !3::
 {
@@ -186,6 +198,7 @@ Abrir un único acceso directo puede ser útil, pero la mayor utilidad de la fun
     }
 }
 ```
+
 <div class="alert alert-info" markdown="1">
 Los comentarios deben ir precedidos de un punto y coma, como en el ejemplo anterior: `; LibreOffice Writer`.
 </div>
@@ -197,13 +210,17 @@ Siempre podrás pausar o cerrar tu script desde el área de notificación de Win
 Pasemos ahora a las 'hotstrings'. A diferencia de las 'hotkeys', no se activan mediante una combinación de teclas, sino al escribir una determinada secuencia de caracteres. Su uso es más localizado, porque básicamente se emplean para expandir abreviaturas, palabras o frases frecuentes mientras escribes.
 
 La sintaxis es sencilla: entre el primer y el segundo par de dos puntos escribimos la abreviatura que queremos desarrollar y, después del segundo par, el texto que AHK debe insertar. Vamos a hacer una pequeña prueba con _Programming Historian_, que abreviaremos como `ph`:
+
 ```ahk
 ::ph::Programming Historian
 ```
+
 Escribe ahora `ph` en cualquier campo de texto y pulsa una tecla de cierre, como espacio, punto o salto de línea. Verás que AHK sustituye automáticamente la abreviatura por _Programming Historian_. Mira lo que pasa si añadimos un asterisco después de los primeros dos puntos:
+
 ```ahk
 :*:ph::Programming Historian
 ```
+
 La opción `*` hace que la 'hotstring' se active inmediatamente al completar la secuencia, sin necesidad de pulsar después un punto, un espacio, la tecla _Enter_ u otro carácter de cierre. Recuerda no dejar las dos versiones de la 'hotstring' en el script: no funcionará.
 
 Como habrás observado, puedes aplicar este procedimiento a cualquier abreviatura frecuente, histórica o no. En tareas como la transcripción manual, resulta especialmente conveniente cuando necesites expandir las que provienen de recursos como el DICABENOVO, o insertar formas ya adaptadas a las necesidades de tu corpus (tu colección de textos), incluyendo las etiquetas que quieras aplicar desde el inicio.
@@ -215,26 +232,33 @@ Recuerda que la edición en TEI admite múltiples soluciones. Por ejemplo, puede
 </div>
 
 En un texto podemos encontrar la forma abreviada _ulteriormte_. Si queremos transcribirla con la abreviatura desarrollada y marcada en TEI, podemos representarla así: `ulteriorm<ex>en</ex>te`. Para automatizar este proceso, podríamos emplear la siguiente 'hotstring':
+
 ```ahk
 :*:ulte.::ulteriorm<ex>en</ex>te
 ```
+
 En casos como este, conviene evitar secuencias de activación demasiado largas. Es preferible reducirlas al mínimo necesario y asegurarse de evitar que entren en conflicto con otras formas similares. En el DICABENOVO encontramos, por ejemplo, _ulteriormente_, _últimamente_ y _último_. Además, añadiremos _última_, con las que ampliaremos el ejemplo anterior (que no debes volver a añadir). No tienes por qué seguir exactamente esta propuesta, pero una posible solución sería la siguiente:
+
 ```ahk
 :*:ulte.::ulteriorm<ex>en</ex>te
 :*:ulti.::ultimam<ex>en</ex>te
 :*:ulto.::ult<ex>im</ex>o
 :*:ulta.::ult<ex>im</ex>a
 ```
+
 Otra posibilidad es usar como secuencia de activación la abreviatura original delimitada por caracteres especiales, como el punto y coma (te hemos dejado en el script descargable ambas opciones). Por ejemplo:
+
 ```ahk
 :*:;ulte;::ulteriorm<ex>en</ex>te
 :*:;ulti;::ultimam<ex>en</ex>te
 :*:;ulto;::ult<ex>im</ex>o
 :*:;ulta;::ult<ex>im</ex>a
 ```
+
 Ahora, ¡haz la prueba en cualquier campo de texto! Como actividad, te proponemos trabajar con una letra del DICABENOVO, la que prefieras. El objetivo es que practiques la creación de 'hotstrings' y reflexiones sobre cómo puedes adaptarlas a las necesidades de tu corpus. En el script de ejemplo que acompaña a esta lección encontrarás desarrollada la letra U.
 
 Combinando todo lo que hemos aprendido hasta ahora, podríamos crear algo similar al autocompletado que usan los entornos de programación para preetiquetar entidades como nombres, lugares o títulos de obras:
+
 ```ahk
 :*:@n::<persName></persName>{Left 11}
 :*:@p::<placeName></placeName>{Left 12}
@@ -243,7 +267,7 @@ Combinando todo lo que hemos aprendido hasta ahora, podríamos crear algo simila
 
 De este modo, puedes abrir y cerrar automáticamente una etiqueta en cualquier campo de texto y colocar el cursor dentro de ella para seguir escribiendo.
 
-También podríamos aprovechar una 'hotstring' para almacenar una plantilla básica para documentos TEI, como la propuesta por Nicolás Vaughan en [Introducción a la codificación de textos en TEI](https://programminghistorian.org/es/lecciones/introduccion-a-tei-1), y crearla desde cero en pocos segundos. Para hacerlo correctamente, conviene que antes conozcas qué son y cómo trabajan las funciones en AHK.
+También podríamos aprovechar una 'hotstring' para almacenar una plantilla básica para documentos TEI, como la propuesta por Nicolás Vaughan en [Introducción a la codificación de textos en TEI](/es/lecciones/introduccion-a-tei-1), y crearla desde cero en pocos segundos. Para hacerlo correctamente, conviene que antes conozcas qué son y cómo trabajan las funciones en AHK.
 
 ### Funciones
 
@@ -254,14 +278,17 @@ En esta lección utilizaremos funciones para automatizar tareas frecuentes de tr
 #### Limitar el funcionamiento de los atajos
 
 Vamos a seguir trabajando con el script que creamos en la sección anterior. Mantendremos `#Requires AutoHotkey v2.0` como primera línea del archivo y le añadiremos algunas líneas generales al inicio:
+
 ```ahk
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 SetTitleMatchMode "RegEx"
 ```
-La primera línea indica que el archivo requiere AHK 2. La segunda previene que se abran varias copias del mismo _script_. La tercera habilita el uso de [expresiones regulares](https://es.wikipedia.org/wiki/Expresi%C3%B3n_regular) para comprobar los nombres y títulos de las ventanas. A diferencia de las dos primeras, que son directivas, `SetTitleMatchMode` es una función, por lo que no precisa almohadilla al inicio.
+
+La primera línea indica que el archivo requiere AHK 2. La segunda previene que se abran varias copias del mismo _script_. La tercera habilita el uso de [expresiones regulares](https://perma.cc/RS4M-KET9) para comprobar los nombres y títulos de las ventanas. A diferencia de las dos primeras, que son directivas, `SetTitleMatchMode` es una función, por lo que no precisa almohadilla al inicio.
 
 Anteriormente indicamos que las 'hotkeys' podían utilizarse en cualquier campo de texto. Sin embargo, no siempre queremos que se ejecuten en todos los programas de nuestro computador. Para limitar su funcionamiento, hemos desarrollado una función que comprueba si la ventana activa corresponde a uno de los editores autorizados o a la interfaz de prueba, para que no interfieran en el resto del sistema:
+
 ```ahk
 isEditorActive() {
     return WinActive("ahk_exe soffice\.(exe|bin)")
@@ -273,6 +300,7 @@ isEditorActive() {
 
 #HotIf isEditorActive()
 ```
+
 Al habilitar las expresiones regulares en nuestro código, hemos tenido que anteponer una barra invertida a algunos caracteres especiales de los nombres de los programas, motivo por el cual el código parece más complejo de lo que es en realidad. Por otro lado, se usa la función `WinActive` para comprobar si la ventana activa corresponde a alguno de los programas o ventanas que aparecen entre paréntesis.
 
 La función `isEditorActive()` devuelve internamente un valor verdadero (que no se muestra al usuario) cuando está activa una ventana de LibreOffice Writer, Notepad++, el Bloc de notas (si usas la versión moderna, desactiva el autocorrector, ya que hemos comprobado que puede entrar en conflicto con los scripts) o la interfaz del script que crearemos más adelante (así sabe cuándo activarse y cuándo no). `#HotIf` usa el resultado como condición para activar las 'hotkeys' y 'hotstrings' que definiremos posteriormente solo cuando una de esas ventanas esté activa.
@@ -282,6 +310,7 @@ Como anteriormente hemos establecido `SetTitleMatchMode "RegEx"`, los nombres de
 `#HotIf` es una directiva dependiente de su posición en el script, lo que quiere decir que todas las 'hotkeys' y 'hotstrings' escritas después de `#HotIf isEditorActive()` estarán sometidas a esa condición. Para cerrar este bloque y recuperar el funcionamiento global, debes añadir la directiva `#HotIf` sin ninguna condición.
 
 En nuestro script, las 'hotkeys' destinadas a abrir programas o recursos web se encuentran después de la directiva `#HotIf` escrita sola, para que puedas utilizarlas cuando quieras, incluso si ninguno de los editores definidos esté activo. En el siguiente fragmento reproducimos nuevamente la 'hotkey' `!3` únicamente para mostrar su posición en el script, así como anticipamos `^!x`, que explicaremos más adelante:
+
 ```ahk
 ; |----------------------MARCADO SENCILLO A TEI-XML---------------------------|
 
@@ -304,6 +333,7 @@ En nuestro script, las 'hotkeys' destinadas a abrir programas o recursos web se 
     }
 }
 ```
+
 Como actividad exploratoria, te animamos a que muevas el `#HotIf` para ver cómo se comportan las 'hotkeys' y 'hotstrings' dentro o fuera de la condición.
 
 #### Crear un etiquetador con `tagger()`
@@ -313,6 +343,7 @@ Imagina la siguiente situación: tienes un texto parcialmente editado con TEI, p
 ##### Lo que hace `tagger()`
 
 Conozcamos primero la función en su totalidad y, posteriormente, la explicaremos en detalle:
+
 ```ahk
 tagger(openTag, closeTag) {
     releaseModifiers()
@@ -337,21 +368,27 @@ tagger(openTag, closeTag) {
     SendText(openTag . selectedText . closeTag)
 }
 ```
+
 Con esta función podemos seleccionar cualquier texto y escribir alrededor de él las etiquetas que deseemos, dependiendo de la combinación de teclas que usemos. Para ello, `tagger()` recibe dos valores: el primero es la etiqueta de apertura y el segundo la de cierre.
 
 Vamos a definir las 'hotkeys' de los etiquetadores de `<persName>`, `<placeName>` y `<title>`, de manera que podamos llamar a la función con un atajo:
+
 ```ahk
 !n::tagger("<persName>", "</persName>")
 !p::tagger("<placeName>", "</placeName>")
 !t::tagger("<title>", "</title>")
 ```
+
 Recuerda: lo que está a la izquierda de los dobles dos puntos (`::`) son las teclas que debemos pulsar. A la derecha de ellos, definimos la acción que deberá ejecutar AHK. Como puedes ver, los valores van a reemplazar los parámetros `openTag` (por `<persName>`) y `closeTag` (por `</persName>`). Por tanto, si seleccionamos un fragmento de texto, por ejemplo un nombre propio como Simón Bolívar, se convertirá en:
+
 ```xml
 <persName>Simón Bolívar</persName>
 ```
+
 ##### Cómo funciona `tagger()`
 
 Ahora bien, ¿qué hace `releaseModifiers()` en nuestro código? Se trata de una función esencial para evitar un problema frecuente en AHK: que las teclas _Ctrl_ o _Alt_ permanezcan "presionadas" después de ejecutar la 'hotkey'. Esto lo evitaremos con `releaseModifiers()`:
+
 ```ahk
 releaseModifiers() {
     ; Libera los modificadores antes de enviar otras combinaciones
@@ -360,18 +397,21 @@ releaseModifiers() {
     Send "{Alt Up}{Ctrl Up}"
 }
 ```
+
 Llamándola al inicio de nuestras funciones, primero se espera a que se suelten físicamente las teclas _Ctrl_ y _Alt_ con `KeyWait`. En nuestro caso, hemos añadido la opción `"T1"`, que fija un tiempo máximo de espera (en este caso, un segundo) para evitar que la función quede bloqueada si el sistema interpreta que alguna de ellas sigue pulsada. Luego, `Send "{Alt Up}{Ctrl Up}"` envía una instrucción mediante la cual se fuerza su liberación antes de simular otras combinaciones (aunque podrían ser las que quieras, nosotros solo citamos estas porque son las empleadas en el script).
 
-Por otro lado, uno de los inconvenientes de trabajar con el [portapapeles](https://es.wikipedia.org/wiki/Cortar,_copiar_y_pegar#Portapapeles) es que puede darse el caso de querer utilizarlo a la par que usamos el etiquetador. Entonces, ¿cómo usamos el etiquetador sin perjudicar el portapapeles? Para eso tenemos la línea: `savedClipboard := ClipboardAll()`. Esta instrucción permite guardar de forma temporal el contenido actual del portapapeles y, posteriormente, restaurar lo que estuviese copiado. De ese modo no se pierde el flujo de trabajo aunque el etiquetado use el portapapeles.
+Por otro lado, uno de los inconvenientes de trabajar con el [portapapeles](https://perma.cc/L9J7-VR32) es que puede darse el caso de querer utilizarlo a la par que usamos el etiquetador. Entonces, ¿cómo usamos el etiquetador sin perjudicar el portapapeles? Para eso tenemos la línea: `savedClipboard := ClipboardAll()`. Esta instrucción permite guardar de forma temporal el contenido actual del portapapeles y, posteriormente, restaurar lo que estuviese copiado. De ese modo no se pierde el flujo de trabajo aunque el etiquetado use el portapapeles.
 
 `A_Clipboard := ""` deja el portapapeles vacío, asegurándonos así de que el contenido copiado coincide con el seleccionado. A continuación, con `Send "^c"` simulamos la acción _Ctrl + C_, es decir, copiamos al portapapeles el texto que tenemos seleccionado.
 
 Por otro lado, si la copia se ha realizado correctamente, el contenido se guarda en la variable `selectedText` y se restaura el portapapeles original con `A_Clipboard := savedClipboard`. A continuación, el script comprueba nuevamente si el texto está vacío. Si no hay texto seleccionado o la copia falla (esperando tres décimas de segundo mediante la condición `if !ClipWait(0.3)`), la función se detiene, evitando crear así etiquetas fantasma.
 
 Hechas todas estas comprobaciones, pasamos al etiquetado en sí, que se realiza en la operación final:
+
 ```ahk
 SendText(openTag . selectedText . closeTag)
 ```
+
 Con esta acción nos aseguramos de que AHK componga la siguiente estructura: etiqueta de apertura + texto seleccionado + etiqueta de cierre. Estas partes se concatenan mediante el operador `.` (punto).
 
 Ahora, crea tus propias 'hotkeys' y añade las funciones `tagger()` y `releaseModifiers()` a tu script.
@@ -384,7 +424,9 @@ Otras dos funciones útiles durante el proceso son las de conversión a mayúscu
 !u::convertSelection("upper") ; mayúsculas
 !l::convertSelection("lower") ; minúsculas
 ```
+
 Para ello, usamos la función `convertSelection()` que sigue una lógica muy parecida a la empleada en el etiquetador `tagger()` explicado anteriormente, pero se fija en si recibe el valor `upper` o `lower`:
+
 ```ahk
 convertSelection(mode) {
     releaseModifiers()
@@ -412,6 +454,7 @@ convertSelection(mode) {
         SendText(selectedText)
 }
 ```
+
 En caso de recibir el primero, aplica `SendText(StrUpper(selectedText))`, pasándolo a mayúsculas, mientras que en el segundo caso aplica `SendText(StrLower(selectedText))` y lo convierte en minúsculas. Si no recibe ninguno de los anteriores, lo deja igual: `SendText(selectedText)`[^10].
 
 Una vez copiado el texto seleccionado, restaura el portapapeles original, convierte a mayúsculas o minúsculas y, finalmente, introduce el resultado con `SendText()`. Al inicio, con `releaseModifiers()`, nos aseguramos de liberar preventivamente las teclas _Alt_ y _Ctrl_. En el script que acompaña esta lección podrás llamar a estas funciones con _Alt + U_ (convertir a mayúsculas) y _Alt + L_ (convertir a minúsculas).
@@ -419,6 +462,7 @@ Una vez copiado el texto seleccionado, restaura el portapapeles original, convie
 #### Insertar notas
 
 Otra función que consideramos útil es la que permite incluir notas en el texto de forma sistemática. En la transcripción paleográfica (es decir, aquella en la que intentamos ser lo más fieles al texto posible), normalmente es necesario añadir notas o comentarios. Para ello, hemos creado la función `insertNote()`, llamada mediante _Alt + C_, la cual inserta un texto definido previamente en la ventana en la que estemos trabajando:
+
 ```ahk
 !c::insertNote("<note>[nota de edición]</note>")
 
@@ -427,13 +471,17 @@ insertNote(noteText) {
     SendText(noteText)
 }
 ```
+
 De este modo, al pulsar la combinación _Alt + C_ obtendremos:
+
 ```xml
 <note>[nota de edición]</note>
 ```
+
 #### Plantilla TEI
 
 Retomemos ahora la plantilla propuesta por Nicolás Vaughan. Podemos almacenarla en una 'hotstring' e insertarla con una secuencia sencilla. A continuación, te dejamos nuestra propuesta:
+
 ```ahk
 :*:tei.xml::
 {
@@ -485,11 +533,13 @@ Retomemos ahora la plantilla propuesta por Nicolás Vaughan. Podemos almacenarla
     A_Clipboard := savedClipboard
 }
 ```
+
 En este caso, usamos la 'hotstring' `tei.xml` y, para evitar que se pegue incorrectamente, la almacenamos en una variable `template` porque, de otra forma, perdería el formato original. Además, hemos añadido dos pausas de seguridad: una para asegurarnos de que el portapapeles reciba toda la plantilla `ClipWait(1)` y otra para comprobar que la pueda pegar completamente antes de restaurar el portapapeles `Sleep 100`, ya que es un fragmento relativamente largo.
 
 #### Transformar símbolos sencillos en etiquetas TEI
 
 Esta lógica de trabajo se puede aplicar a casi cualquier etiqueta. Pensemos, por ejemplo, en entidades como nombres de persona, lugares o títulos de obras. Retomemos nuestro ejemplo guía, en el que se emplean asteriscos simples, dobles y guiones bajos. A partir de estos símbolos, podemos transformarlos automáticamente con AHK mediante expresiones regulares presionando _Ctrl + Alt + X_:
+
 ```ahk
 ^!x::convertSimpleMarkup()
 
@@ -527,7 +577,10 @@ convertSimpleMarkup() {
     SendText(text)
 }
 ```
+
 De forma resumida, las expresiones regulares recogidas en el código hacen lo siguiente:
+
+<div class="table-wrapper" markdown="block">
 
 | Expresión regular | Qué busca | Resultado |
 |----|----|----|
@@ -535,6 +588,8 @@ De forma resumida, las expresiones regulares recogidas en el código hacen lo si
 | `(?<!\*)\*([^*]+)\*(?!\*)` | Texto entre asteriscos simples: `*Simón Bolívar*` | `<persName>Simón Bolívar</persName>` |
 | `_([^_]+)_` | Texto entre guiones bajos: `_La divina comedia_` | `<title>La divina comedia</title>` |
 | `$1` | Recupera el texto capturado dentro de los signos | Conserva el contenido original dentro de la etiqueta |
+
+</div>
 
 <div class="alert alert-warning" markdown="1">
 Esta función interpreta cualquier texto delimitado por guiones bajos como un título y lo convierte en `<title>`. Por ello, evita aplicarla sobre selecciones con nombres de archivo (por ejemplo, `datos_limpios_finales.txt`) o identificadores en `snake_case`, ya que también serían transformados.
@@ -549,6 +604,7 @@ Estas líneas de código permiten que, al seleccionar esos fragmentos de texto, 
 Aunque los scripts siempre muestran por defecto un icono en el área de notificación desde donde puedes controlarlos, puede ser de utilidad contar con una interfaz gráfica. Empezaremos por una que llamaremos 'mínima', que aprovecharemos como espacio de pruebas y control.
 
 El funcionamiento sigue una lógica basada en eventos, es decir, las acciones que realices sobre la interfaz desencadenarán funciones asociadas a estos eventos:
+
 ```ahk
 global scriptActive := true
 global mainGui, testEdit, toggleButton
@@ -616,6 +672,7 @@ confirmExit(guiObj) {
     return true
 }
 ```
+
 {% include figure.html filename="es-or-optimizacion-transcripcion-con-autohotkey-02.jpg" alt="Interfaz gráfica del script de AutoHotkey con una caja de texto para probar atajos y un botón para desactivarlos" caption="Figura 1. Interfaz gráfica de prueba creada con el script." %}
 
 Las dos primeras líneas declaran las variables que usará la interfaz: `scriptActive`, que almacena el estado de los atajos, y `mainGui`, `testEdit` y `toggleButton`, que guardarán sus componentes. La tercera llama a `createGui()`, la función encargada de construirla.
@@ -630,7 +687,7 @@ Configuramos un botón para activar y desactivar los atajos con `toggleButton` q
 
 En último lugar, hemos vinculado el evento de cierre de la ventana a la función `confirmExit()`, mediante la cual se abrirá un cuadro de diálogo asociado a la ventana principal en el que se preguntará si se quiere finalizar por completo el script o mantenerlo activo. Así evitamos que la interfaz desaparezca mientras el script continúa ejecutándose en el área de notificación.
 
-Te dejamos a continuación una versión final y depurada del script resultante de la lección para que puedas modificarlo como quieras: [`ph_script.ahk`](https://github.com/programminghistorian/ph-submissions/blob/gh-pages/assets/optimizacion-transcripcion-con-autohotkey/ph_script.ahk).
+Te dejamos a continuación una versión final y depurada del script resultante de la lección para que puedas modificarlo como quieras: [`ph_script.ahk`](/assets/optimizacion-transcripcion-con-autohotkey/ph_script.ahk).
 
 ## Compilación a un ejecutable
 
@@ -660,14 +717,14 @@ Nuestra recomendación final es que programes y hagas pruebas de forma constante
 
 ## Referencias
 
-- Campos Leza, Fernando. "Introducción a AutoHotkey para traductores." _La linterna del traductor_, 4 de abril de 2017. [https://lalinternadeltraductor.org/n14/autohotkey.html](https://lalinternadeltraductor.org/n14/autohotkey.html).
-- Gray, Steve, Chris Mallett, AutoIt Team, et al. AutoHotkey (versión 2.0.29). GNU General Public License. 2026. [https://github.com/AutoHotkey/AutoHotkey](https://github.com/AutoHotkey/AutoHotkey).
-- Gray, Steve, Chris Mallett, AutoIt Team, et al. "Hotkeys - Definition & Usage AutoHotkey v2." AutoHotkey v2 Documentation. Consultado el 6 de octubre de 2026. [https://www.autohotkey.com/docs/v2/Hotkeys.htm](https://www.autohotkey.com/docs/v2/Hotkeys.htm).
-- Instituto de Investigaciones Filológicas, Universidad Nacional Autónoma de México. "Diccionario de abreviaturas novohispanas Ak’ab Ts’ib." Última actualización el 2 de septiembre de 2024. [https://www.iifilologicas.unam.mx/dicabenovo/](https://www.iifilologicas.unam.mx/dicabenovo/).
+- Campos Leza, Fernando. "Introducción a AutoHotkey para traductores." _La linterna del traductor_, 4 de abril de 2017. [https://lalinternadeltraductor.org/n14/autohotkey.html](https://perma.cc/SN33-QREV).
+- Gray, Steve, Chris Mallett, AutoIt Team, et al. AutoHotkey (versión 2.0.29). GNU General Public License. 2026. [https://github.com/AutoHotkey/AutoHotkey](https://perma.cc/A486-KKRP).
+- Gray, Steve, Chris Mallett, AutoIt Team, et al. "Hotkeys - Definition & Usage AutoHotkey v2." AutoHotkey v2 Documentation. Consultado el 6 de octubre de 2026. [https://www.autohotkey.com/docs/v2/Hotkeys.htm](https://perma.cc/6BDV-7S92).
+- Instituto de Investigaciones Filológicas, Universidad Nacional Autónoma de México. "Diccionario de abreviaturas novohispanas Ak’ab Ts’ib." Última actualización el 2 de septiembre de 2024. [https://www.iifilologicas.unam.mx/dicabenovo/](https://perma.cc/382K-ZLX8).
 - Río Riande, Gimena del. "Humanidades Digitales o las Humanidades en la intersección de lo digital, lo público, lo mínimo y lo abierto." _Publicaciones de la Asociación Argentina de Humanidades Digitales_ 3 (2022): e038. [https://doi.org/10.24215/27187470e038](https://doi.org/10.24215/27187470e038).
-- Río Riande, Gimena del, Gabriel Calarco, Joanna Crow, Roy Youdale, y Patience Schell. "Minimal Computing 101." _Sobre Minimal Computing_. 8 de agosto de 2025. [https://hdlab.space/minimalbook/sobre_minimalcomputing.html](https://hdlab.space/minimalbook/sobre_minimalcomputing.html).
-- TEI Consortium. _The TEI Guidelines_. Versión 4.11.0. 2026. [https://tei-c.org/Vault/P5/4.11.0/doc/tei-p5-doc/es/html/index.html](https://tei-c.org/Vault/P5/4.11.0/doc/tei-p5-doc/es/html/index.html).
-- tidbit. "AutoHotkey Beginner Tutorial." AutoHotkey v2 Documentation. Consultado el 6 de octubre de 2026. [https://www.autohotkey.com/docs/v2/Tutorial.htm](https://www.autohotkey.com/docs/v2/Tutorial.htm).
+- Río Riande, Gimena del, Gabriel Calarco, Joanna Crow, Roy Youdale, y Patience Schell. "Minimal Computing 101." _Sobre Minimal Computing_. 8 de agosto de 2025. [https://hdlab.space/minimalbook/sobre_minimalcomputing.html](https://perma.cc/8KNV-QVNH).
+- TEI Consortium. _The TEI Guidelines_. Versión 4.11.0. 2026. [https://tei-c.org/Vault/P5/4.11.0/doc/tei-p5-doc/es/html/index.html](https://perma.cc/S7KD-THLQ).
+- tidbit. "AutoHotkey Beginner Tutorial." AutoHotkey v2 Documentation. Consultado el 6 de octubre de 2026. [https://www.autohotkey.com/docs/v2/Tutorial.htm](https://perma.cc/8GN2-TTZH).
 
 ## Notas
 
@@ -675,9 +732,9 @@ Nuestra recomendación final es que programes y hagas pruebas de forma constante
 [^2]: El tipo de letra no es la única barrera a la que nos enfrentamos desde la investigación: las digitalizaciones de los manuscritos no siempre son lo suficientemente fieles para poder aplicar estas herramientas que, además, en algunos casos, son de pago o están sujetas a límites de uso. Las alternativas de código abierto y gratuitas, por su parte, requieren ciertos conocimientos técnicos superiores a los necesarios para utilizar la herramienta aquí propuesta.
 [^3]: Fernando Campos Leza, "Introducción a AutoHotkey."
 [^4]: Gimena del Río Riande, "Humanidades Digitales"; Gimena del Río Riande et al., "Minimal Computing 101."
-[^5]: Enlazamos a Wikipedia en inglés por la ausencia de una fuente equivalente en español. La compatibilidad está garantizada en computadores con sistema operativo Windows 7 o superior. Aunque no se aborda en esta lección, en Linux existe [AutoKey](https://github.com/autokey/autokey), una herramienta independiente de automatización de escritorio con funciones similares. Está diseñada para entornos X11 y presenta problemas de compatibilidad cuando se utiliza Wayland en lugar de Xorg. Algo similar ocurre con implementaciones como [AHK_X11](https://github.com/phil294/AHK_X11). En macOS, una alternativa multiplataforma es [Espanso](https://espanso.org/), aunque su funcionamiento difiere del de AHK y no reproduce todas las funciones utilizadas en esta lección. Agradezco a Alexandra Wingate por esta valiosa aportación.
-[^6]: Puedes acceder al listado detallado de cambios aquí: [https://www.autohotkey.com/docs/v2/v2-changes.htm](https://www.autohotkey.com/docs/v2/v2-changes.htm). También encontrarás el enlace a un convertidor de scripts versión 1 a 2.
-[^7]: TEI Consortium, _The TEI Guidelines_, [https://tei-c.org/release/doc/tei-p5-doc/es/html/ref-gap.html](https://tei-c.org/release/doc/tei-p5-doc/es/html/ref-gap.html). Traducción basada en la original y regularizada por el autor.
-[^8]: TEI Consortium, _The TEI Guidelines_, [https://tei-c.org/release/doc/tei-p5-doc/es/html/ref-supplied.html](https://tei-c.org/release/doc/tei-p5-doc/es/html/ref-supplied.html). Traducción basada en la original y regularizada por el autor.
-[^9]: TEI Consortium, _The TEI Guidelines_, [https://tei-c.org/release/doc/tei-p5-doc/es/html/ref-ex.html](https://tei-c.org/release/doc/tei-p5-doc/es/html/ref-ex.html). Véase un ejemplo de su uso en [https://tei-c.org/release/doc/tei-p5-doc/es/html/CO.html#COEDADD](https://tei-c.org/release/doc/tei-p5-doc/es/html/CO.html#COEDADD).
+[^5]: Enlazamos a Wikipedia en inglés por la ausencia de una fuente equivalente en español. La compatibilidad está garantizada en computadores con sistema operativo Windows 7 o superior. Aunque no se aborda en esta lección, en Linux existe [AutoKey](https://perma.cc/A486-KKRP), una herramienta independiente de automatización de escritorio con funciones similares. Está diseñada para entornos X11 y presenta problemas de compatibilidad cuando se utiliza Wayland en lugar de Xorg. Algo similar ocurre con implementaciones como [AHK_X11](https://perma.cc/3WS6-JREW). En macOS, una alternativa multiplataforma es [Espanso](https://perma.cc/7PYE-FAAD), aunque su funcionamiento difiere del de AHK y no reproduce todas las funciones utilizadas en esta lección. Agradezco a Alexandra Wingate por esta valiosa aportación.
+[^6]: Puedes acceder al listado detallado de cambios aquí: [https://www.autohotkey.com/docs/v2/v2-changes.htm](https://perma.cc/FR3M-NQFS). También encontrarás el enlace a un convertidor de scripts versión 1 a 2.
+[^7]: TEI Consortium, _The TEI Guidelines_, [https://tei-c.org/release/doc/tei-p5-doc/es/html/ref-gap.html](https://perma.cc/Z8CS-FKY8). Traducción basada en la original y regularizada por el autor.
+[^8]: TEI Consortium, _The TEI Guidelines_, [https://tei-c.org/release/doc/tei-p5-doc/es/html/ref-supplied.html](https://perma.cc/P8ZG-APEY). Traducción basada en la original y regularizada por el autor.
+[^9]: TEI Consortium, _The TEI Guidelines_, [https://tei-c.org/release/doc/tei-p5-doc/es/html/ref-ex.html](https://perma.cc/R2P4-T9TB). Véase un ejemplo de su uso en [https://tei-c.org/release/doc/tei-p5-doc/es/html/CO.html#COEDADD](https://perma.cc/M85C-R2D9).
 [^10]: Este fragmento corresponde a una estructura condicional (_if statement_, en inglés). La instrucción `if` permite comprobar si una condición se cumple; `else if` verifica una segunda condición cuando la primera no se cumple; `else`, por su parte, indica lo que debe ocurrir cuando no se cumple ninguna de las condiciones anteriores.

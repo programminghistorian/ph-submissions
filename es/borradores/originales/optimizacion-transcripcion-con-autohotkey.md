@@ -597,9 +597,7 @@ De forma resumida, las expresiones regulares recogidas en el código hacen lo si
 </div>
 
 <div class="alert alert-info" markdown="span">
-Esta función interpreta cualquier texto delimitado por guiones bajos como un título y lo convierte en <code><title></code>. Por ello, evita aplicarla sobre selecciones con nombres de archivo (por ejemplo, <code>datos_limpios_finales.txt</code>) o identificadores en <code>snake_case</code>, ya que también serían transformados.
-
-También ten en cuenta que `SendText()` inserta el resultado simulando la escritura carácter a carácter. Aunque es suficiente para fragmentos breves, con selecciones muy largas el proceso puede ralentizarse o verse interrumpido si se pulsa alguna tecla durante la inserción. Por ello, úsala solo sobre párrafos o fragmentos de tamaño moderado.
+Esta función interpreta cualquier texto delimitado por guiones bajos como un título y lo convierte en `<title>`. Por ello, evita aplicarla sobre selecciones con nombres de archivo (por ejemplo, `datos_limpios_finales.txt`) o identificadores en `snake_case`, ya que también serían transformados. También ten en cuenta que `SendText()` inserta el resultado simulando la escritura carácter a carácter. Aunque es suficiente para fragmentos breves, con selecciones muy largas el proceso puede ralentizarse o verse interrumpido si se pulsa alguna tecla durante la inserción. Por ello, úsala solo sobre párrafos o fragmentos de tamaño moderado.
 </div>
 
 Estas líneas de código permiten que, al seleccionar esos fragmentos de texto, podamos convertirlos automáticamente a etiquetas TEI.

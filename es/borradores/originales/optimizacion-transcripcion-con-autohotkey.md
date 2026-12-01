@@ -129,7 +129,9 @@ A medida que avancemos, tomaremos fragmentos de este texto para ver cómo AHK no
 
 Hagamos ahora algo más específico para un flujo de trabajo orientado a la edición TEI: introduciremos los elementos `<gap>` y `<supplied>`. Las pautas del estándar TEI P5 definen el primero de ellos así:
 
-> `<gap>` (gap) indica un punto donde algún material ha sido omitido en una transcripción, bien por criterios de edición descritos en el encabezado TEI, bien como parte de una práctica habitual, o bien porque el material es ilegible o incomprensible [^7].
+<blockquote markdown="span">
+`<gap>` (gap) indica un punto donde algún material ha sido omitido en una transcripción, bien por criterios de edición descritos en el encabezado TEI, bien como parte de una práctica habitual, o bien porque el material es ilegible o incomprensible [^7].
+</blockquote>
 
 Normalmente, este elemento puede contener atributos como `reason` o `agent`. Para este ejemplo, asumiremos que en nuestra edición solo nos interesa marcar, dentro de `<gap>`, el motivo del vacío:
 
@@ -141,10 +143,13 @@ En este caso, `Alt + G` insertará lo siguiente:
 ```xml
 <gap reason=""/>
 ```
+
 Por otro lado, el elemento `<supplied>` se define como sigue:
 
-> `<supplied>` (supplied) indica fragmentos de texto añadidos por el transcriptor o por el revisor en el lugar donde el original es ilegible porque presenta daños físicos, lagunas o por otros motivos [^8].
-
+<blockquote markdown="span">
+`<supplied>` (supplied) indica fragmentos de texto añadidos por el transcriptor o por el revisor en el lugar donde el original es ilegible porque presenta daños físicos, lagunas o por otros motivos [^8].
+</blockquote>
+    
 Nuevamente, incluiremos solo el atributo `reason`:
 
 ```ahk
@@ -591,7 +596,7 @@ De forma resumida, las expresiones regulares recogidas en el código hacen lo si
 
 </div>
 
-<div class="alert alert-warning">
+<div class="alert alert-info" markdown="span">
 Esta función interpreta cualquier texto delimitado por guiones bajos como un título y lo convierte en <code><title></code>. Por ello, evita aplicarla sobre selecciones con nombres de archivo (por ejemplo, <code>datos_limpios_finales.txt</code>) o identificadores en <code>snake_case</code>, ya que también serían transformados.
 
 También ten en cuenta que `SendText()` inserta el resultado simulando la escritura carácter a carácter. Aunque es suficiente para fragmentos breves, con selecciones muy largas el proceso puede ralentizarse o verse interrumpido si se pulsa alguna tecla durante la inserción. Por ello, úsala solo sobre párrafos o fragmentos de tamaño moderado.

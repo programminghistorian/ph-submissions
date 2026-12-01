@@ -60,7 +60,7 @@ El primer paso, entonces, es acceder a la página oficial de [AutoHotkey](https:
 
 Instalado AHK, puedes abrir AutoHotkey Dash, su interfaz de inicio. Allí verás varias opciones; sin embargo, por ahora solo nos interesa crear un nuevo script.
 
-<div class="alert alert-info" markdown="1">
+<div class="alert alert-info">
 Algunos antivirus pueden identificar AHK o los scripts que hayas creado con esta herramienta como potencialmente peligrosos. Por ello, obtén siempre el programa desde la web oficial y comprueba el origen de cualquier script de terceros antes de ejecutarlo.
 </div>
 
@@ -100,8 +100,8 @@ De igual manera, como ocurre en otros lenguajes de programación, AHK cuenta con
 | `Send` | Envía pulsaciones de tecla o clics simulados a la ventana activa. |
 | `Run` | Ejecuta un programa externo o abre una URL en el navegador predeterminado. |
 
-<div class="alert alert-info" markdown="1">
-De aquí en adelante usaremos `SendText`, una variante de `Send` destinada a enviar texto literal y, por ello, más adecuada en buena parte de los contextos que veremos, porque evita que determinados caracteres se interpreten como teclas o pulsaciones especiales.
+<div class="alert alert-info">
+De aquí en adelante usaremos <code>SendText</code>, una variante de <code>Send</code> destinada a enviar texto literal y, por ello, más adecuada en buena parte de los contextos que veremos, porque evita que determinados caracteres se interpreten como teclas o pulsaciones especiales.
 </div>
 
 Asimismo, debes conocer una parte esencial de la sintaxis de AHK: los dobles dos puntos (`::`). En una 'hotkey', lo situado a la izquierda de los dobles dos puntos indica la combinación de teclas que debes pulsar. Lo situado a la derecha, o dentro del bloque delimitado por llaves (`{}`), indica la acción que se ejecutará.
@@ -160,8 +160,8 @@ Como ves, el procedimiento es sencillo, aunque sería mucho más cómodo que el 
 }
 ```
 
-<div class="alert alert-warning" markdown="1">
-El valor de `{Left N}` dependerá de la etiqueta de apertura; si cambias su nombre, deberás recalcular el número de desplazamientos a la izquierda que necesites.
+<div class="alert alert-warning">
+El valor de <code>{Left N}</code> dependerá de la etiqueta de apertura; si cambias su nombre, deberás recalcular el número de desplazamientos a la izquierda que necesites.
 </div>
 
 En este caso, es necesario usar llaves, ya que nuestro script combina dos acciones. No olvides que no puedes usar una misma 'hotkey' en dos ocasiones: modifica o elimina la anterior.
@@ -178,7 +178,7 @@ Para abrir un programa, debes indicar el nombre del ejecutable (`.exe`). Por eje
 !2::Run "notepad.exe"
 ```
 
-<div class="alert alert-warning" markdown="1">
+<div class="alert alert-warning">
 En el caso de programas de terceros, conviene comprobar el nombre exacto del archivo del programa en la carpeta donde fue instalado y, si es necesario, indicar la ruta completa.
 </div>
 
@@ -199,8 +199,8 @@ Abrir un único acceso directo puede ser útil, pero la mayor utilidad de la fun
 }
 ```
 
-<div class="alert alert-info" markdown="1">
-Los comentarios deben ir precedidos de un punto y coma, como en el ejemplo anterior: `; LibreOffice Writer`.
+<div class="alert alert-info">
+Los comentarios deben ir precedidos de un punto y coma, como en el ejemplo anterior: <code>; LibreOffice Writer</code>.
 </div>
 
 Siempre podrás pausar o cerrar tu script desde el área de notificación de Windows. Asimismo, la opción de recarga te permite aplicar los cambios realizados en el contenido del script sin necesidad de cerrarlo y abrirlo de nuevo. Por tanto, si añades una nueva 'hotkey', bastará con recargar para poder utilizarla.
@@ -227,8 +227,8 @@ Como habrás observado, puedes aplicar este procedimiento a cualquier abreviatur
 
 Según las directrices TEI P5, utilizamos el elemento `<ex>` para marcar las letras añadidas por quien edita durante el desarrollo de una abreviatura[^9]. Veamos un ejemplo con la palabra _ulteriormente_ y una de sus posibles abreviaturas, tomada del DICABENOVO.
 
-<div class="alert alert-info" markdown="1">
-Recuerda que la edición en TEI admite múltiples soluciones. Por ejemplo, puedes representar conjuntamente la forma original y su desarrollo mediante la estructura `<choice><abbr>…</abbr><expan>…</expan></choice>`. Sin embargo, en esta lección usamos `<ex>` porque nuestro objetivo es marcar únicamente las letras suplidas en el interior de la palabra.
+<div class="alert alert-info">
+Recuerda que la edición en TEI admite múltiples soluciones. Por ejemplo, puedes representar conjuntamente la forma original y su desarrollo mediante la estructura <code><choice><abbr>…</abbr><expan>…</expan></choice></code>. Sin embargo, en esta lección usamos <code><ex></ex>code> porque nuestro objetivo es marcar únicamente las letras suplidas en el interior de la palabra.
 </div>
 
 En un texto podemos encontrar la forma abreviada _ulteriormte_. Si queremos transcribirla con la abreviatura desarrollada y marcada en TEI, podemos representarla así: `ulteriorm<ex>en</ex>te`. Para automatizar este proceso, podríamos emplear la siguiente 'hotstring':
@@ -591,8 +591,8 @@ De forma resumida, las expresiones regulares recogidas en el código hacen lo si
 
 </div>
 
-<div class="alert alert-warning" markdown="1">
-Esta función interpreta cualquier texto delimitado por guiones bajos como un título y lo convierte en `<title>`. Por ello, evita aplicarla sobre selecciones con nombres de archivo (por ejemplo, `datos_limpios_finales.txt`) o identificadores en `snake_case`, ya que también serían transformados.
+<div class="alert alert-warning">
+Esta función interpreta cualquier texto delimitado por guiones bajos como un título y lo convierte en <code><title></code>. Por ello, evita aplicarla sobre selecciones con nombres de archivo (por ejemplo, <code>datos_limpios_finales.txt</code>) o identificadores en <code>snake_case</code>, ya que también serían transformados.
 
 También ten en cuenta que `SendText()` inserta el resultado simulando la escritura carácter a carácter. Aunque es suficiente para fragmentos breves, con selecciones muy largas el proceso puede ralentizarse o verse interrumpido si se pulsa alguna tecla durante la inserción. Por ello, úsala solo sobre párrafos o fragmentos de tamaño moderado.
 </div>
@@ -701,8 +701,8 @@ Para hacerlo, abre el compilador `Ahk2Exe`:
 
 Una vez allí, busca el script que has creado en la carpeta (`ph_script.ahk`) y deja el resto de opciones predeterminadas, ya que suelen funcionar en la mayoría de computadores Windows. Además, tienes la posibilidad de añadir un icono al `.exe`; recuerda que debe estar en formato `.ico`.
 
-<div class="alert alert-warning" markdown="1">
-Los programas generados con `Ahk2Exe` pueden ser identificados por algunos antivirus como posibles amenazas, puesto que el mismo compilador también es utilizado para empaquetar codigos maliciosos, generando así falsos positivos. Por tanto, te recomendamos que compiles por tu cuenta el `.ahk` que te enlazamos más arriba.
+<div class="alert alert-warning">
+Los programas generados con <code>Ahk2Exe</code> pueden ser identificados por algunos antivirus como posibles amenazas, puesto que el mismo compilador también es utilizado para empaquetar codigos maliciosos, generando así falsos positivos. Por tanto, te recomendamos que compiles por tu cuenta el <code>.ahk</code> que te enlazamos más arriba.
 </div>
 
 ## Conclusiones

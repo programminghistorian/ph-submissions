@@ -227,8 +227,8 @@ Como habrás observado, puedes aplicar este procedimiento a cualquier abreviatur
 
 Según las directrices TEI P5, utilizamos el elemento `<ex>` para marcar las letras añadidas por quien edita durante el desarrollo de una abreviatura[^9]. Veamos un ejemplo con la palabra _ulteriormente_ y una de sus posibles abreviaturas, tomada del DICABENOVO.
 
-<div class="alert alert-info">
-Recuerda que la edición en TEI admite múltiples soluciones. Por ejemplo, puedes representar conjuntamente la forma original y su desarrollo mediante la estructura <code> <choice><abbr>…</abbr><expan>…</expan></choice></code>. Sin embargo, en esta lección usamos <code><ex></ex></code> porque nuestro objetivo es marcar únicamente las letras suplidas en el interior de la palabra.
+<div class="alert alert-info" markdown="span">
+Recuerda que la edición en TEI admite múltiples soluciones. Por ejemplo, puedes representar conjuntamente la forma original y su desarrollo mediante la estructura `<choice><abbr>…</abbr><expan>…</expan></choice>`. Sin embargo, en esta lección usamos `<ex></ex>` porque nuestro objetivo es marcar únicamente las letras suplidas en el interior de la palabra.
 </div>
 
 En un texto podemos encontrar la forma abreviada _ulteriormte_. Si queremos transcribirla con la abreviatura desarrollada y marcada en TEI, podemos representarla así: `ulteriorm<ex>en</ex>te`. Para automatizar este proceso, podríamos emplear la siguiente 'hotstring':

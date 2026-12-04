@@ -73,7 +73,7 @@ Prenons [la carte postale](https://commons.wikimedia.org/wiki/File:Carte_postale
 
 Les cartes postales ont deux faces : le recto, qui contient une image, et le verso, qui contient l'adresse du destinataire, le timbre et le corps du message.
 
-En TEI, nous pourrions utiliser deux éléments [`<div>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-div.html) (« division ») pour chaque face. Ensuite, nous nous servirions de l’attribut [`@type`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.typed.html) (« type »)[^1] pour les distinguer avec les valeurs `recto` et `verso` respectivement, comme suit : 
+En TEI, nous pourrions utiliser deux éléments [`<div>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-div.html) (« division ») pour chaque face. Ensuite, nous nous servirions de l’attribut [`@type`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.typed.html) (« type »)[^1] pour les distinguer avec respectivement les valeurs `recto` et `verso`, comme suit : 
 
 ```xml
 <text>
@@ -202,7 +202,7 @@ Par exemple :
 </text>
 ```
 
-Cependant, dans le cas de notre carte postale, l’attribut `@type` nous convient parfaitement.
+Cependant, dans le cas de notre carte postale, l’attribut `@type` nous convient.
 
 ### Notre premier `<div>` : la date
 
@@ -216,35 +216,18 @@ Comme il s'agit d'un texte manuscrit, il est important de tenir compte des sauts
 </div>
 ```
 
-Si nous analysons cet encodage, nous remarquerons trois phonomènes :
+En analysant l'encodage ci-dessus, nous pouvons remarquer trois choses :
 
-Premièrement, l'enfant immédiat du `<div>` est un élément de paragraphe [`<p>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-p.html). La raison en est que, d'après [les règles sémantiques de la TEI pour les `<div>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-div.html), ces éléments ne peuvent pas contenir directement du texte brut : ils doivent contenir d'autres éléments (par exemple `<p>`).[^4]
+Premièrement, l'enfant direct du `<div>` est un élément de paragraphe [`<p>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-p.html). En effet, conformément aux [règles sémantiques de la TEI relatives aux éléments `<div>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-div.html), ceux-ci ne peuvent pas contenir directement du texte brut, mais doivent contenir d'autres éléments (par exemple `<p>`)[^4].
 
-Deuxièmement, l'élément vide `<lb/>` se place au début de la ligne qu'il identifie, et non à la fin comme on pourrait s'y attendre. Comme nous l'avons mentionné plus haut, ce type d'éléments — appelés « jalons » ou « marqueurs » (*milestones*) — servent à indiquer des endroits précis dans le texte (ici, des sauts de ligne, mais aussi, par exemple, des sauts de page ou de colonne).
+Deuxièmement, l'élément vide `<lb/>` se place au début de la ligne qu'il identifie, et non à la fin comme on pourrait s'y attendre. Comme mentionné plus haut, ce type d'éléments — appelés « bornes » (*milestones*) — sert à indiquer des endroits précis dans le texte (ici, des sauts de ligne, mais aussi, par exemple, des sauts de page ou de colonne).
 
 Troisièmement, la date « 4 juin 1907 » est écrite de la main de Mistral, en haut de la partie « Correspondance » de la carte. Nous l'encodons donc simplement comme texte dans un `<p>`, sans autre élément pour l'instant.
 
 
 ### Notre deuxième `<div>` : le message
 
-Passons maintenant au texte du message, qui se trouve dans notre deuxième `<div>`. Ce message est écrit sur cinq lignes. Transcrivons-le d'abord fidèlement, en marquant chaque saut de ligne avec `<lb/>` :
-
-```xml
-<div type="message">
-  <p>
-    <lb/>mes félicitations et mes
-    <lb/>très vifs remerciements
-    <lb/>pour le discours superbe
-    <lb/>et juste en l'honneur
-    <lb/>de Gounod !
-  </p>
-</div>
-```
-
-Notons que nous n'avons corrigé ni l'orthographe ni la ponctuation du texte. Nous avons voulu capturer le texte tel qu'il apparaît sur la carte, sans intervention éditoriale : c'est ce qu'on appelle une transcription diplomatique.
-
-Intéressons-nous à présent au nom « Gounod ». Il s'agit d'un nom de personne : le compositeur Charles Gounod (1818-1893), mentionné par Mistral dans son message. Nous pouvons encoder ce nom avec l'élément [`<persName>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-persName.html) (_person name_, « nom de personne ») :
-:
+Passons maintenant au texte du message, placé dans notre deuxième `<div>`. Ce message est écrit sur cinq lignes. Transcrivons-le d'abord fidèlement, en marquant chaque saut de ligne avec `<lb/>` :
 
 ```xml
 <div type="message">
@@ -253,21 +236,21 @@ Intéressons-nous à présent au nom « Gounod ». Il s'agit d'un nom de personn
     <lb n="2"/>très vifs remerciements
     <lb n="3"/>pour le discours superbe
     <lb n="4"/>et juste en l'honneur
-    <lb n="5"/>de <persName>Gounod</persName> !
+    <lb n="5"/>de Gounod !
   </p>
 </div>
 ```
 
-Nous aurions également pu utiliser l'élément [`<name>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-name.html) (« nom »), mais `<persName>` est sémantiquement plus précis : il indique explicitement qu'il s'agit d'un nom de personne, ce qui pourra être utile si nous souhaitons plus tard extraire automatiquement tous les noms de personnes de la carte postale, par exemple.
+Notons que nous n'avons corrigé ni l'orthographe ni la ponctuation du texte. Nous avons voulu restituer le texte tel qu'il apparaît sur la carte, sans intervention éditoriale : ce que l'on appelle une transcription diplomatique.
 
-Intéressons-nous maintenant à la première lettre du message. Mistral a écrit « mes » avec une minuscule, alors qu'orthographiquement, en début de message, on attendrait une majuscule. C'est le genre de cas où la TEI nous permet de distinguer la forme originale de la forme régularisée.
+Cependant, nous pouvons aussi souhaiter apporter des modifications éditoriales au texte. Par exemple, ici, au début du message, Mistral a écrit « mes » avec une minuscule alors que, selon les règles orthographiques, on attendrait une majuscule. Avec la TEI, il est possible de présenter la forme originale et la forme régularisée.
 
 Pour cela, nous utilisons deux éléments :
 
 -   [`<orig>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-orig.html) (_original form_, « forme originale ») pour la forme telle qu'écrite par Mistral.
 -   [`<reg>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-reg.html) (_regularization_, « régularisation ») pour la forme normalisée.
 
-Comme pour les abréviations, ces deux éléments doivent être placés dans un élément [`<choice>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-choice.html), afin de les relier :
+Ces deux éléments doivent être placés dans un élément [`<choice>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-choice.html), afin de les relier :
 
 ```xml
 <choice>
@@ -294,8 +277,23 @@ Nous pouvons maintenant normaliser le premier mot du message :
 </div>
 ```
 
-Le message est maintenant entièrement encodé.
+Dans son message, Mistral mentionne un nom de personne « Gounod », qui fait référence au compositeur Charles Gounod (1818-1893). Ce nom peut être encodé avec l’élément [`<persName>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-persName.html) (_person name_, « nom de personne ») :
 
+```xml
+<div type="message">
+  <p>
+    <lb n="1"/>mes félicitations et mes
+    <lb n="2"/>très vifs remerciements
+    <lb n="3"/>pour le discours superbe
+    <lb n="4"/>et juste en l'honneur
+    <lb n="5"/>de <persName>Gounod</persName> !
+  </p>
+</div>
+```
+
+Nous aurions également pu utiliser l'élément [`<name>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-name.html) (« nom »), mais `<persName>` est plus précis d’un point de vue sémantique en indiquant explicitement qu'il s'agit d'un nom de personne, ce qui pourrait être utile si, par exemple, nous souhaitions extraire automatiquement tous les noms de personnes mentionnés dans un document.
+
+Et voilà, le message est maintenant encodé.
 
 ### Notre troisième `<div>`: la signature
 Passons maintenant à la signature, qui se trouve dans notre troisième `<div>` et sur une ligne séparée. Comme pour les autres éléments, transcrivons-la d'abord telle qu'elle apparaît sur la carte :
@@ -308,12 +306,12 @@ Passons maintenant à la signature, qui se trouve dans notre troisième `<div>` 
 </div>
 ```
 
-La signature « F. Mistral » contient deux choses différentes :
+La signature « F. Mistral » comprend à la fois :
 
-1.  Un nom de personne (« F. Mistral »), que nous pouvons encoder avec `<persName>`, comme nous l'avons fait pour « Gounod ».
-2.  Une abréviation (« F. »), que nous pouvons encoder avec des éléments spécifiques.
+1.  Un nom de personne (« F. Mistral »)
+2.  Une abréviation (« F. »)
 
-Commençons par encoder le nom de personne :
+Commençons par encoder le nom de personne avec `<persName>`, comme nous l'avons fait pour « Gounod ». :
 
 ```xml
 <div type="signature">
@@ -328,7 +326,7 @@ Intéressons-nous maintenant à l'abréviation « F. ». Elle correspond au pré
 -   [`<abbr>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-abbr.html) (_abbreviation_, « abréviation ») pour la forme abrégée.
 -   [`<expan>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-expan.html) (_expansion_, « expansion ») pour la forme développée.
 
-Comme pour `<orig>` et `<reg>` (que nous avons vus dans le message), ces deux éléments doivent être placés dans un élément [`<choice>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-choice.html) afin de les relier :
+Comme pour `<orig>` et `<reg>` (utilisés dans le message), ces deux éléments doivent être placés dans un élément [`<choice>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-choice.html) qui les met en relation :
 
 ```xml
 <choice>
@@ -337,7 +335,7 @@ Comme pour `<orig>` et `<reg>` (que nous avons vus dans le message), ces deux é
 </choice>
 ```
 
-Nous pouvons maintenant encoder l'abréviation « F. » comme suit :
+Nous pouvons donc encoder l'abréviation « F. » comme suit :
 
 ```xml
 <div type="signature">
@@ -356,9 +354,20 @@ Nous pouvons maintenant encoder l'abréviation « F. » comme suit :
 
 La signature est ainsi codée : « F. » est reconnu comme une abréviation de « Frédéric », et « Mistral » complète le nom de personne.
 
-Intéressons-nous maintenant à la fonction de cette signature. Dans une lettre ou une carte postale, la signature marque la fin du texte. La TEI nous offre l'élément [`<signed>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-signed.html) (_signed_, « signé ») pour indiquer que le texte qui suit est une signature.
+La TEI nous offre l'élément [`<signed>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-signed.html) (_signed_, « signé ») pour encoder les signatures.
 
-Attention : `<signed>`  ne peut pas être un enfant de `<p>`. Il doit être placé dans un élément de niveau supérieur, comme `div` ou `<closer>`. Nous devons donc sortir la signature de `<p>` ainsi :
+Selon la documentation de la TEI, cet élément ne peut pas être un enfant de `<p>`, mais uniquement des éléments mentionnés ci-dessous :
+
+```
+Contained by:
+
+core: lg list
+drama: castList epilogue performance prologue
+figures: figure table
+textstructure: back body closer div div1 div2 div3 div4 div5 div6 div7 front group opener postscript
+```
+
+Nous devons donc réorganiser notre encodage en plaçant la signature directement dans un `<div>` et en supprimant le `<p>`.
 
 ```xml
 <div type="signature">
@@ -374,12 +383,9 @@ Attention : `<signed>`  ne peut pas être un enfant de `<p>`. Il doit être plac
 </div>
 ```
 
-Notez que nous avons également supprimé le `<p>` et son `<lb n="1"/>` : la signature n'étant plus un paragraphe, elle n'a plus besoin d'être marquée comme une ligne de paragraphe. Elle constitue à elle seule une unité structurelle[^5].
-
-Puisque `<signed>` ne peut pas être contenu dans `<p>`, nous devons réorganiser notre encodage : nous retirons le `<p>` et son `<lb/>`, et nous plaçons la signature dans un `<closer>` qui clôt le `<div>`[^6].
+Nous supprimons aussi le `<lb n="1"/>` qui correspond à une ligne de paragraphe. La signature constitue à elle seule une unité structurelle[^5].
 
 Nous verrons plus loin comment encoder d'autres éléments de la carte (le lieu, l'adresse, les timbres).
-
 
 ### Notre quatrième `<div>` : le lieu
 
@@ -393,9 +399,7 @@ Passons maintenant au lieu, qui se trouve dans notre quatrième `<div>`, sous la
 </div>
 ```
 
-Contrairement à la signature, le lieu n'a pas de fonction de clôture. C'est une simple indication géographique : Mistral écrit depuis Maillane, en Provence. Nous pouvons donc utiliser un `<p>` normal, comme pour la date et le message.
-
-Intéressons-nous maintenant au nom « Maillane (Provence) ». Il s'agit d'un nom de lieu : la commune de Maillane, dans la région de la Provence, où Mistral a vécu et écrit une grande partie de son œuvre. La TEI nous offre l'élément [`<placeName>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-placeName.html) (_place name_, « nom de lieu ») pour encoder ce type d'information :
+Contrairement à la signature, le lieu n'a pas de fonction de clôture. C'est une simple indication géographique : Mistral écrit depuis Maillane, en Provence, où il a vécu et écrit une grande partie de son œuvre. La TEI nous offre l'élément [`<placeName>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-placeName.html) (_place name_, « nom de lieu ») pour encoder ce type d'information.
 
 ```xml
 <div type="lieu">
@@ -405,26 +409,14 @@ Intéressons-nous maintenant au nom « Maillane (Provence) ». Il s'agit d'un no
 </div>
 ```
 
-Nous aurions également pu utiliser l'élément `<name>` (« nom »), comme pour les personnes, mais `<placeName>` est sémantiquement plus précis : il indique explicitement qu'il s'agit d'un nom de lieu, ce qui pourra être utile si nous souhaitons plus tard extraire automatiquement tous les lieux mentionnés dans la carte[^7].
+Nous aurions également pu utiliser l'élément `<name>` (« nom »), comme pour les personnes, mais `<placeName>` est plus précis d’un point de vue sémantique en indiquant explicitement qu'il s'agit d'un nom de lieu, ce qui pourrait être utile si nous souhaitions par la suite extraire automatiquement tous les lieux mentionnés dans la carte[^6].
 
 
 ### Notre cinquième `<div>` : l'adresse
 
-Passons maintenant à l'adresse, qui se trouve dans notre cinquième `<div>`. Sur la carte, elle est écrite sur plusieurs lignes, dans la partie droite du verso (la partie « Adresse »). Transcrivons-la d'abord telle qu'elle apparaît :
+Pour encoder une adresse, la TEI nous offre l'élément spécifique [`<address>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-address.html) (« adresse »), avec des éléments enfants comme [`<addrLine>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-addrLine.html) (_address line_, « ligne d'adresse ») pour chaque ligne d'adresse.
 
-```xml
-<div type="adresse">
-	 <p>
-		 <lb n="1"/>Monsieur Saint-Saëns,
-		 <lb n="2"/>Membre de l'Institut,
-		 <lb n="3"/>Paris
- </p>
-</div> 
-```
-
-Pour encoder une adresse, la TEI nous offre un élément spécifique, c'est [`<address>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-address.html) (« adresse »), qui contient une ou plusieurs lignes d'adresse, chacune encodée dans un élément [`<addrLine>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-addrLine.html) (_address line_, « ligne d'adresse »).
-
-Nous devons également placer `<address>` dans un élément [`<opener>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-opener.html) (« ouverture »), qui sert à encoder le début d'une lettre ou d'une carte postale. C'est une contrainte de la TEI : `<address>` ne peut pas être utilisé seul, il doit être contenu dans un `<opener>`.
+Conformément à la documentation de la TEI, `<address>` doit être intégré dans un élément [`<opener>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-opener.html) (« ouverture »), qui sert à encoder le début d'une lettre ou d'une carte postale.
 
 Voici ce que cela donne :
 
@@ -440,7 +432,7 @@ Voici ce que cela donne :
 </div>
 ```
 
-Comme pour le message, nous pouvons maintenant encoder les éléments significatifs. Le nom « Saint-Saëns » est un nom de personne : nous le codons avec `<persName>`. Le nom « Paris » est un nom de lieu : nous le codons avec `<placeName>`. Ces deux éléments ont déjà été introduits plus haut :
+Comme nous l'avons vu plus haut, nous pouvons encoder les éléments : le nom « Saint-Saëns », qui est un nom de personne avec `<persName>` et le nom « Paris », qui est un nom de lieu avec `<placeName>`.
 
 ```xml
 <div type="adresse">
@@ -454,9 +446,9 @@ Comme pour le message, nous pouvons maintenant encoder les éléments significat
 </div>
 ```
 
-Intéressons-nous maintenant à un détail : sous les mots « Rue » et « champ » (de « Longchamp »), on observe deux traits tracés à la main, dans une encre différente de celle de Mistral[^8]. Ces traits semblent marquer une insistance sur ces deux mots. Comment encoder cette insistance ?
+Prenons maintenant la 4ème ligne de cette adresse[^7], écrite en rouge avec deux traits sous les mots « Rue » et « champ » (de « Longchamp »). Comment encoder cela ?
 
-La TEI nous offre l'élément [`<hi>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-hi.html) (_highlight_, « mise en évidence ») pour encoder une mise en valeur graphique du texte. Cet élément prend un attribut [`@rend`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.rendition.html) (_rendition_, « rendu ») qui précise la nature de cette mise en valeur. Ici, la valeur sera `underline` (« souligné »).
+Pour encoder cette mise en valeur du texte, nous pouvons utiliser l’élément [`<hi>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-hi.html) (_highlight_, « mise en évidence ») avec l'attribut [`@rend`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.rendition.html) (_rendition_, « rendu ») pour préciser la nature de cette mise en valeur. Ici, nous lui donnons la valeur `underline` (« souligné »).
 
 Nous encodons donc la ligne concernée ainsi :
 
@@ -464,7 +456,7 @@ Nous encodons donc la ligne concernée ainsi :
 <addrLine>17, <hi rend="underline">Rue</hi> du Long<hi rend="underline">champ</hi></addrLine>
 ```
 
-Ainsi, notre `<div>` complet deviendrait :
+Ainsi, notre `<div>` complet :
 
 ```xml
 <div type="adresse">
@@ -479,12 +471,11 @@ Ainsi, notre `<div>` complet deviendrait :
 </div>
 ```
 
-Nous verrons dans la partie suivante comment encoder les timbres et les cachets postaux.
-
-
 ### Notre sixième `<div>` : les timbres et les cachets
 
-Le dernier `<div>` de notre carte postale contient les timbres et les cachets postaux. Transcrivons d'abord les éléments visibles pour après, détailler cet encodage.
+Le dernier `<div>` de notre carte postale contient les timbres et les cachets postaux. L'élément [`<stamp>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-stamp.html) (« cachet », « timbre ») permet d'encoder les marques apposées sur un document : timbres-poste, cachets de la poste, cachets administratifs, etc. Chaque marque est encodée dans un `<stamp>` distinct.
+
+Ici, les timbres et cachés sont dispersés un peu partout sur la carte et ne forment pas un ensemble ordonné. Nous les regroupons au sein d’un même élément [`<ab>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-ab.html) (_anonymous block_, « bloc anonyme »).
 
 ```xml
 <div type="timbres">
@@ -497,13 +488,10 @@ Le dernier `<div>` de notre carte postale contient les timbres et les cachets po
 </div>
 ```
 
-La TEI nous offre l'élément [`<stamp>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-stamp.html) (« cachet », « timbre ») pour encoder les marques apposées sur un document : timbres-poste, cachets de la poste, cachets administratifs, etc. Chaque marque est encodée dans un `<stamp>` distinct.
+Enfin, l'élément [`<gap/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-gap.html) (« lacune ») sert à signaler une partie du texte qui n'est pas lisible ou qui n'a pas été transcrite. Dans le cachet de Maillane, les deux premiers chiffres du centre sont illisibles : nous les marquons par un `<gap/>`. Comme cet élément n'a pas de contenu, on utilise sa forme autofermante[^8].
 
-L'élément [`<ab>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-ab.html) (_anonymous block_, « bloc anonyme ») sert à contenir ces différents `<stamp>` lorsqu'ils ne forment pas un texte continu. C'est le cas ici : les timbres et cachets sont dispersés un peu partout sur la carte, et ne forment pas un ensemble ordonné. Le `<ab>` permet donc de les regrouper dans une même unité.
+Notons que nous avons conservé la casse originale des cachets et du timbre en majuscules, car elle fait partie de leur apparence graphique. Ce choix éditorial est assumé par la traductrice[^9].
 
-Enfin, l'élément [`<gap/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-gap.html) (« lacune ») sert à signaler une partie du texte qui n'est pas lisible ou qui n'a pas été transcrite. Dans le cachet de Maillane, les deux premiers chiffres du centre sont illisibles : nous les marquons par un `<gap/>`. Comme cet élément n'a pas de contenu, on utilise sa forme autofermante[^9].
-
-Notons que nous avons conservé la casse originale des cachets et du timbre en majuscules, car elle fait partie de leur apparence graphique. Ce choix éditorial est assumé par la traductrice[^10].
 
 
 ### Code complet de notre document : la carte postale 
@@ -607,9 +595,9 @@ Le [code complet](https://github.com/programminghistorian/ph-submissions/tree/gh
 </TEI>
 ```
 
-Bien que VS Code nous indique que notre code est syntaxiquement valide en XML, nous pouvons vérifier qu'il est également sémantiquement valide en TEI à l'aide du [TBE Validation Service](https://teibyexample.org/tools/TBEvalidator.htm) :
+Bien que VS Code nous indique que notre code est valide syntaxiquement en XML, nous pouvons vérifier qu'il est également valide sémantiquement en TEI à l'aide du [TBE Validation Service](https://teibyexample.org/tools/TBEvalidator.htm) :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-02.png" alt="Visual description of figure image" caption="Figure 2. Validation TEI de notre encodage de la carte postale en *TBE Validation Service*. La couleur verte après *Validation Result* indique que notre validation a eu du succès. S'il y avait des erreurs, nous aurions un message en rouge." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-02.png" alt="Visual description of figure image" caption="Figure 2. Validation TEI de notre encodage de la carte postale sur *TBE Validation Service*. La couleur verte après *Validation Result* indique que notre validation est réussie. S'il y avait des erreurs, nous aurions un message en rouge." %}
 
 
 ## Le deuxième exemple : un manuscrit de George Sand
@@ -1183,9 +1171,14 @@ Une troisième partie de cette série, consacrée à CETEIcean, est également p
 
 [^5]:  `<signed>` sert à encoder une signature. Il peut être utilisé seul, à l'intérieur d'un `<div>`, ou bien à l'intérieur d'un `<closer>` (qui encode la clôture d'une lettre, d'une carte postale ou de tout autre texte épistolaire). Cependant, la TEI impose des contraintes de hiérarchie : `<closer>` ne peut pas être le premier enfant d'un `<div>`. Comme notre `<div type="signature">` ne contient que la signature, nous utilisons `<signed>` seul. Dans d'autres contextes (par exemple, si la signature venait après un message dans le même `<div>`), il serait recommandé d'utiliser `<closer>`.
 
-[^6]: La TEI offre souvent plusieurs manières d'encoder un même texte : par exemple, on pourrait encoder la signature de Mistral comme un simple `<p>`, ou comme un `<persName>` seul, ou encore comme nous l'avons fait avec `<signed>`. Ces différentes options sont toutes valides en TEI, mais elles ne disent pas la même chose : elles n'ont pas la même valeur sémantique. Choisir une option plutôt qu'une autre, c'est interpréter le texte. C'est pourquoi il est important de bien connaître la hiérarchie des éléments TEI : certains éléments peuvent contenir d'autres éléments, mais pas l'inverse. Par exemple, `<signed>` ne peut pas être contenu dans `<p>`, mais `<p>` peut être contenu dans `<div>`. Cette hiérarchie est définie par les règles de la TEI (le *schema*), que nous ne détaillerons pas ici, mais qu'il est utile de garder en tête.
+La TEI offre souvent plusieurs manières d'encoder un même texte. Par exemple, on pourrait encoder la signature de Mistral :
+- comme un simple `<p>`,
+- ou comme un `<persName>` seul,
+- ou (comme nous l'avons fait) avec `<signed>`.
 
-[^7]: Il existe plusieurs façons d'encoder « Maillane (Provence) », et le choix dépend de ce que l'on souhaite mettre en valeur.
+Ces différentes options sont toutes valides en TEI, mais elles ne disent pas la même chose car elles n'ont pas la même valeur sémantique. Choisir une option plutôt qu'une autre, c'est interpréter le texte. Il est important de bien connaître la hiérarchie des éléments TEI  car certains éléments peuvent contenir d'autres éléments, mais pas l'inverse. Cette hiérarchie est définie par les règles de la TEI (le *schema*), que nous ne détaillerons pas ici, mais qu'il est utile de garder en tête.
+
+[^6]: Il existe plusieurs façons d'encoder « Maillane (Provence) », et le choix dépend de ce que l'on souhaite mettre en valeur.
 
     - On pourrait par exemple écrire `<placeName>Maillane (Provence)</placeName>`, ce qui traite l'ensemble comme un seul nom de lieu.
     - On pourrait aussi écrire `<placeName>Maillane</placeName> (<placeName>Provence</placeName>)`, ce qui distingue deux entités géographiques : la commune (Maillane) et la région (Provence). 
@@ -1193,12 +1186,12 @@ Une troisième partie de cette série, consacrée à CETEIcean, est également p
 
     Ces trois options sont toutes valides en TEI ; elles ne disent simplement pas exactement la même chose. C'est un choix éditorial, qui dépend de l'usage que l'on veut faire de l'information par la suite. Par exemple, si l'on souhaite indexer séparément les communes et les régions.
 
-[^8]: La quatrième ligne de cette adresse (« 17, Rue du Longchamp ») ne fait probablement pas partie du texte écrit par Mistral. Elle est tracée dans une encre différente et d'une autre main, ce qui suggère qu'elle a été ajoutée plus tard, peut-être par le destinataire lui-même ou par un archiviste. En toute rigueur, on ne devrait donc pas l'encoder dans le même `<div>` que le reste de l'adresse, mais plutôt avec un élément spécifique pour les ajouts (comme `<add>`, que nous ne détaillerons pas ici). Nous choisissons cependant de l'inclure dans le même `<div>` à des fins pédagogiques, afin de disposer d'un cas concret pour introduire l'élément `<hi rend="underline">` et discuter du traitement des mises en évidence graphiques. Il s'agit donc d'un choix éditorial assumé, et non d'une description fidèle de la structure de la carte.
+[^7]: La quatrième ligne de cette adresse (« 17, Rue du Longchamp ») ne fait probablement pas partie du texte écrit par Mistral. Elle est tracée dans une encre différente et d'une autre main, ce qui suggère qu'elle a été ajoutée plus tard, peut-être par le destinataire lui-même ou par un archiviste. En toute rigueur, on ne devrait donc pas l'encoder dans le même `<div>` que le reste de l'adresse, mais plutôt avec un élément spécifique pour les ajouts (comme `<add>`, que nous ne détaillerons pas ici). Nous choisissons cependant de l'inclure dans le même `<div>` à des fins pédagogiques, afin de disposer d'un cas concret pour introduire l'élément `<hi rend="underline">` et discuter du traitement des mises en évidence graphiques. Il s'agit donc d'un choix éditorial assumé, et non d'une description fidèle de la structure de la carte.
 
-[^9]: Le cachet « 8/4 » est un marquage administratif dont la signification exacte n'est pas certaine. Il pourrait s'agir d'un numéro de tournée du facteur, d'un numéro de secteur postal, ou d'une cote d'archivage. Ce type de marquage est courant sur les cartes postales anciennes. On peut l'encoder avec `<stamp>` puisqu'il s'agit d'une marque apposée sur le document, mais on pourrait également le considérer comme une lacune (avec `<gap/>`) si l'on n'est pas sûr de sa nature. Nous choisissons ici de l'encoder comme un cachet, par simplicité.
+[^8]: Le cachet « 8/4 » est un marquage administratif dont la signification exacte n'est pas certaine. Il pourrait s'agir d'un numéro de tournée du facteur, d'un numéro de secteur postal, ou d'une cote d'archivage. Ce type de marquage est courant sur les cartes postales anciennes. On peut l'encoder avec `<stamp>` puisqu'il s'agit d'une marque apposée sur le document, mais on pourrait également le considérer comme une lacune (avec `<gap/>`) si l'on n'est pas sûr de sa nature. Nous choisissons ici de l'encoder comme un cachet, par simplicité.
 
-[^10]: Choix éditorial de cette leçon. Contrairement à ce qui est fait dans la version originale de la leçon, où les cachets et timbres sont transcrits en minuscules (la casse étant jugée non pertinente pour le contenu), nous avons choisi ici de conserver les majuscules telles qu'elles apparaissent sur la carte, afin de rester plus fidèle à la représentation visuelle du document. Ce choix n'a pas d'incidence sur le contenu sémantique. Pour plus de détails sur la distinction entre représentation visuelle et représentation sémantique, le lecteur pourra se reporter à la [première leçon](https://programminghistorian.org/fr/lecons/introduction-a-tei-1).
+[^9]: Choix éditorial de cette leçon. Contrairement à ce qui est fait dans la version originale de la leçon, où les cachets et timbres sont transcrits en minuscules (la casse étant jugée non pertinente pour le contenu), nous avons choisi ici de conserver les majuscules telles qu'elles apparaissent sur la carte, afin de rester plus fidèle à la représentation visuelle du document. Ce choix n'a pas d'incidence sur le contenu sémantique. Pour plus de détails sur la distinction entre représentation visuelle et représentation sémantique, le lecteur pourra se reporter à la [première leçon](https://programminghistorian.org/fr/lecons/introduction-a-tei-1).
 
-[^11]: L'attribut `@break="no"` est utilisé lorsqu'un mot est coupé en fin de ligne. Il se place sur le `<lb/>` de la ligne suivante. Voir la [documentation TEI](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.html#tei_att.break) pour plus d'informations. Dans notre page, aucun mot n'est coupé en fin de ligne, mais cet attribut apparaît dans d'autres pages du manuscrit.
+[^10]: L'attribut `@break="no"` est utilisé lorsqu'un mot est coupé en fin de ligne. Il se place sur le `<lb/>` de la ligne suivante. Voir la [documentation TEI](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.html#tei_att.break) pour plus d'informations. Dans notre page, aucun mot n'est coupé en fin de ligne, mais cet attribut apparaît dans d'autres pages du manuscrit.
 
-[^12]: L'attribut `@place` accepte des valeurs en langue naturelle. Dans cette leçon, nous utilisons `@place="au-dessus"`, en français. La TEI recommande également des valeurs en anglais, comme `above`, `margin`, `inline`, etc. Mais les deux sont valides.
+[^11]: L'attribut `@place` accepte des valeurs en langue naturelle. Dans cette leçon, nous utilisons `@place="au-dessus"`, en français. La TEI recommande également des valeurs en anglais, comme `above`, `margin`, `inline`, etc. Mais les deux sont valides.

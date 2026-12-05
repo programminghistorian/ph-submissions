@@ -607,15 +607,15 @@ Bien que VS Code nous indique que notre code est valide syntaxiquement en XML, n
 >Nous avons choisi ici un manuscrit qui permet de retrouver la plupart de ces éléments. Certains aspects, propres au document d'Acosta de Samper, ne seront pas repris directement dans l'encodage de Sand. Nous les signalerons dans les notes de bas de page, où le lecteur trouvera des réflexions sur ces éléments.
 >
 
-Pour ce deuxième exemple, nous étudierons un extrait du manuscrit de _Les Maîtres sonneurs_, un roman de George Sand publié en 1857. Ce fragment est intéressant pour nos fins, car il introduit des corrections, des ratures et une citation, entre autres particularités textuelles.
+Pour ce deuxième exemple, nous étudierons un extrait du manuscrit de _Les Maîtres sonneurs_, un roman de George Sand publié en 1857. Ce fragment est intéressant pour nos propos, car il comporte des corrections, des ratures et une citation, entre autres particularités textuelles.
 
-L'image de la première page du manuscrit, où figure le titre de l'œuvre et de la veillée, est la suivante :
+L'image de la première page du manuscrit, où figurent le titre de l'œuvre et de la veillée, est la suivante :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-03.png" alt="Visual description of figure image" caption="Figure 3. Page 1 du manuscrit des Maîtres sonneurs : titre, mention du second volume et de la 16e veillée." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-03.png" alt="Visual description of figure image" caption="Figure 3. Première page du manuscrit des Maîtres sonneurs de la seizième veillée où nous pouvons observer le titre de l’œuvre, la mention du second volume et le titre présentant la seizième veillée." %}
 
-Nous travaillerons sur un extrait de la 16e veillée, correspondant à la page 6 du manuscrit. L'image de cette page est la suivante :
+Nous travaillerons sur un extrait de la 16<sup>e</sup> veillée, correspondant à la page 6 du manuscrit. Voici l'image de cette page :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-04.png" alt="Visual description of figure image" caption="Figure 4. Page 6 du manuscrit des Maîtres sonneurs (16e veillée)." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-04.png" alt="Visual description of figure image" caption="Figure 4. Page six du manuscrit des Maîtres sonneurs (seizième veillée)." %}
 
 ### Le `<teiHeader>`
 
@@ -654,17 +654,19 @@ Dans notre cas, le  `<teiHeader>` de ce document sera le suivant :
 </teiHeader>
 ```
 
-Comme nous n'encodons qu'une seule page pour cet exercice, nous l'avons indiquée explicitement dans les métadonnées de notre document. Si nous voulions encoder tout le texte des _Maîtres sonneurs_, il ne serait pas nécessaire de préciser cette information. Par ailleurs, comme notre texte objet est un manuscrit dont le lieu et la date de composition sont connus (Paris, 1857), nous les indiquons dans le `<sourceDesc>`.
+Comme nous n'encodons qu'une seule page pour cet exercice, nous l'avons indiquée explicitement dans les métadonnées de notre document. Si nous voulions encoder l'intégralité du texte des _Maîtres sonneurs_, il ne serait pas nécessaire de préciser cette information. Par ailleurs, étant donné que notre texte est un manuscrit dont nous connaissons le lieu et la date de rédaction (Paris, 1857), nous les indiquons dans le `<sourceDesc>`.
 
 
 ### Le `<text>`
 
-L'élément [`<text>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-text.html) contient tout le texte du document. Il est composé d'un élément [`<body>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-body.html) (corps), qui contient le corps principal du texte. C'est dans le `<body>` que nous placerons notre `<div>`.
+L'élément [`<text>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-text.html) contient tout le texte du document. Il est composé d'un élément [`<body>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-body.html) (corps), qui contient le corps principal du texte.
 
-Avant d'encoder le dialogue lui-même, encadrons-le dans un élément [`<div>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-div.html) (division), comme nous l'avons fait pour la carte postale. Nous utilisons ici deux attributs. Le premier, `@type`, prend la valeur `veillee`, pour indiquer qu'il s'agit d'une veillée du roman. Le second, `@n`, prend la valeur `16`, pour indiquer qu'il s'agit de la 16e veillée. Cela nous permet de situer le passage dans l'œuvre.
+Avant d’encoder le dialogue lui-même, nous plaçons le texte de la page dans un élément [`<div>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-div.html) (division), lui-même placé dans le [`<body>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-body.html), comme nous l'avons fait pour la carte postale de l'exemple précédent. Nous lui associons deux attributs : 
 
-xml
+1. Le premier, `@type`, prend la valeur `veillee`, pour indiquer qu'il s'agit d'une veillée du roman.
+2. Le second, `@n`, prend la valeur `16`, pour indiquer qu'il s'agit de la 16<sup>e</sup> veillée. Cela nous permet de situer le passage dans l'œuvre.
 
+```xml
 <text>
  <body>
  <div type="veillee" n="16">
@@ -674,10 +676,11 @@ xml
  </div>
  </body>
 </text>
+```
 
 À première vue, nous pouvons distinguer plusieurs phénomènes sémantiques intéressants dans notre page, illustrés avec des couleurs sur l'image suivante :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-05.png" alt="Visual description of figure image" caption="Figure 5. Page 6 du manuscrit des Maîtres sonneurs, avec les différents phénomènes sémantiques signalés par des couleurs." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-05.png" alt="Visual description of figure image" caption="Figure 5. Page six du manuscrit des Maîtres sonneurs, avec les différents phénomènes sémantiques à aborder lors de la leçon, signalés par des couleurs." %}
 
 
 Les phénomènes identifiés sont les suivants :
@@ -696,21 +699,24 @@ Maintenant, nous verrons comment encoder chacun de ces phénomènes.
 
 #### 1. La pagination (bleu turquoise)
 
-Dans le manuscrit de George Sand, il y a une seule forme de pagination. Nous trouvons le numéro tapé à la machine à écrire à droite, en haut de la page. Ce numéro ne fait pas partie du texte manuscrit. Probablement, il a été ajouté ultérieurement, par quelqu'un (un archiviste ou un bibliothécaire, par exemple).
+Dans le manuscrit de George Sand, il y a une seule forme de pagination. Nous trouvons le numéro tapé à la machine à écrire à droite, en haut de la page. Ce numéro ne fait pas partie du texte manuscrit. Probablement, il a été ajouté ultérieurement, par une personne autre que l'auteure (un archiviste ou un bibliothécaire, par exemple).
 
-La TEI nous offre l'élément `<pb/>` (*page break*, saut de page) pour marquer le passage d'une page à une autre. Cet élément, placé au début de la nouvelle page, c'est un jalon (*milestone*), comme `<lb/>` que nous avons déjà mentionné dans notre exercice de la carte postale.
+En TEI, l'élément `<pb/>` (*page break*, saut de page) permet de marquer le passage d'une page à une autre. Cet élément, placé au début de la nouvelle page, c'est une borne (*milestone*), comme `<lb/>` (déjà mentionné dans notre exercice de la carte postale).
 
-Comme nous nous intéressons uniquement à ce qui a été écrit à la main dans cette page, nous ne l'encoderons pas. Mais si le numéro avait été manuscrit, nous aurions pu l'encoder de deux manières.
+Comme nous nous intéressons uniquement à ce qui a été écrit à la main dans cette page, nous choisissons de ne pas l’encoder. Mais si le numéro avait été manuscrit, nous aurions pu l'encoder de deux manières.
 
-La première consiste à utiliser `<pb/>` avec l'attribut `@n`. L'attribut `@n` sert à donner un numéro ou un identifiant à un élément. Ici, il indiquerait le numéro de la page. Cela donnerait :
+La première consiste à utiliser `<pb/>` avec l'attribut `@n`. Dans ce cas, `<pb/>` marque le début de la page et `@n` précise son numéro. Cela donnerait :
 
 ```xml
 <pb n="6"/>
 ```
 
-Dans ce cas, `<pb/>` marque le début de la page 6, et `@n="6"` précise son numéro. C'est la manière la plus simple et la plus courante d'encoder une pagination.
+C'est la manière la plus simple et la plus courante d'encoder une pagination.
 
-La deuxième manière consiste à utiliser l'élément `<ab>` (bloc anonyme) avec l'attribut `@hand` (main). L'attribut `@hand` sert à indiquer la main qui a écrit un texte. Cela permet de distinguer, par exemple, un texte écrit par Sand d'un texte écrit par un archiviste. Pour utiliser `@hand`, il faut d'abord définir les mains dans un endroit du document prévu à cet effet. On utilise pour cela l'élément `<standOff>` et une liste de personnes (`<listPerson>`). Voici comment cela se présenterait :
+La deuxième manière 
+Si nous souhaitions encoder le fait que cette pagination n’ait pas été écrite par George Sand mais vienne d’un archiviste, nous pourrions aussi utiliser l’élément `<ab>` (bloc anonyme) avec l'attribut `@hand` (main). La TEI (Text Encoding Initiative) propose en effet [plusieurs façons](https://tei-c.org/release/doc/tei-p5-doc/en/html/PH.html#PHDH) d’indiquer l’identité des personnes qui ont rédigé un document. En critique textuelle, on parle de « mains » lorsqu’il s’agit d’un texte manuscrit. L'attribut `@hand` peut-être utilisé dans de nombreux éléments TEI pour préciser cette responsabilité.
+
+Pour l'utiliser, il faut d'abord définir à qui chaque « main » fait référence, dans un endroit du document prévu à cet effet. On peut utiliser pour cela l'élément `<standOff>`, placé entre le <teiHeader> et le <text>, suivi d'une liste de personnes (`<listPerson>`). Voici comment cela se présenterait :
 
 ```xml
 <standOff>
@@ -719,55 +725,60 @@ La deuxième manière consiste à utiliser l'élément `<ab>` (bloc anonyme) ave
  <persName>George Sand</persName>
  </person>
  <person xml:id="LA">
- <name>L'Archiviste</name>
+ <name>L'archiviste</name>
  </person>
  </listPerson>
 </standOff>
 ```
 
-Dans cette liste, on définit deux personnes. La première est George Sand, avec un identifiant (`@xml:id="GS"`) et son nom (`<persName>George Sand</persName>`). La seconde est L'Archiviste, avec un identifiant (`@xml:id="LA"`) et son nom (`<name>L'Archiviste</name>`). Comme il ne s'agit pas d'une personne identifiée par un nom propre, on utilise `<name>` plutôt que `<persName>`.
+Cette liste permet de définir deux références auxquelles est attribué un identifiant unique avec l’attribut @xml:id ayant pour valeurs les initiales de chacun : 
 
-Une fois ces définitions faites, on peut y faire référence ailleurs dans le document en utilisant le signe `#`. C'est pourquoi on écrit `@hand="#GS"` ou `@hand="#LA"` : le `#` indique que l'on renvoie à un identifiant déjà défini. Cela donnerait, pour le numéro de page :
+1. La première est George Sand. Ici, il s'agit d'un nom de personne, nous l'encodons avec `<persName>`.
+2. La seconde est l'archiviste. Comme il ne s’agit pas d’une personne identifiée par un nom propre, nous l’encodons donc avec `<name>`.
+
+À noter que si nous souhaitions inclure des informations supplémentaires à leur sujet (années de naissance et de décès, profession, localisation géographique, etc.), nous pourrions le faire avec d’autres éléments[^10].
+
+Une fois ces définitions établies, on peut y faire référence ailleurs dans le document en utilisant leur valeur dans l'attribut, avec le signe `#` qui renvoie à un identifiant déjà défini. On écrira ainsi `@hand="#GS"` ou `@hand="#LA"`. Pour le texte écrit de la main de George Sand, cela donnerait donc :
 
 ```xml
 <ab hand="#GS">6</ab>
 ```
 
-ou, si le numéro avait été écrit par l'archiviste :
+Pour le numéro de page ajouté par l'archiviste :
 
 ```xml
 <ab hand="#LA">6</ab>
 ```
 
-Cette seconde manière est plus complexe, mais elle permet de distinguer précisément qui a écrit quoi. Dans le cas où un manuscrit contiendrait plusieurs mains, il faudrait définir ces mains dans un élément `<standOff>`, placé entre le `<teiHeader>` et le `<text>`, comme nous l'avons vu dans l'encodage du manuscrit d'Acosta de Samper, dans [la leçon originale en espagnol](https://programminghistorian.org/es/lecciones/introduccion-a-tei-2). Cet élément contient une liste de personnes (`<listPerson>`), où chaque main est identifiée par un identifiant unique (`@xml:id`). C'est cet identifiant que l'on utilise ensuite dans l'attribut `@hand` pour indiquer qui a écrit quoi.
+Cette seconde manière est plus complexe, mais elle permet de distinguer précisément qui a écrit quoi[^11].
 
-Dans notre cas, le numéro est tapé à la machine. Il ne fait donc pas partie du texte manuscrit. Or, dans cette leçon, nous nous concentrons uniquement sur ce qui a été écrit à la main. Cependant, nous avons tenu à mentionner ces hypothèses parce qu'elles montrent une richesse de la TEI : la possibilité d'encoder non seulement le texte, mais aussi qui l'a écrit, quand, et comment. C'est une dimension essentielle pour les manuscrits qui contiennent plusieurs mains.
-
-Pour notre encodage final, nous ne tiendrons donc pas compte du numéro de page. Nous nous concentrerons uniquement sur le texte manuscrit, et sur les phénomènes que nous avons identifiés ensemble.
+Comme annoncé plus haut, dans le cadre de notre encodage, nous avons choisi de nous concentrer uniquement sur le texte manuscrit et nous ne tiendrons donc pas compte du numéro de page tapé à la machine.
 
 #### 2. Le texte principal (vert clair)
 
-Le texte principal est constitué de l'ensemble qui court sur les 28 lignes de la page 6 du manuscrit. Il forme une unité structurelle, encadrée en vert clair sur l'image de la présentation du document.
+Le texte principal est constitué de l'ensemble des 28 lignes de la page 6 du manuscrit. Il forme une unité structurelle, encadrée en vert clair sur l'image de la présentation du document.
 
-Commençons par encoder avec les éléments que nous connaissons déjà : [`<p>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-p.html) (paragraphe) et [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-lb.html) (saut de ligne). Chaque ligne est numérotée, comme nous l'avons fait pour la carte postale, avec l'attribut `@n`.
+Commençons par l'encoder avec les éléments que nous connaissons déjà : 
+- [`<p>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-p.html) (paragraphe),
+- [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-lb.html) (saut de ligne). Chaque ligne est numérotée avec l'attribut `@n`.
 
 ```xml
 <p>
   <lb n="1"/>—non, répondit <persName>Huriel</persName>, avec une grande assurance
   <lb n="2"/>à moins que Joseph ne soit mort si bien guéri
   <lb n="3"/>de son amour et de sa maladie qu'il puisse
-  <lb n="4"/>renoncer à elle. J'aime Joseph autant que vous
+  <lb n="4"/>renoncer à elle. J'aime <persName>Joseph</persName> autant que vous
   <lb n="5"/>l'aimez, mes bons enfans ; et d'ailleurs, il m'a fait
   <lb n="6"/>ses confidences, il m'a pris pour son conseil et
   <lb n="7"/>son soutien, je ne le veux pas tromper, ni
   <lb n="8"/>le contrecarrer.
-  <lb n="9"/>—mais Brulette ne veut pas de lui pour amant
+  <lb n="9"/>—mais <persName>Brulette</persName> ne veut pas de lui pour amant
   <lb n="10"/>et mari, et peutêtre vaudrait-il mieux qu'il
   <lb n="11"/>le sut le plus tot possible. Je me chargerais
   <lb n="12"/>bien de le raisonner, si personne n'osai, et il
   <lb n="13"/>y a chez vous une personne qui pourrait rendre
-  <lb n="14"/>Joseph heureux, tandis qu'il ne le sera point par
-  <lb n="15"/>Brulette. Il aura beau attendre, plus il se flattera,
+  <lb n="14"/><persName>Joseph</persName> heureux, tandis qu'il ne le sera point par
+  <lb n="15"/><persName>Brulette</persName>. Il aura beau attendre, plus il se flattera,
   <lb n="16"/>plus le coup lui paraîtra dur à porter : au lieu
   <lb n="17"/>que, s'il ouvrait les yeux sur la véritable attache
   <lb n="18"/>qu'il peut trouver ailleurs....
@@ -780,36 +791,32 @@ Commençons par encoder avec les éléments que nous connaissons déjà : [`<p>`
   <lb n="25"/>pressé de faire son
   <lb n="26"/>bonheur aux dépens de celui des autres. Il faut, quant
   <lb n="27"/>à moi, que je parte, car je répondrais trop mal
-  <lb n="28"/>aux gens qui me demanderaient où a passé Malzac
+  <lb n="28"/>aux gens qui me demanderaient où a passé <persName>Malzac</persName>
 </p>
 ```
 
-Plusieurs choses doivent être signalées sur cette première version.
+Plusieurs points méritent d'être soulignés concernant cette première version.
 
 Premièrement, nous avons encodé le texte ligne par ligne avec [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-lb.html) et l'attribut `@n`, comme nous l'avons fait pour la carte postale. Cela permet de conserver la structure matérielle du manuscrit, et de retrouver chaque ligne dans la transcription.
 
-Deuxièmement, nous avons encodé le nom « Huriel » avec l'élément [`<persName>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-persName.html) (_person name_, nom de personne), comme nous l'avons fait pour « Gounod » et « Saint-Saëns » dans la carte postale. Cela permet d'identifier les noms de personnes dans le texte.
+Deuxièmement, nous avons encodé les noms « Huriel », « Joseph », « Brulette » et « Malzac » avec l'élément [`<persName>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-persName.html) (_person name_, nom de personne), afin d'identifier les noms de personnes dans le texte.
 
-Troisièmement, nous avons encodé les deux substitutions de la ligne 12 : « personne » remplacé par « les autres », et « n'osai » remplacé par « n'osaient ». Pour cela, nous utilisons l'élément [`<subst>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-subst.html) (substitution), qui relie le texte supprimé ([`<del>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-del.html)) et le texte ajouté ([`<add>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-add.html)). Nous reviendrons plus en détail sur cet encodage dans la partie consacrée aux substitutions.
-
-Quatrièmement, lorsqu'un mot est coupé en fin de ligne, on n'écrit pas de trait d'union. On utilise l'attribut [`@break`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.html#tei_att.break) avec la valeur `no` pour indiquer que le mot continue sur la ligne suivante.[^11] Dans notre page, aucun mot n'est coupé en fin de ligne, donc nous n'utilisons pas cet attribut ici. Mais il est utile de le mentionner, car il apparaîtra dans d'autres pages du manuscrit.
-
-Nous verrons dans les parties suivantes comment intégrer les autres phénomènes identifiés (ratures, graphies anciennes, citation, mot illisible) dans ce texte.
-
+Enfin, si un mot est coupé en fin de ligne — ce qui n'est pas le cas dans notre page d'exemple, mais se produit sur d'autres pages de ce manuscrit —, on utilise l'attribut [`@break`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.html#tei_att.break) avec la valeur `no` pour indiquer que le mot continue sur la ligne suivante[^12]. 
 
 #### 3. Les ratures avec mot visible (jaune)
 
 Aux lignes 2 et 8, nous trouvons des ratures sous lesquelles un mot reste visible. Ces ratures sont encadrées en jaune sur l'image.
 
-La TEI nous offre l'élément [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-del.html) (deletion, suppression) pour encoder un passage qui a été supprimé dans le manuscrit. Cet élément peut contenir du texte, ou d'autres éléments.
+La TEI nous offre l'élément [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-del.html) (deletion, suppression) pour encoder un passage qui a été supprimé. Cet élément peut contenir du texte, ou d'autres éléments.
 
-Lorsque le mot raturé est difficile à lire, on peut l'encoder avec l'élément [`<unclear>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-unclear.html), qui signale une lecture difficile ou une difficulté à reconnaître ce qui a été raturé.
+Lorsque le mot raturé est difficile à lire, on peut l'encoder avec l'élément [`<unclear>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-unclear.html), qui signale des difficultés pour transcrire avec certitude ce qui apparaît dans la source.
 
 À la ligne 2, le mot raturé est « mort », alors notre encodage serait :
 
 ```xml
 <del><unclear>mort</unclear></del>
 ```
+
 À la ligne 8, le mot raturé est « le » :
 
 ```xml
@@ -848,19 +855,18 @@ Ces deux ratures s'intègrent dans le texte principal de la manière suivante :
 
 #### 5. Les substitutions (noir)
 
-À la ligne 12, deux cas apparaissent. Sand a modifié le texte de deux manières différentes. Ces modifications sont encadrées en noir sur l'image.
+À la ligne 12, Georges Sand a modifié le texte de deux manières différentes. Ces modifications sont encadrées en noir sur l'image.
 
 **Premier cas : une substitution**
 
-Sand a raturé « personne » et a ajouté « les autres » au-dessus. C'est une substitution.
+Georges Sand a raturé « personne » et a ajouté « les autres » au-dessus. C'est une substitution.
 
 La TEI nous offre trois éléments pour encoder une substitution :
 
--   [`<subst>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-subst.html) (substitution), qui relie les deux parties.
 -   [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-del.html) (deletion, suppression), pour le texte supprimé.
 -   [`<add>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-add.html) (addition, ajout), pour le texte ajouté.
+-   [`<subst>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-subst.html) (substitution), qui relie les deux parties.
     
-
 Ces trois éléments s'imbriquent de la manière suivante :
 
 ```xml
@@ -869,9 +875,9 @@ Ces trois éléments s'imbriquent de la manière suivante :
  <add>texte ajouté</add>
 </subst>
 ```
-Lorsque l'ajout est ailleurs que dans le flux du texte, on précise son emplacement avec l'attribut [`@place`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.place.html). Ici, « les autres » est écrit au-dessus de la rature, donc on utilise `@place="au-dessus"`.[^12]
+On peut préciser l'emplacement de l'ajout avec l'attribut [`@place`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.place.html). Ici, « les autres » est écrit au-dessus de la rature, donc on utilise `@place="au-dessus"`.[^13]
 
-Dans notre cas, cela donne :
+Cela donne donc :
 
 ```xml
 si <subst><del>personne</del><add place="au-dessus">les autres</add></subst>
@@ -879,43 +885,50 @@ si <subst><del>personne</del><add place="au-dessus">les autres</add></subst>
 
 **Second cas : un ajout**
 
-Sand n'a pas raturé « n'osai ». Elle a ajouté « nt » à la fin du mot, qui devient ainsi « n'osaient ». Elle a également repassé le verbe à l'encre d'une autre couleur, mais le mot d'origine reste lisible.
+George Sand n'a pas raturé « n'osai ». Elle a ajouté « ent » à la fin du mot, qui devient ainsi « n'osaient ». Elle a également repassé le verbe à l'encre d'une autre couleur, mais le mot d'origine reste lisible.
 
 C'est un ajout, encodé avec l'élément [`<add>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-add.html) seul :
 
 ```xml
-n'osai<add>nt</add>
+n'osai<add>ent</add>
 ```
 
 La ligne 12 complète donne donc :
 
 ```xml
-<lb n="12"/>bien de le raisonner, si <subst><del>personne</del><add>les autres</add></subst> n'osai<add>nt</add>, et il
+<lb n="12"/>bien de le raisonner, si <subst><del>personne</del><add>les autres</add></subst> n'osai<add>ent</add>, et il
 ```
 
 #### 6. Les graphies anciennes (orange)
 
-Aux lignes 5, 10 et 11, nous trouvons des graphies anciennes telles que « enfans », « peutêtre », « sut », « tot ». La TEI nous offre deux manières d'encoder ces formes. 
+Aux lignes 5, 10 et 11, nous trouvons des graphies anciennes telles que « enfans », « peutêtre », « sut », « tot ». Il y aurait deux possibilités d'encoder ces formes. 
 
-La première consisterait à utiliser les éléments [`<sic>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-sic.html) (ainsi, en latin) et [`<corr>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-corr.html) (correction) :
+La première consisterait à utiliser les éléments 
+- [`<sic>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-sic.html) (ainsi, en latin) pour indiquer la version originale,
+- [`<corr>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-corr.html) (correction) pour la correction.
+
+Ces deux éléments doivent être placés à l'intérieur d'un élément pour que le processeur XML comprenne qu'ils forment une unité. Cela donnerait :
 
 ```xml
 <choice><sic>enfans</sic><corr>enfants</corr></choice>
 ```
 
-La seconde consiste à utiliser les éléments [`<orig>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-orig.html) (forme originale) et [`<reg>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-reg.html) (forme régularisée), que nous avons déjà vus dans l'exercice de la carte postale :
+La deuxième consiste à utiliser les éléments 
+- [`<orig>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-orig.html) (forme originale),
+- [`<reg>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-reg.html) (forme régularisée), que nous avons déjà vus dans l'exemple de la carte postale :
 
 ```xml
 <choice><orig>enfans</orig><reg>enfants</reg></choice>
 ```
 
-La différence entre les deux paires d'éléments est une décision éditoriale. `<sic>` et `<corr>` signalent une erreur ou une graphie que l'on corrige. `<orig>` et `<reg>` signalent une variation orthographique que l'on normalise. 
+Le choix entre les deux paires d'éléments est une décision éditoriale :
+`<sic>` et `<corr>` signalent une erreur ou une graphie que l'on corrige, alors que `<orig>` et `<reg>` signalent une variation orthographique que l'on normalise. 
 
-Nous devons donc nous demander ce que nous voulons encoder. 
-- Voulons-nous signaler que l'écriture manuscrite de Sand comporte des erreurs selon les règles d'écriture actuelles, et que nous en apportons les corrections ?
--  Souhaitons-nous montrer que ces mots appartiennent à une écriture correspondant à une autre époque, et que nous voudrions faciliter leur compréhension dans le monde actuel ?
+Nous devons donc nous demander ce que nous voulons montrer. 
+- le fait que l'écriture manuscrite de Sand comporte des erreurs selon les règles d'écriture actuelles, et que nous en apportons les corrections ?
+- le fait que ces mots appartiennent à une écriture correspondant à une autre époque, et que nous voudrions faciliter leur compréhension dans le monde actuel ?
 
-Dans notre cas, nous avons choisi `<orig>` et `<reg>`, parce que ces formes étaient en usage à l'époque de Sand : « enfans », « peutêtre », « sut » et « tot » n'étaient pas des erreurs, mais des variantes orthographiques[^13].
+Por notre part, nous avons choisi `<orig>` et `<reg>`, parce que ces formes étaient en usage à l'époque de George Sand : « enfans », « peutêtre », « sut » et « tot » n'étaient pas des erreurs, mais des variantes orthographiques.
 
 Nous encodons donc les quatre formes comme suit :
 
@@ -926,7 +939,7 @@ Nous encodons donc les quatre formes comme suit :
 <choice><orig>tot</orig><reg>tôt</reg></choice>
 ```
 
-Dans le texte, cela donne, aux lignes 5, 10 et 11 :
+Cela donne, aux lignes 5, 10 et 11 :
 
 ```xml
 <lb n="5"/>l'aimez, mes bons <choice><orig>enfans</orig><reg>enfants</reg></choice> ; et d'ailleurs, il m'a fait
@@ -938,19 +951,15 @@ Dans le texte, cela donne, aux lignes 5, 10 et 11 :
 
 À la ligne 15, un mot est difficile à identifier. Il est encadré en pourpre sur l'image.
 
-La TEI nous offre l'élément [`<unclear>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-unclear.html) pour signaler un passage dont la lecture est incertaine. Nous l'avons déjà utilisé pour les ratures avec mot visible, mais ici il est utilisé seul, pour un mot qui n'est pas raturé mais dont la graphie est difficile à déchiffrer.
+La TEI nous offre l'élément [`<unclear>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-unclear.html) pour signaler un passage dont la lecture est incertaine. Nous l'avons déjà utilisé au sein d'un élément `<del>` pour les ratures avec mot visible, et nous allons l'utiliser ici seul pour un mot qui n'est pas raturé mais qui est difficile à déchiffrer.
 
-```xml
-<unclear>Il</unclear>
-```
-
-Dans le texte, cela donne, à la ligne 15, où nous devinons plutôt grâce au texte qui suit qu'il s'agit du mot « Il », mais de manière isolée, il aurait été dur à dévoiler. Donc, nous encodons comme suit :
+Nous devinons grâce au texte qui suit qu'il doit s'agir du mot « Il ». Nous encodons donc comme suit la ligne 15 :
 
 ```xml
 <lb n="15"/>Brulette. <unclear>Il</unclear> aura beau attendre, plus il se flattera,
 ```
 
-L'élément `<unclear>` peut prendre un attribut [`@cert`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.responsibility.html) (certainty, certitude) pour indiquer le degré de certitude de la lecture, avec les valeurs `low`, `mid` ou `high`. Cet attribut est optionnel. Nous ne l'utilisons pas ici, car nous ne cherchons pas à quantifier notre incertitude.
+L'élément `<unclear>` peut prendre un attribut [`@cert`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.global.responsibility.html) (certainty, certitude) avec les valeurs `low`, `mid` ou `high` pour indiquer le degré de certitude de la l'interprétation. Cet attribut est optionnel et nous ne l'utilisons pas ici, car nous ne cherchons pas à quantifier notre incertitude.
 
 #### 8. La citation (marron)
 
@@ -968,19 +977,17 @@ Dans le manuscrit, la citation n'est pas encadrée par des guillemets. Nous les 
 <corr>« </corr><quote>toutes choses sont en la main de Dieu</quote><corr> »</corr>
 ```
 
-Dans le texte, cela donne, à la ligne 23 :
+Voici donc l'encodage de la ligne 23 :
 
 ```xml
 <lb n="23"/>rouge : <corr>« </corr><quote>toutes choses sont en la main de Dieu</quote><corr> »</corr> ;
 ```
 
-Et de cette manière. nous avons fait le tour par tous les phénomènes énoncés.
-
+☺ Nous avons fait le tour de tous les phénomènes énoncés !
 
 ### Code complet du document
 
-
-Après tout ce voyage grâce à la main de George Sand, nous pouvons présenter [le code complet](https://github.com/programminghistorian/ph-submissions/tree/gh-pages/assets/introduction-a-tei-2/maitres-sonneurs.xml) du document TEI de la page 6 du manuscrit des _Maîtres sonneurs_ :
+Voici [le code complet](https://github.com/programminghistorian/ph-submissions/tree/gh-pages/assets/introduction-a-tei-2/maitres-sonneurs.xml) en XML-TEI de la page 6 du manuscrit des _Maîtres sonneurs_ de George Sand :
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1020,20 +1027,20 @@ Après tout ce voyage grâce à la main de George Sand, nous pouvons présenter 
  <div type="veillee" n="16">
  <p>
  <lb n="1"/>—non, répondit <persName>Huriel</persName>, avec une grande assurance
- <lb n="2"/>à moins que Joseph ne soit <del><unclear>mort</unclear></del> si bien guéri
+ <lb n="2"/>à moins que <persName>Joseph</persName> ne soit <del><unclear>mort</unclear></del> si bien guéri
  <lb n="3"/>de son amour et de sa maladie qu'il puisse
- <lb n="4"/>renoncer à elle. J'aime Joseph autant que vous
+ <lb n="4"/>renoncer à elle. J'aime <persName>Joseph</persName> autant que vous
  <lb n="5"/>l'aimez, mes bons <choice><orig>enfans</orig><reg>enfants</reg></choice> ; et d'ailleurs, il m'a fait
  <lb n="6"/>ses confidences, il m'a pris pour son conseil et
  <lb n="7"/>son soutien, je ne le veux pas tromper, ni
  <lb n="8"/><del><unclear>le</unclear></del> contrecarrer.
- <lb n="9"/>—mais Brulette ne veut pas de lui pour amant
+ <lb n="9"/>—mais <persName>Brulette</persName> ne veut pas de lui pour amant
  <lb n="10"/>et mari, et <choice><orig>peutêtre</orig><reg>peut-être</reg></choice> vaudrait-il mieux qu'il
  <lb n="11"/>le <choice><orig>sut</orig><reg>sût</reg></choice> le plus <choice><orig>tot</orig><reg>tôt</reg></choice> possible. Je me chargerais
  <lb n="12"/>bien de le raisonner, si <subst><del>personne</del><add place="au-dessus">les autres</add></subst> n'osai<add>nt</add>, et il
  <lb n="13"/>y a chez vous une personne qui pourrait rendre
- <lb n="14"/>Joseph heureux, tandis qu'il ne le sera point par
- <lb n="15"/>Brulette. <unclear>Il</unclear> aura beau attendre, plus il se flattera,
+ <lb n="14"/><persName>Joseph</persName> heureux, tandis qu'il ne le sera point par
+ <lb n="15"/><persName>Brulette</persName>. <unclear>Il</unclear> aura beau attendre, plus il se flattera,
  <lb n="16"/>plus le coup lui paraîtra dur à porter : au lieu
  <lb n="17"/>que, s'il ouvrait les yeux sur la véritable attache
  <lb n="18"/>qu'il peut trouver ailleurs....
@@ -1046,7 +1053,7 @@ Après tout ce voyage grâce à la main de George Sand, nous pouvons présenter 
  <lb n="25"/><del><gap reason="rature illisible"/></del> pressé de faire son
  <lb n="26"/>bonheur aux dépens de celui des autres. Il faut, quant
  <lb n="27"/>à moi, que je parte, car je répondrais trop mal
- <lb n="28"/>aux gens qui me demanderaient où a passé Malzac
+ <lb n="28"/>aux gens qui me demanderaient où a passé <persName>Malzac</persName>
  </p>
  </div>
  </body>
@@ -1054,74 +1061,72 @@ Après tout ce voyage grâce à la main de George Sand, nous pouvons présenter 
 </TEI>
 ```
 
-Bien que VS Code nous indique que notre code est syntaxiquement valide en XML, nous pouvons vérifier qu'il est également sémantiquement valide en TEI à l'aide du [TBE Validation Service](https://teibyexample.org/tools/TBEvalidator.htm) :
+Bien que Visual Studio Code nous indique que notre code est valide syntaxiquement en XML, nous pouvons vérifier qu'il est également valide sémantiquement en TEI à l'aide du [TBE Validation Service](https://teibyexample.org/tools/TBEvalidator.htm) :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-06.png" alt="Visual description of figure image" caption="Figure 6. Validation TEI de notre encodage des Maîtres sonneurs en TBE Validation Service. La couleur verte après *Validation Result* indique que notre validation a eu du succès. S'il y avait des erreurs, nous aurions un message en rouge." %}
-
+{% include figure.html filename="fr-tr-introduction-a-tei-2-06.png" alt="Visual description of figure image" caption="Figure 6. Validation TEI de notre encodage des Maîtres sonneurs en TBE Validation Service. La couleur verte après *Validation Result* indique que notre validation est réussie. S'il y avait des erreurs, nous aurions un message en rouge." %}
 
 ## Conclusion
 
-
-Dans cette deuxième partie de la leçon, nous avons étudié deux exemples d'encodage de textes brefs en TEI.
+Dans cette deuxième partie de la leçon, nous avons étudié deux exemples d'encodage de textes en TEI.
 
 Le premier exemple était une carte postale de Frédéric Mistral à Camille Saint-Saëns. Nous avons appris à :
 
--   structurer un document TEI en divisions (`<div>`).
--   encoder des noms de personnes (`<persName>`) et de lieux (`<placeName>`).
--   distinguer une forme originale d'une forme régularisée (`<orig>`, `<reg>`).
--   encoder une abréviation et son développement (`<abbr>`, `<expan>`).
--   encoder une signature (`<signed>`).
--   encoder une adresse (`<address>`, `<addrLine>`, `<opener>`).
--   encoder une mise en évidence graphique (`<hi rend="underline">`).
--    encoder des timbres et des cachets (`<stamp>`, `<ab>`, `<gap/>`).
+-   structurer un document TEI en divisions (`<div>`),
+-   encoder des noms de personnes (`<persName>`) et de lieux (`<placeName>`),
+-   distinguer une forme originale d'une forme régularisée (`<orig>`, `<reg>`),
+-   encoder une abréviation et son développement (`<abbr>`, `<expan>`),
+-   encoder une signature (`<signed>`),
+-   encoder une adresse (`<address>`, `<addrLine>`, `<opener>`),
+-   encoder une mise en évidence graphique (`<hi rend="underline">`),
+-   encoder des timbres et des cachets (`<stamp>`, `<ab>`, `<gap/>`),
     
 Le second exemple était un extrait du manuscrit des _Maîtres sonneurs_ de George Sand. Nous avons appris à :
 
--   encoder une pagination (`<pb/>`).
--   encoder des ratures et des suppressions (`<del>`).
--   encoder des mots difficiles à lire (`<unclear>`).
--   encoder des lacunes (`<gap/>`).
-- encoder des substitutions (`<subst>`) et des ajouts (`<add>`).
-- encoder des graphies anciennes (`<orig>`, `<reg>`).
-- encoder une citation (`<quote>`).
-- signaler une intervention éditoriale (`<corr>`).
-    
+-   encoder une pagination (`<pb/>`),
+-   encoder des ratures et des suppressions (`<del>`),
+-   encoder des mots difficiles à lire (`<unclear>`),
+-   encoder des lacunes (`<gap/>`),
+-   encoder des substitutions (`<subst>`) et des ajouts (`<add>`),
+-   encoder des graphies anciennes (`<orig>`, `<reg>`),
+-   encoder une citation (`<quote>`),
+-   signaler une intervention éditoriale (`<corr>`).
 
-Nous avons également vu que la TEI offre souvent plusieurs manières d'encoder un même phénomène, et que le choix dépend des objectifs du projet. C'est ce qui fait la richesse et la souplesse de la TEI.
-
-
-## Épilogue : transformer un document TEI
+Nous avons également vu que la TEI peut offrir plusieurs manières d'encoder un même phénomène, et que le choix d'encodage dépend des objectifs du projet. C'est ce qui fait la richesse et la souplesse de la TEI.
 
 
-Nous avons appris à encoder deux textes en TEI : une carte postale et un extrait du manuscrit des _Maîtres sonneurs_. Mais maintenant, nous pouvons nous demander que faire de ces encodages ?
+## Épilogue : transformer un document TEI sans XSLT
 
-L'encodage est un but en soi. Il s'agit d'un travail analytique sur le texte. Mais il s'inscrit aussi dans une chaîne plus longue de traitement, de transformation et de publication. Donc, une deuxième tâche de réflexion, c'est de se demander ce que l'on veut faire avec notre encodage en XML-TEI. Pour transformer un document TEI en un autre format (HTML, PDF, DOCX, ePub, etc.), il faut d'autres outils. La TEI n'est qu'un langage d'encodage.
+Nous avons appris à encoder deux textes en TEI : une carte postale et un extrait du manuscrit des _Maîtres sonneurs_. Mais, que pouvons-nous faire avec ces encodages ?
 
-Il existe des outils simples pour transformer un document TEI sans avoir à écrire de code XSLT. L'un d'eux est [TEIGarage](https://teigarage.tei-c.org/), un service en ligne créé par le consortium TEI. Il permet de convertir un document TEI en XHTML, PDF, DOCX, ePub, etc.
+L'encodage est un but en soi dans la mesure où il s'agit d'un travail d'analyse du texte. Cependant, l'encodage en TEI n'est qu'une étape dans une chaîne plus longue de traitement, d'analyse et de publication de textes. En soi, la TEI n'est qu'un langage d'encodage. Pour transformer un document TEI en d'autres formats (HTML, PDF, DOCX, ePub, etc.), il faut d'autres outils, comme le langage de transformation [XSLT](https://www.w3.org/TR/xslt/) (que nous n'aborderons pas dans cette leçon).
 
-Avant de commencer, il faut s'assurer que le document TEI est syntaxiquement et sémantiquement valide. Sinon, TEIGarage ne pourra pas le traiter. Pour cela, on utilise un outil comme le [TBE Validation Service](https://teibyexample.org/tools/TBEvalidator.htm), que nous avons déjà mentionné. Nos deux documents ont été validés avec cet outil, nous pouvons donc passer à la transformation. Il faut également avoir sous la main le fichier .xml que nous avons créé dans Visual Studio Code (ou dans l'éditeur de votre choix), car c'est ce fichier que nous allons téléverser sur le site d'TEIGarage.
+Il existe des outils gratuits pour convertir un document TEI dans d’autres formats. Parmi eux, on trouve [teiPublisher](https://tei-publisher.org/index.html?lang=fr) (avec [son extension pour VS Code](https://marketplace.visualstudio.com/items?itemName=e-editiones.tei-publisher-vscode)) et [CETEIcean](https://github.com/TEIC/CETEIcean), qui permettent de créer des applications web assez sophistiquées basées sur HTML et CSS. Ces deux outils ne seront pas abordés ici, mais la leçon consacrée à la publication en utilisant CETEIcean, rédigée par Gabriel Calarco et Gimena del Río Riande, [est disponible sur Programming Historian en espagnol](https://programminghistorian.org/es/lecciones/publicar-archivos-tei-ceteicean).
 
-Une fois la page d'TEIGarage ouverte, on clique sur l'option « Documents » :
+Cependant, il existe un autre outil gratuit appelé [TEIGarage](https://teigarage.tei-c.org/), mis à disposition par le consortium de la TEI et qui permet aussi de transformer un document TEI. Nous pouvons [l'installer sur notre ordinateur](https://github.com/TEIC/TEIGarage/) ou [l'utiliser directement en ligne](https://teigarage.tei-c.org/). Pour cette leçon, nous allons utiliser le service en ligne.
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-07.png" alt="Visual description of figure image" caption="Figure 7. TEIGarage : option Documents." %}
+Avant de commencer, il faut s'assurer que le document TEI est valide syntaxiquement et sémantiquement car, sinon, TEIGarage ne pourra pas le traiter. Pour cela, on utilise un outil comme le [TBE Validation Service](https://teibyexample.org/tools/TBEvalidator.htm), que nous avons déjà mentionné. Nos deux documents ont été validés avec cet outil, nous pouvons donc passer à la transformation. Il faut également avoir sous la main le fichier *.xml* que nous avons créé dans Visual Studio Code (ou dans l'éditeur de votre choix), car c'est ce fichier que nous allons téléverser sur [le site de TEIGarage](https://teigarage.tei-c.org/).
+
+Une fois [la page de TEIGarage](https://teigarage.tei-c.org/) ouverte, on clique sur l'option « Documents » :
+
+{% include figure.html filename="fr-tr-introduction-a-tei-2-07.png" alt="Visual description of figure image" caption="Figure 7. Sur le site web TEIGarage *TEI Garage Conversion*, nous cliquons sur l'option Documents." %}
 
 Ensuite, on sélectionne « TEI P5 XML Document » dans la colonne « Convert from » :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-08.png" alt="Visual description of figure image" caption="Figure 8. TEIGarage *TEI Garage Conversion* : format d'entrée." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-08.png" alt="Visual description of figure image" caption="Figure 8. Sur le site web TEIGarage *TEI Garage Conversion*, nous choisissons le format d'entrée : « TEI P5 XML Document »." %}
 
-On choisit le format de sortie. TEIGarage propose 19 possibilités : LaTeX, ePub, DOCX, PDF, XHTML, etc. Pour notre exemple, nous choisissons « XHTML » :
+On choisit le format de sortie parmi 19 possibilités : LaTeX, ePub, DOCX, PDF, XHTML, etc. Pour notre exemple, nous choisissons « xHTML » :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-09.png" alt="Visual description of figure image" caption="Figure 9. TEIGarage : format de sortie XHTML." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-09.png" alt="Visual description of figure image" caption="Figure 9. Sur le site web TEIGarage *TEI Garage Conversion*, nous choisissons le format de sortie xHTML." %}
 
-On téléverse notre document TEI en cliquant sur « Parcourir », nous téléversons notre fichier .xml et nous vérifions que le nom de notre fichier s'affiche bien. Si notre document contient des images, on peut les téléverser dans une archive .zip avec l'option « Téléverser des images » (*Upload images*) de droite.
+Nous téléversons notre document TEI (notre fichier en *.xml*) en cliquant sur « Parcourir » à gauche. Nous vérifions que le nom de notre fichier s'affiche bien. Si notre document contenait des images, nous pourrions les téléverser dans une archive *.zip* avec l'option « Téléverser des images » (*Upload images*) à droite.
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-10.png" alt="Visual description of figure image" caption="Figure 10. OxGarage : téléversement du document." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-10.png" alt="Visual description of figure image" caption="Figure 10. Sur le site web TEIGarage *TEI Garage Conversion*, nous téléversons le document TEI" %}
 
-Enfin, on clique sur « Convert » et on attend que le serveur renvoie le résultat. Si rien ne se passe, il y a probablement une erreur dans le document TEI. TEIGarage ne signale malheureusement pas les erreurs.
+Enfin, on clique sur « Convert » et on attend que le serveur renvoie le résultat. Si rien ne se passe, il y a probablement une erreur dans le document TEI. Malheureusement, TEIGarage ne signale pas les erreurs.
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-11.png" alt="Visual description of figure image" caption="Figure 11. OxGarage : conversion." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-11.png" alt="Visual description of figure image" caption="Figure 11. Sur le site web TEIGarage *TEI Garage Conversion*, nous lançons la conversion en cliquant sur « Convertir »." %}
 
-Faisons le test avec la carte postale, puis avec le manuscrit. On peut ouvrir les fichiers .html obtenus dans n'importe quel navigateur, en double-cliquant dessus.
+Essayons d'abord avec la carte postale, puis avec le manuscrit. On peut ouvrir les fichiers *.html* obtenus dans n'importe quel navigateur, en double-cliquant dessus.
 
 Voici le résultat de la transformation pour notre carte postale :
 
@@ -1131,17 +1136,15 @@ Et voici le résultat pour le manuscrit :
 
 {% include figure.html filename="fr-tr-introduction-a-tei-2-13.png" alt="Visual description of figure image" caption="Figure 13. Résultat de la conversion de notre encodage des Maîtres sonneurs en XHTML, ouvert dans un navigateur." %}
 
+Comme on peut le voir, TEIGarage a transformé notre encodage en un document lisible, avec une traduction visuelle des éléments TEI. Par exemple, les mots encodés avec `<add>` apparaissent entre crochets (⟨⟩), et les mots encodés avec `<unclear>` sont suivis d'un point d'interrogation [?].
 
-Comme on peut le voir, TEIGarage a transformé notre encodage en un document lisible, avec les éléments TEI rendus visuellement. Par exemple, les mots encodés avec `<add>` apparaissent entre crochets, et les mots encodés avec `<unclear>` sont suivis d'un point d'interrogation.
-
-Une troisième partie de cette série, consacrée à CETEIcean, est également prévue.
-
+Ces deux exemples de conversion peuvent sembler assez simples. De fait, le moteur de conversion de TEIGarage effectue des transformations XSLT très élémentaires et génériques. Néanmoins, TEIGarage peut s’avérer très utile pour extraire le texte encodé contenu dans des documents volumineux, pour lesquels nous n’avons pas encore créé de transformations XSLT plus élaborées.
 
 ## Références recommandées
 
 -   La documentation complète de la TEI (les _TEI Guidelines_) est disponible sur le site du consortium : [https://tei-c.org/guidelines/](https://tei-c.org/guidelines/). Bien qu'elle soit disponible en plusieurs langues, seule la version anglophone est complète.
     
--   Une bonne introduction (en anglais) à la TEI est le livre _What Is the Text Encoding Initiative_ de Lou Burnard, disponible gratuitement en ligne : [https://books.openedition.org/oep/426?lang=en](https://books.openedition.org/oep/426?lang=en)
+-   L'ouvrage _Qu’est-ce que la Text Encoding Initiative ?_ de Lou Burnard (trad. Marjorie Burghart, OpenEdition Press, Marseille, 2015), disponible gratuitement en ligne : [https://doi.org/10.4000/books.oep.1237](https://doi.org/10.4000/books.oep.1237), est une bonne introduction à la TEI.
     
 -   Un bon tutoriel pour XML est disponible en anglais sur : [https://www.w3schools.com/xml/](https://www.w3schools.com/xml/) et sur : [https://www.tutorialspoint.com/xml/index.htm](https://www.tutorialspoint.com/xml/index.htm)
     
@@ -1153,21 +1156,21 @@ Une troisième partie de cette série, consacrée à CETEIcean, est également p
     
 -   La page [TTHUB](https://tthub.io/) contient une excellente « Introducción a la Text Encoding Initiative » par Susanna Allés Torrent (2019) : [https://tthub.io/aprende/introduccion-a-tei/](https://tthub.io/aprende/introduccion-a-tei/)
     
--   Dans Programming Historian, une leçon d'introduction à XML et aux transformations XSL est déjà publiée : _[Transformer des données avec XML et XSL pour leur réutilisation](https://fr/lecons/transformer-des-donnees-avec-xml-et-xsl)_, de M. H. Beals.
+-   Sur _Programming Historian_, une leçon d'introduction à XML et aux transformations XSL est déjà publiée : _[Transformer des données avec XML et XSL pour leur réutilisation](https://fr/lecons/transformer-des-donnees-avec-xml-et-xsl)_, de M. H. Beals.
 
 
 ## Notes de fin
 
 [^1]: Le signe `@` n'apparaît pas dans le code lui-même, mais il est utilisé dans la documentation. Par exemple, dans la ligne de code `<div type="recto">`, `@type` désigne l'attribut `type`.
 
-[^2]: Il existe déjà une [première leçon](https://programminghistorian.org/fr/lecons/introduction-a-tei-1).
+[^2]: Voir [la première leçon](https://programminghistorian.org/fr/lecons/introduction-a-tei-1).
 
-[^3]: Un « élément autofermant », c'est un élément en XML qui n'a pas de contenu. Par exemple : `<name></name>` devient `<name/>`. Ces deux écritures sont équivalentes.
+[^3]: Un « élément autofermant » est un élément XML qui n'a pas de contenu. Par exemple : `<name></name>` devient `<name/>`. Ces deux écritures sont équivalentes.
 
-    Attention à la barre oblique `/` avant le > (chevron de fermeture). Elle est utilisée en TEI pour les éléments ou balises « jalons » (*milestones*). C'est le cas du saut à la ligne (`<lb/>`), du saut de page (`<pb/>`) et du saut de colonne (`<cb/>`), qui n'ont pas de contenu et sont uniquement utilisés pour marquer un endroit précis dans le texte.
-    Les processeurs XML (comme les navigateurs web) développent automatiquement ces éléments sous leur forme longue (`<pb></pb>`), de sorte qu'ils sont complètement synonymes.
+    Notez la barre oblique `/` avant le > (chevron de fermeture). Elle est utilisée en TEI pour les éléments ou balises « bornes » (*milestones*). Comme le saut à la ligne (`<lb/>`), le saut de page (`<pb/>`) ou le saut de colonne (`<cb/>`), qui n'ont pas de contenu et sont uniquement utilisés pour marquer un endroit précis dans le texte.
+    Les processeurs XML (comme les navigateurs web) développent automatiquement ces éléments sous leur forme longue (`<pb></pb>`), ces deux formes sont donc équivalentes.
 
-[^4]: Certains préfèrent utiliser ici l'élément `<ab>` (*anonymous block*, « bloc anonyme ») plutôt que l'élément `<p>`. Ils le font parce qu'ils considèrent — non sans quelque raison — que ce dernier n'est pas véritablement un paragraphe, mais un bloc de texte générique.
+[^4]: Certains préfèrent utiliser ici l'élément `<ab>` (*anonymous block*, « bloc anonyme ») plutôt que l'élément `<p>`. Ils considèrent en effet — non sans raison — que ce dernier ne correspond pas à proprement parler à un paragraphe, mais à un bloc de texte générique.
 
 [^5]:  `<signed>` sert à encoder une signature. Il peut être utilisé seul, à l'intérieur d'un `<div>`, ou bien à l'intérieur d'un `<closer>` (qui encode la clôture d'une lettre, d'une carte postale ou de tout autre texte épistolaire). Cependant, la TEI impose des contraintes de hiérarchie : `<closer>` ne peut pas être le premier enfant d'un `<div>`. Comme notre `<div type="signature">` ne contient que la signature, nous utilisons `<signed>` seul. Dans d'autres contextes (par exemple, si la signature venait après un message dans le même `<div>`), il serait recommandé d'utiliser `<closer>`.
 
@@ -1190,8 +1193,14 @@ Ces différentes options sont toutes valides en TEI, mais elles ne disent pas la
 
 [^8]: Le cachet « 8/4 » est un marquage administratif dont la signification exacte n'est pas certaine. Il pourrait s'agir d'un numéro de tournée du facteur, d'un numéro de secteur postal, ou d'une cote d'archivage. Ce type de marquage est courant sur les cartes postales anciennes. On peut l'encoder avec `<stamp>` puisqu'il s'agit d'une marque apposée sur le document, mais on pourrait également le considérer comme une lacune (avec `<gap/>`) si l'on n'est pas sûr de sa nature. Nous choisissons ici de l'encoder comme un cachet, par simplicité.
 
-[^9]: Choix éditorial de cette leçon. Contrairement à ce qui est fait dans la version originale de la leçon, où les cachets et timbres sont transcrits en minuscules (la casse étant jugée non pertinente pour le contenu), nous avons choisi ici de conserver les majuscules telles qu'elles apparaissent sur la carte, afin de rester plus fidèle à la représentation visuelle du document. Ce choix n'a pas d'incidence sur le contenu sémantique. Pour plus de détails sur la distinction entre représentation visuelle et représentation sémantique, le lecteur pourra se reporter à la [première leçon](https://programminghistorian.org/fr/lecons/introduction-a-tei-1).
+[^9]: Choix éditorial pour cette version de la leçon : Contrairement à la version originale de la leçon, où les cachets et timbres sont transcrits en minuscules (la casse étant jugée non pertinente pour le contenu), nous avons choisi ici de conserver les majuscules telles qu'elles apparaissent sur la carte, afin de rester plus fidèle à la représentation visuelle du document. Ce choix n'a pas d'incidence sur le contenu sémantique. Pour plus de détails sur la distinction entre représentation visuelle et représentation sémantique, le lecteur pourra se reporter à [la première leçon](https://programminghistorian.org/fr/lecons/introduction-a-tei-1).
 
-[^10]: L'attribut `@break="no"` est utilisé lorsqu'un mot est coupé en fin de ligne. Il se place sur le `<lb/>` de la ligne suivante. Voir la [documentation TEI](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.html#tei_att.break) pour plus d'informations. Dans notre page, aucun mot n'est coupé en fin de ligne, mais cet attribut apparaît dans d'autres pages du manuscrit.
+[^10]: Vous pouvez consulter [la documentation TEI à ce propos](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ND.html) afin de voir d'autres éléments possibles qui servent à l'enrichissement des informations. Cepedant, il est conseillé de bien prendre compte des objectifs de votre projet pour bien cerner les éléments TEI à utiliser.
 
-[^11]: L'attribut `@place` accepte des valeurs en langue naturelle. Dans cette leçon, nous utilisons `@place="au-dessus"`, en français. La TEI recommande également des valeurs en anglais, comme `above`, `margin`, `inline`, etc. Mais les deux sont valides.
+[^11]. Dans le cas où un manuscrit contiendrait plusieurs mains, il faudrait définir ces mains dans un élément `<standOff>`, placé entre le `<teiHeader>` et le `<text>`. Cet élément contient une liste de personnes (`<listPerson>`), où chaque main est identifiée par un identifiant unique (`@xml:id`). C'est cet identifiant que l'on utilise ensuite dans l'attribut `@hand` pour indiquer qui a écrit quoi. C'est le cas de l'encodage du manuscrit d'Acosta de Samper, dans [la leçon originale en espagnol]((https://programminghistorian.org/es/lecciones/introduccion-a-tei-2#la-paginaci%C3%B3n-texto-3).
+
+[^12]: Exemple d'encodage avec break="no"
+
+Voici [documentation TEI par rapport à l'attribut `@break`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.breaking.html) pour plus d'informations.
+
+[^13]: L'attribut `@place` accepte des valeurs en langue naturelle. Dans cette leçon, nous utilisons `@place="au-dessus"`, en français. La TEI recommande également des valeurs en anglais, comme `above`, `margin`, `inline`, etc. Mais les deux sont valides.

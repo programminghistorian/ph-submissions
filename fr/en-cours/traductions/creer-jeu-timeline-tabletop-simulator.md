@@ -68,7 +68,7 @@ Trois idées de son manifeste sont particulièrement utiles pour cette leçon :
 
 Ces principes clés soulignent l’intérêt d’utiliser les jeux en classe et d’impliquer les élèves dans leur conception, en leur donnant la possibilité de les modifier et d’en créer de nouveaux.
 
-Il n'est pas nécessaire, pour suivre cette leçon, d'être convaincu que les jeux de l’importance que les jeux peuvent continuer à avoir dans l’enseignement et l’apprentissage de l’histoire[^6]. Néanmoins, les personnes qui s'interrogent sur la place des jeux dans l'éducation sont invitées à lire la partie « Why Games » de l'article « Interactive Fiction in the Humanities Classroom: How to Create Interactive Text Games Using Twine »[^7].
+Il n'est pas nécessaire, pour suivre cette leçon, d'être convaincu de l’importance que les jeux peuvent continuer à avoir dans l’enseignement et l’apprentissage de l’histoire[^6]. Néanmoins, les personnes qui s'interrogent sur la place des jeux dans l'éducation sont invitées à lire la partie « Why Games » de l'article « Interactive Fiction in the Humanities Classroom: How to Create Interactive Text Games Using Twine »[^7].
 
 ## Présentation de *Timeline*
 
@@ -89,11 +89,11 @@ Jouer en classe peut permettre aux élèves de tester leurs connaissances en deh
 
 Pour créer un jeu qui reprend la mécanique de *Timeline*, seul un petit ensemble de cartes est nécessaire. Il est possible de fabriquer ses propres cartes en pliant une feuille de papier en deux, trois fois de suite, puis en découpant le papier le long des plis pour obtenir huit cartes. Il est également possible d'acheter et d'utiliser un paquet de fiches bristol (papier cartonné au format A8). Chaque carte comporte uniquement le nom de l'événement au recto, tandis que le verso indique le nom de l’événement et l’année correspondante.
 
-Pour ce type de jeu occasionnel, les cartes faites à la main étaient tout à fait suffisantes pour créer une expérience agréable. Cela dit, les cartes ainsi fabriquées pourraient être améliorées par l'ajout de photographies, ce qui fournirait des indices contextuels supplémentaires pour aider à réfléchir et à estimer la date à laquelle chaque photographie avait été prise. Cependant, rassembler les images, les imprimer, les découper et les transférer sur les cartes auraient demanderait beaucoup de temps et d’efforts. Heureusement,  plusieurs outils numériques permettent aujourd’hui de faciliter ce travail.
+Pour ce type de jeu occasionnel, les cartes faites à la main étaient tout à fait suffisantes pour créer une expérience agréable. Cela dit, les cartes ainsi fabriquées pourraient être améliorées par l'ajout de photographies, ce qui fournirait des indices contextuels supplémentaires pour aider à réfléchir et à estimer la date à laquelle chaque photographie avait été prise. Cependant, rassembler les images, les imprimer, les découper et les transférer sur les cartes demanderait beaucoup de temps et d’efforts. Heureusement,  plusieurs outils numériques permettent aujourd’hui de faciliter ce travail.
 
 ## Pourquoi concevoir et partager en classe votre propre version de *Timeline* à l’aide d’outils numériques  ?
 
-Il existe de nombreuses raisons d'apprendre à concevoir, modifier et créer des cartes imprimées à l'aide d'outils numériques. Les modèles numériques peuvent être facilement modifiés ou ajustés ,par exemple en cas de confusion ou de réactions inattendues de la part des personnes qui participent au jeu. L’enregistrement du modèle de conception d’un jeu de cartes sous forme numérique permet, si nécessaire, de le retrouver et de le reproduire rapidement.
+Il existe de nombreuses raisons d'apprendre à concevoir, modifier et créer des cartes imprimées à l'aide d'outils numériques. Les modèles numériques peuvent être facilement modifiés ou ajustés, par exemple en cas de confusion ou de réactions inattendues de la part des personnes qui participent au jeu. L’enregistrement du modèle de conception d’un jeu de cartes sous forme numérique permet, si nécessaire, de le retrouver et de le reproduire rapidement.
 
 Un modèle numérique (template) peut également être partagé au sein d’un groupe de personnes, par exemple dans une classe, afin que chaque personne puisse créer ses propres cartes. Une fois terminées, ces cartes peuvent être rassemblées et imprimées en une seule fois pour former un seul et même jeu. Par exemple, chaque élève peut être invité à créer un petit ensemble de cartes *Timeline* portant sur les événements d'une période donnée de l'histoire, éventuellement limité à un certain sujet ou à une certaine zone géographique. Le paquet de cartes d’une classe peut ainsi combiner une variété de cartes portant sur l'histoire locale du sport, l'histoire de la médecine, les moments clés de l'architecture ou encore une sélection de peintures. C’est ce « mélange d'histoires » qui rend le jeu *Timeline* particulièrement amusant, et c'est un aspect que le jeu met particulièrement en avant :
 
@@ -351,7 +351,7 @@ nanDECK peut utiliser les polices de caractères installées sur votre machine. 
 8. TEXT="1-{(ANNEE)}",\[ANNEE],25%,60%,52%,9%
 9. FONT=Arial,7.5,,#000000
 ```
-À la ligne 7, nanDECK est configuré pour utiliser la police à la taille 14, en gras, sur un fond transparent. La ligne 8 demande à nanDECK de générer le texte du champ `ANNEE` avec cette police, et la ligne 9 réduit la taille de la police à 7,5 lorsqu'elle est appliquée au champ `EVENEMENT` (généré à la ligne 10). Les deux virgules consécutives de la ligne 9 indiquent à nanDECK que le paramètre de `style` est vide, ce qui laisse le texte sans mise en forme particulière.
+À la ligne 7, nanDECK est configuré pour utiliser la police Arial à la taille 14, en gras, sur un fond transparent. La ligne 8 demande à nanDECK de générer le texte du champ `ANNEE` avec cette police, et la ligne 9 réduit la taille de la police à 7,5 lorsqu'elle est appliquée au champ `EVENEMENT` (généré à la ligne 10). Les deux virgules consécutives de la ligne 9 indiquent à nanDECK que le paramètre de `style` est vide, ce qui laisse le texte sans mise en forme particulière.
 
 ### Lignes 8 et 10 : TEXTE
 
@@ -440,7 +440,7 @@ Comme dans l'exemple précédent, [**PH_nandeck_Your_Timeline.txt**](https://pro
 14  PRINT = DUPLEX
 ```
 
-La ligne 4 indique à nanDECK que la taille de la page correspond à l'équivalent métrique du format 8, x 11 pouces, qu'elle doit être orientée en mode portrait, et que les cartes doivent être centrées sur la page, à la fois horizontalement et verticalement. La ligne 5 définit la taille de chaque carte, en centimètres.
+La ligne 4 indique à nanDECK que la taille de la page correspond à l'équivalent métrique du format 8,5 x 11 pouces, qu'elle doit être orientée en mode portrait, et que les cartes doivent être centrées sur la page, à la fois horizontalement et verticalement. La ligne 5 définit la taille de chaque carte, en centimètres.
 
 La ligne 6 permet à nanDECK, d’interpréter automatiquement le `LIEN` comme une URL vers une feuille de calcul Google.  L’identifiant `1lP2mFRcxEsJeDniVy8byPMkwRe7JfkI78OR7NDe9zkU` est ainsi compris comme devant remplacer le paramètre `SAMPLE_ID`, dans ce format d'URL : `https://docs.google.com/spreadsheets/d/SAMPLE_ID/edit?usp=sharing`. nanDECK le traduira en https://docs.google.com/spreadsheets/d/1lP2mFRcxEsJeDniVy8byPMkwRe7JfkI78OR7NDe9zkU/edit?usp=sharing.
 

@@ -90,11 +90,11 @@ var config = {
         // debe coincidir EXACTAMENTE con el "id" de la capa en sources.js.
         // ---------------------------------------------------------------------
         {
-            id: 'cap-5-triangulacion',
+            id: 'cap-3-triangulacion',
             alignment: 'left',
             hidden: false,
             title: 'Triangular los Andes',
-            image: './images/cap5_chimborazo_relacion.jpg',
+            image: './images/cap3_chimborazo_relacion.jpg',
             caption: 'El Chimborazo en la <em>Relación histórica</em> (1748). BNE. Dominio público.',
             description: 'El equipo extiende la triangulación hacia el sur por el callejón interandino, acampando durante semanas a más de 4.000 metros para colocar miras en las cumbres y medir los ángulos entre ellas. Sobre el mapa, la red de triángulos reproduce lo que la expedición dibujaba en papel.',
             location: {

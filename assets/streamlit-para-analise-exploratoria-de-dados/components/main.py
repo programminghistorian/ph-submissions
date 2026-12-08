@@ -7,7 +7,7 @@ from config import *
 from etl.transform import table_of_counts_and_percentages, filter_by_subject, calculate_total_expenses, monthly_expenses
 
 # Functions
-def visualize_data(df: pd.DataFrame):
+def render_data_visualization(df: pd.DataFrame):
 
     with st.expander(
         label="Visualization parameters",
@@ -293,7 +293,7 @@ def render_main_section():
 
     if st.session_state["use_sample"]:
 
-        visualize_data(df=st.session_state["sample_data"])
+        render_data_visualization(df=st.session_state["sample_data"])
 
     else:
 
@@ -311,4 +311,4 @@ def render_main_section():
 
         else:
 
-            visualize_data(df=st.session_state["data"])
+            render_data_visualization(df=st.session_state["data"])

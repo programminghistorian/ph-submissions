@@ -61,9 +61,9 @@ py -python.versao -m pip install --dry-run -r requirements.txt
 
 Lembre-se de substituir `python.versao` por uma versão válida do Python (por exemplo, `3.11`) e de adaptar o comando ao terminal utilizado.
 
-1. Baixe o arquivo [`licao.zip`](https://github.com/programminghistorian/ph-submissions/raw/gh-pages/assets/streamlit-para-analise-exploratoria-de-dados/licao.zip).
+1) Baixe o arquivo [`licao.zip`](https://github.com/programminghistorian/ph-submissions/raw/gh-pages/assets/streamlit-para-analise-exploratoria-de-dados/licao.zip).
 
-2. Extraia o conteúdo de `licao.zip` para o diretório de sua preferência, como `~/Documents/licao/`.
+2) Extraia o conteúdo de `licao.zip` para o diretório de sua preferência, como `~/Documents/licao/`.
 
 Na pasta extraída, deverá constar a seguinte estrutura:
 
@@ -97,15 +97,15 @@ Feito isso, precisamos preparar o ambiente de desenvolvimento e executar a aplic
 
 Em geral, as principais dificuldades estão relacionadas às diferenças na representação dos caminhos de arquivos e diretórios entre sistemas operacionais e terminais. Para contornar esse problema, recomendo utilizar a tecla `Tab` para autocompletar nomes de diretórios e arquivos, reduzindo erros de digitação e facilitando a identificação dos caminhos corretos.
 
-3. Abra o terminal de sua preferência
+3) Abra o terminal de sua preferência
 
-4. Navegue até o diretório no qual os arquivos da lição se encontram (como `C:\Users\Seu_Usuario\Documents\licao\`) com o comando `cd`
+4) Navegue até o diretório no qual os arquivos da lição se encontram (como `C:\Users\Seu_Usuario\Documents\licao\`) com o comando `cd`
 
 ```bash
 cd ~/Documents/licao
 ```
 
-5. Crie um ambiente virtual:
+5) Crie um ambiente virtual:
 
 ```bash
 python -m venv .venv # Windows
@@ -113,7 +113,7 @@ python -m venv .venv # Windows
 python3 -m venv .venv # Linux/MacOS
 ```
 
-6. Ative o ambiente
+6) Ative o ambiente
 
 ```bash
 .\.venv\Scripts\Activate.ps1 # Windows (PowerShell)
@@ -123,7 +123,7 @@ source .venv/bin/activate # Linux/MacOS
 
 Verifique se o indicador `(.venv)` aparece no início ou no final da linha do terminal, como no exemplo `(.venv) PS C:\Users\SeuUsuario\Documents\licao>` (PowerShell). Caso contrário, repita a quinta etapa ou verifique se alguma etapa anterior foi ignorada.
 
-7. Instale as dependências do projeto
+7) Instale as dependências do projeto
 
 *Caso queira atualizar o gerenciador de pacotes que utilizaremos ([`pip`](https://pypi.org/project/pip/)), execute `python.exe -m pip install --upgrade pip` antes*.
 
@@ -133,7 +133,7 @@ pip install -r .\requirements.txt # Windows (PowerShell)
 pip install -r requirements.txt # Linux
 ```
 
-8. Execute a aplicação:
+8) Execute a aplicação:
 
 ```bash
 streamlit run .\app.py # Windows (PowerShell)
@@ -394,7 +394,7 @@ Com os parâmetros da requisição estabelecidos, são realizadas consultas suce
 
 Em seguida, verificamos se existe um *link* para a próxima página (`next`), a fim de determinar se a extração deve continuar. Enquanto houver páginas adicionais, a execução aguarda um intervalo aleatório de um a três segundos (`time.sleep(randint(1, 3))`) antes de realizar a próxima requisição, reduzindo a frequência de acesso à API. Caso ocorra algum problema durante a comunicação — como erros *HTTP*, URLs inválidas, falhas de conexão, tempo limite excedido ou respostas JSON inválidas —, a função interrompe a execução e retorna uma mensagem descrevendo o erro identificado. Ao final, caso o processo seja concluído sem problemas, obtemos uma lista contendo os dados de todos os deputados consultados.
 
-A função `get_deputies_expenses()` segue o mesmo raciocínio geral, mas depende de dois conjuntos de parâmetros: (1) uma lista específica de deputados e (2) pelo menos um critério de filtragem temporal, representado por uma lista de anos ou legislaturas. Ou seja, a função exige que a lista de deputados não esteja vazia e que pelo menos um dos parâmetros de filtragem temporal — ano ou legislatura — seja informado, conforme as exigências do próprio *endpoint*.
+A função `get_deputies_expenses()` segue o mesmo raciocínio geral, mas depende de dois conjuntos de parâmetros: (1) uma lista específica de deputados e (2) pelo menos um critério de filtragem temporal, representado por uma lista de anos ou legislaturas. Ou seja, a função exige que a lista de deputados não esteja vazia e que pelo menos um dos parâmetros de filtragem temporal — ano ou legislatura — seja informado.
 
 Antes de iniciar as consultas, os identificadores dos deputados são convertidos em *strings* e eventuais duplicatas são removidas, preservando-se a ordem original dos elementos. Em seguida, os identificadores (`ids`) são percorridos individualmente, construindo-se uma URL específica para cada deputado por meio do *endpoint* `/deputados/{id}/despesas`. As requisições seguem os mesmos parâmetros de paginação utilizados na função anterior, com um limite de 100 registros por página e a aplicação dos filtros de ano e legislatura, quando informados.
 
@@ -647,22 +647,80 @@ Para mais informações sobre os componentes disponibilizados pelo Streamlit, va
 
 ```python
 # with st.funcao(argumento)
-with st.expander("View all deputies", expanded=tad_expansion, width="stretch"): # <-- Painel expansível
+with st.expander("Visualizar deputados", expanded=True, width="stretch"): # <-- Painel expansível
 
             # st.funcao(argumento)
-            st.write("Deputies") # <-- Escreve um texto qualquer
+            st.write("Deputados...") # <-- Escreve um texto qualquer
 
 # if st.funcao(argumento)
-if st.button("Extract deputies", width="stretch"): # <-- Botão
+if st.button("Extrair deputados", width="stretch"): # <-- Botão
 
-    st.write("Deputies") # <-- Escreve um texto qualquer
+    st.write("Extraindo os deputados...") # <-- Escreve um texto qualquer
 ```
 
-Obviamente, há diversos *widgets* e funções que podem ser explorados e, por isso, reforço a recomendação de consultar a documentação oficial. Dando continuidade: a maneira mais simples de estruturar uma interface *web* com Streamlit consiste em configurar a página (`st.set_page_config`) e planejar suas duas regiões centrais: a *sidebar* (`st.sidebar`) e a área principal, que compreende todo o espaço externo à *sidebar*. Vejamos um exemplo:
+Então, antes de efetivamente construirmos a interface, é fundamental compreender como funcionam os *widgets* utilizados, os valores retornados por eles e como esses valores circulam entre os módulos do projeto, garantindo compatibilidade entre tipos de dados, organização do fluxo da aplicação e escalabilidade das funcionalidades futuras. Alguns exemplos de *widgets* são:
+
+```python
+                 # Retorna um valor booleano
+input_checkbox = st.checkbox(label="Ativar opção")
+
+                    # Retorna uma lista
+input_multiselect = st.multiselect(
+    label="Selecione as opções",
+    options=["Opção 1", "Opção 2", "Opção 3"]
+)
+
+                   # Retorna uma string com o conteúdo inserido
+intput_text_area = st.text_area("Digite um texto")
+
+st.write(
+    f"""
+Checkbox: {input_checkbox}
+
+Multiselection: {input_multiselect}
+
+Text Area: {intput_text_area}"""
+)
+```
+
+Considere, por exemplo, que a função `get_deputies()`, apresentada anteriormente, requer (1) uma `api` (texto) e , opcionalmente, (2) uma lista de inteiros ou de textos (`list[str | int]`). Portanto, durante o desenvolvimento da interface, devemos estar atentos aos tipos de *widgets* utilizados, de modo que estes tanto recebam quanto retornem estruturas de dados compatíveis com aquelas esperadas pelas funções, sejam elas relacionadas ao ETL ou não. Nesse caso, os parâmetros específicos de `get_deputies()` são:
+
+```python
+# Trecho de components/sidebar/extract_section.py
+
+#...
+
+st.checkbox( # <- Caixa de seleção
+    label="Extract by Legislature?",
+    value=False,
+    key="dep_legis_enabling",
+    width="stretch"
+)
+
+dep_selected_legis = st.multiselect( # <- Widget de seleção múltipla
+    "Select one or more Legislatures",
+    options=list(range(53, 58)),
+    width="stretch",
+    key="dep_selected_legis",
+    disabled= not st.session_state["dep_legis_enabling"]
+)
+
+st.checkbox( # <- Caixa de seleção
+    label="Convert to range?",
+    value=False,
+    width="stretch",
+    key="dep_convert_legis_to_period",
+    disabled= not st.session_state["dep_legis_enabling"]
+)
+
+#...
+```
+
+Obviamente, há diversos *widgets* e funções que podem ser explorados. Por esse motivo, reforço a recomendação de consultar a documentação oficial. Dito isso, podemos abordar brevemente outro aspecto do desenvolvimento de interfaces com o Streamlit: a organização dos elementos visuais (*layout*). A maneira mais simples de estruturar uma interface *web* com Streamlit consiste em configurar a página (`st.set_page_config`) e planejar suas duas regiões principais: a barra lateral (*sidebar*), acessível por meio de `st.sidebar`, e a área principal, que compreende todo o espaço restante da interface. Vejamos um exemplo:
 
 ```python
 st.set_page_config( # <- Função que configura aspectos gerais da página
-    page_title="Streamlit for Exploratory Analysis",
+    page_title="Streamlit para análise exploratória",
     initial_sidebar_state="expanded",
     layout="wide"
 )
@@ -703,36 +761,11 @@ with st.sidebar(): # <- Todos os elementos indentados nesta seção estarão inc
 ### Tipos de despesas
 ```
 
-A elaboração acima (em *Sidebar* e *Main*) constitui uma espécie de esboço estrutural das principais seções e funcionalidades da aplicação. Vale lembrar que tais funcionalidades e visualizações devem estar alinhadas ao objetivo geral do *software* e às possibilidades oferecidas pelos *endpoints* ou variáveis que podem ser construídas na etapa de transformação dos dados. Isso nos ajuda tanto a planejar e avaliar, de forma geral, a viabilidade de cada parte do *app*, nos poupando tempo e esforço.
+A elaboração acima (em *Sidebar* e *Main*) constitui uma espécie de esboço estrutural das principais seções e funcionalidades da aplicação. Também vale lembrar que tais funcionalidades e visualizações devem estar alinhadas ao objetivo geral do *software* e às possibilidades oferecidas pelos *endpoints* ou variáveis que podem ser construídas na etapa de transformação dos dados. Isso nos ajuda a planejar e avaliar, de forma geral, a viabilidade de cada parte do *app*, nos poupando tempo e esforço.
 
-Além da construção visual da interface, é fundamental compreender como funcionam os *widgets* utilizados, os valores retornados por eles e como esses valores circulam entre os módulos do projeto, garantindo compatibilidade entre tipos de dados, organização do fluxo da aplicação e escalabilidade das funcionalidades futuras. Alguns exemplos de *widgets* são:
+Resumidamente, a construção de uma interface com Streamlit exige compreendermos a interação entre os elementos, o comportamento dos *widgets* mobilizados e a maneira como os dados são recebidos, armazenados, processados e apresentados ao usuário. A partir dessas noções iniciais, podemos avançar para alguns recursos que permitem tornar a aplicação mais dinâmica, organizada e interativa.
 
-```python
-                 # Retorna um valor booleano
-input_checkbox = st.checkbox(label="Ativar opção")
-
-                    # Retorna uma lista
-input_multiselect = st.multiselect(
-    label="Selecione as opções",
-    options=["Opção 1", "Opção 2", "Opção 3"]
-)
-
-                   # Retorna uma string com o conteúdo inserido
-intput_text_area = st.text_area("Digite um texto")
-
-st.write(
-    f"""
-Checkbox: {input_checkbox}
-
-Multiselection: {input_multiselect}
-
-Text Area: {intput_text_area}"""
-)
-```
-
-Resumidamente, a construção de uma interface com *Streamlit* exige compreendermos a interação entre os elementos, o comportamento dos *widgets* mobilizados e a maneira como os dados são recebidos, armazenados, processados e apresentados ao usuário. A partir dessas noções iniciais, podemos avançar para alguns recursos que permitem tornar a aplicação mais dinâmica, organizada e interativa.
-
-Nas próximas seções, serão explorados o gerenciamento de estados (*Session State*) e recursos de organização visual da interface. Esses elementos constituem a base para desenvolver aplicações mais completas, nas quais a interface apresenta informações, permite que o usuário interaja com elas e controle diferentes etapas do processamento.
+Nas próximas seções, exploraremos o gerenciamento de estados (*Session State*) e aprofundaremos o estudo de alguns *widgets* de *layout*. Esses dois grandes conjuntos de recursos formam a base para o desenvolvimento de aplicações mais completas, nas quais a interface apresenta informações, permite que o usuário interaja com elas e controle diferentes etapas do processamento.
 
 ## Reexecução e `st.session_state`
 
@@ -756,7 +789,7 @@ st.write(teste)
 
 Nesse exemplo, temos uma variável cuja existência está condicionada à interação com o botão. `teste` só é criada quando ele é acionado e, consequentemente, deixa de existir nas execuções seguintes, provocadas, por exemplo, pela interação com `st.selectbox` — como vimos, a aplicação é reexecutada integralmente a cada interação.
 
-Poderíamos resolver esse problema inicializando a variável em um bloco `else`? Parcialmente. Evitaríamos que ela deixasse de estar definida, mas ainda perderíamos o valor anteriormente atribuído a ela (`"Texto de exemplo"`). Para contornar esse comportamento e preservar informações entre diferentes execuções da aplicação, o *Streamlit* disponibiliza um recurso próprio: as variáveis de sessão, acessadas por meio de `st.session_state`:
+Poderíamos resolver esse problema inicializando a variável em um bloco `else`? Parcialmente. Evitaríamos que ela deixasse de estar definida, mas ainda perderíamos o valor anteriormente atribuído a ela (`"Texto de exemplo"`). Para contornar esse comportamento e preservar informações entre diferentes execuções da aplicação, o Streamlit disponibiliza um recurso próprio: as variáveis de sessão, acessadas por meio de `st.session_state`:
 
 ```python
 import streamlit as st
@@ -914,15 +947,17 @@ if st.button(
 #...
 ```
 
-Em poucas palavras, compreender como o *Streamlit* gerencia o estado da aplicação é especialmente importante, tanto por estarmos trabalhando em um projeto modularizado, que envolve diferentes etapas de um processo de ETL, quanto por se tratar de um aspecto relevante para o entendimento geral do *framework*. Caso contrário, nossas variáveis podem perder seus valores anteriores ou sequer existir em determinadas execuções, tanto em um mesmo *script* quanto entre arquivos distintos.
+Em poucas palavras, compreender como o Streamlit gerencia o estado da aplicação é especialmente importante, tanto por estarmos trabalhando em um projeto modularizado, que envolve diferentes etapas de um processo de ETL, quanto por se tratar de um aspecto relevante para o entendimento geral do *framework*. Caso contrário, nossas variáveis podem perder seus valores anteriores ou sequer existir em determinadas execuções, tanto em um mesmo *script* quanto entre arquivos distintos.
 
 Recomendo, portanto, ter sempre em mente o papel de `st.session_state` como um dos principais recursos nativos do *framework* para contornar essas dificuldades, permitindo-nos preservar informações relevantes entre as reexecuções, como seleções do usuário, parâmetros de processamento e resultados intermediários — ainda que apresente limitações conforme a complexidade do projeto aumenta.
 
 ## *Widgets* de *layouts*
 
-Além dos *widgets* responsáveis pela entrada de dados e pela interação direta com o usuário, o *Streamlit* disponibiliza um conjunto de componentes voltados à organização e à disposição dos elementos na interface. Esses recursos, geralmente chamados de *layouts*, permitem agrupar componentes relacionados, distribuir informações em diferentes regiões da página e estabelecer uma hierarquia visual mais clara para a aplicação. Seu uso também é consideravelmente importante à medida que o projeto cresce e passa a reunir diferentes funcionalidades, formulários, tabelas e visualizações em uma mesma página (ou mais).
+Além dos *widgets* responsáveis pela entrada de dados e pela interação direta com o usuário, o Streamlit disponibiliza um conjunto de componentes voltados à organização e à disposição dos elementos na interface. Esses recursos, geralmente chamados de *layouts*, permitem agrupar componentes relacionados, distribuir informações em diferentes regiões da página e estabelecer uma hierarquia visual mais clara para a aplicação. Seu uso também é consideravelmente importante à medida que o projeto cresce e passa a reunir diferentes funcionalidades, formulários, tabelas e visualizações em uma mesma página (ou mais).
 
-Entre os principais recursos, podemos destacar `st.container()`, `st.columns()`, `st.expander()`, `st.tabs()` e o próprio `st.sidebar()`. Embora apresentem comportamentos e finalidades distintas, todos contribuem para a organização da interface e para a melhoria da experiência de navegação. `st.container()`, por exemplo, possibilita agrupar diferentes elementos da interface em uma mesma região, funcionando como um espaço delimitado no qual podemos inserir outros *widgets*, textos, tabelas e gráficos. Já `st.expander()` permite organizar elementos em painéis expansíveis, sendo especialmente útil para apresentar informações complementares ou disponibilizar funcionalidades que não precisam permanecer visíveis o tempo todo. Eis um exemplo de utilização desses dois *widgets*:
+Entre os principais recursos, podemos destacar `st.container()`, `st.columns()`, `st.expander()`, `st.tabs()` e o próprio `st.sidebar()` — diferentemente dos demais, `st.columns()` e `st.tabs()` podem ser utilizados sem a estrutura `with`, permitindo acessar diretamente os elementos retornados por essas funções. Embora apresentem comportamentos e finalidades distintas, todos contribuem para a organização da interface e para a melhoria da experiência de navegação.
+
+`st.container()`, por exemplo, possibilita agrupar diferentes elementos da interface em uma mesma região, funcionando como um espaço delimitado no qual podemos inserir outros *widgets*, textos, tabelas e gráficos. Já `st.expander()` permite organizar elementos em painéis expansíveis, sendo especialmente útil para apresentar informações complementares ou disponibilizar funcionalidades que não precisam permanecer visíveis o tempo todo. Eis um exemplo de utilização desses dois *widgets*:
 
 ```python
 # Trecho de components/sidebar/extract_section.py
@@ -958,7 +993,7 @@ with st.expander( # <- Painel expansível
 
 Como se pode perceber, esses componentes podem ser combinados e aninhados, nos permitindo construir estruturas mais elaboradas sem necessariamente recorrer a *HTML* ou *CSS*. Essa flexibilidade permite adaptar a interface às necessidades de cada funcionalidade, mantendo uma estrutura relativamente simples e legível no código.
 
-Também vale dizer: a escolha dos componentes não deve ser orientada apenas por questões estéticas, pois isso influencia a maneira como o usuário compreende as informações, identifica funcionalidades e navega pela aplicação. Sendo assim, é interessante pensar na disposição dos elementos considerando sua relação lógica, frequência de utilização e importância para o objetivo geral do *software*. Vejamos um caso mais explícito cuja construção da interface se preocupou mais com a usabilidade que a com estética do programa:
+Também vale dizer que a escolha dos componentes não deve ser orientada apenas por questões estéticas, pois isso influencia a maneira como o usuário compreende as informações, identifica funcionalidades e navega pela aplicação. Sendo assim, é interessante pensar na disposição dos elementos considerando sua relação lógica, frequência de utilização e importância para o objetivo geral do *software*. Vejamos um caso mais explícito cuja construção da interface se preocupou mais com a usabilidade que a com estética do programa:
 
 ```python
 # Trecho de components/main.py
@@ -1073,11 +1108,11 @@ Assim, cada deputado recebe um *card*, isto é, um contêiner próprio com borda
 
 Quando há dados de despesas, disponibilizamos uma seção expansível com um panorama financeiro do parlamentar. Nessa seção, a função `calculate_total_expenses()` retorna os indicadores financeiros para cada categoria de despesa e os resultados são percorridos dinamicamente por meio de outro laço, que cria contêineres individuais para cada categoria, apresenta sua identificação e disponibiliza os indicadores em `st.metric`, organizados em duas colunas por linha. A formatação visual diferencia valores positivos e negativos por meio de cores (`f":green[variavel]"`, por exemplo), enquanto o saldo e o total absoluto recebem uma identificação cromática condicionada à presença de sinal negativo.
 
-Em outras palavras, a interface não depende de uma estrutura previamente definida para cada deputado ou categoria de despesa: seus elementos são construídos em tempo de execução *a partir dos dados* disponíveis, permitindo que a quantidade de cartões, categorias e indicadores apresentados varie conforme os resultados da extração e as configurações selecionadas pelo usuário — e, como os gráficos do *Streamlit* permitem interação e redimensionamento, incluindo a aplicação de *zoom*, não há grandes problemas caso ocupem espaços relativamente pequenos na hierarquia do *layout*.
+Em outras palavras, a interface não depende de uma estrutura previamente definida para cada deputado ou categoria de despesa: seus elementos são construídos em tempo de execução *a partir dos dados* disponíveis, permitindo que a quantidade de cartões, categorias e indicadores apresentados varie conforme os resultados da extração e as configurações selecionadas pelo usuário — e, como os gráficos do Streamlit permitem interação e redimensionamento, incluindo a aplicação de *zoom*, não há grandes problemas caso ocupem espaços relativamente pequenos na hierarquia do *layout*.
 
 ## Funções de "renderização"
 
-Já que estamos discutindo modularização, separação de responsabilidades e formas de evitar que o `app.py` se transforme em um arquivo monolítico com mais de mil linhas, podemos incorporar blocos inteiros de construção da interface do *Streamlit* em funções genéricas e reutilizá-las em diferentes *scripts*, inclusive no próprio `app.py`:
+Já que estamos discutindo modularização, separação de responsabilidades e formas de evitar que o `app.py` se transforme em um arquivo monolítico com mais de mil linhas, podemos incorporar blocos inteiros de construção da interface do Streamlit em funções genéricas e reutilizá-las em diferentes *scripts*, inclusive no próprio `app.py`:
 
 ```python
 # Trecho de app.py
@@ -1112,7 +1147,7 @@ def render_main_section():
 
     if st.session_state["use_sample"]:
 
-        visualize_data(df=st.session_state["sample_data"])
+        render_data_visualization(df=st.session_state["sample_data"])
 
     else:
 
@@ -1130,16 +1165,14 @@ def render_main_section():
 
         else:
 
-            visualize_data(df=st.session_state["data"])
+            render_data_visualization(df=st.session_state["data"])
 ```
 
 Ou seja, as funções de "renderização" permitem encapsular blocos de construção da interface em unidades reutilizáveis, contribuindo para a organização do projeto e para a separação de responsabilidades. Em vez de concentrar toda a lógica de construção da interface no `app.py`, podemos distribuir essas responsabilidades entre diferentes arquivos e importar apenas as funções necessárias. Perceba que seguimos fiéis à máxima que atravessa toda nossa discussão: *tornar o código mais organizado, facilitar sua manutenção e reutilizar componentes da interface em diferentes partes da aplicação.*
 
 ## Um panorama do *app* de exemplo
 
-Vejamos, por fim, o exemplo que acompanhou esta lição, a fim de sintetizar as potencialidades do *Streamlit* aplicadas à análise de dados. O fluxo geral da aplicação (*app*) consiste em duas possibilidades: realizar o processo de extração, transformação e carregamento dos dados, por meio das respectivas seções e do botão destinado ao carregamento, ou utilizar diretamente o conjunto de dados de exemplo (*sample data*). Independentemente da opção escolhida, a aplicação disponibiliza as mesmas visualizações, tanto para a análise geral dos deputados quanto para a exploração individualizada de seus dados:
-
-![](images/pt-or-streamlit-para-analise-exploratoria-de-dados-03.png)
+Vejamos, por fim, o exemplo que acompanhou esta lição, a fim de sintetizar as potencialidades do Streamlit aplicadas à análise de dados. O fluxo geral da aplicação (*app*) consiste em duas possibilidades: realizar o processo de extração, transformação e carregamento dos dados, por meio das respectivas seções e do botão destinado ao carregamento, ou utilizar diretamente o conjunto de dados de exemplo (*sample data*). Independentemente da opção escolhida, a aplicação disponibiliza as mesmas visualizações, tanto para a análise geral dos deputados quanto para a exploração individualizada de seus dados:
 
 {% include figure.html filename="pt-or-streamlit-para-analise-exploratoria-de-dados-03.png" alt="Na barra lateral, seções não expandidas e três botões para gerenciar os dados do programa. No centro da interface, um texto informativo." caption="Figura 3. Tela inicial do programa" %}
 
@@ -1151,70 +1184,9 @@ Na Figura 4, vemos a seção de extração expandida, que contém uma segunda se
 
 {% include figure.html filename="pt-or-streamlit-para-analise-exploratoria-de-dados-05.png" alt='No centro da interface: uma seção expansível com os parâmetros de visualização dos dados e um contêiner que reúne algumas visualizações, como o "DataFrame completo".' caption="Figura 5. Visualização geral dos deputados" %}
 
-Na Figura 5, temos a opção *sample data* habilitada, o que faz com que as seções expansíveis de extração e transformação sejam ocultadas e os dados de todos os deputados presentes no conjunto de exemplo sejam carregados diretamente na área central da interface. Os gráficos disponíveis nessa seção têm como objetivo contabilizar as ocorrências, em valores absolutos e proporcionais, de quatro variáveis: *siglaPartido*, *siglaUf*, *tipoDespesa* e *nomeFornecedor*:
+Na Figura 5, temos a opção *sample data* habilitada, o que faz com que as seções expansíveis de extração e transformação sejam ocultadas e os dados de todos os deputados presentes no conjunto de exemplo sejam carregados diretamente na área central da interface. Os gráficos disponíveis nessa seção têm como objetivo contabilizar as ocorrências, em valores absolutos e proporcionais, de quatro variáveis: *siglaPartido*, *siglaUf*, *tipoDespesa* e *nomeFornecedor*.
 
-```python
-# Trecho de components/main.py
-
-#...
-
-if not st.session_state["select_deputies_enabling"]:
-
-    with st.container(
-        border=True,
-        horizontal=False,
-        gap="medium",
-        horizontal_alignment="center",
-        vertical_alignment="center",
-        width="stretch"
-    ):
-
-        with st.expander(
-            label="***Complete dataframe***",
-            expanded=st.session_state["expand_charts"],
-            width="stretch"
-        ):
-
-            st.dataframe(
-                data=df,
-                width="stretch"
-            )
-
-        for duo in [
-            ["siglaPartido", "Political Party"],
-            ["siglaUf", "Federative Unit"],
-            ["tipoDespesa", "Expense Type"],
-            ["nomeFornecedor", "Supplier"]
-        ]:
-
-            col, new_name = duo
-
-            with st.expander(
-                label=f'***About :blue["{col}"]***',
-                expanded=st.session_state["expand_charts"],
-                width="stretch"
-            ):
-
-                with st.container(
-                    border=False,
-                    gap="medium",
-                    horizontal=False
-                ):
-    
-                    st.dataframe(
-                        table_of_counts_and_percentages(
-                            data=df,
-                            column_to_count=col,
-                            axis_new_name=new_name
-                        ),
-                        width="stretch",
-                        hide_index=True
-                    )
-
-#...
-```
-
-{% include figure.html filename="pt-or-streamlit-para-analise-exploratoria-de-dados-02.png" alt='Interface da aplicação exibindo os deputados Eduardo Bolsonaro, Glauber Braga, Maria do Rosário e Abílio Santana, além das visualizações expansíveis "panorama das finanças", "despesas por mês" e "principais fornecedores".' caption="Figura 6. Visualização das despesas dos deputados" %}
+{% include figure.html filename="pt-or-streamlit-para-analise-exploratoria-de-dados-06.png" alt='Interface da aplicação exibindo os deputados Hugo Motta, Carla Zambelli, Bia Kicis e Kim Kataguiri, além das visualizações expansíveis "panorama das finanças", "despesas por mês" e "principais fornecedores".' caption="Figura 6. Visualização das despesas dos deputados" %}
 
 Na Figura 6, observamos o resultado após habilitarmos o *checkbox* destinado à seleção de deputados e inserirmos os parlamentares desejados. A partir dessa seleção, a interface apresenta um panorama das finanças dos deputados, contemplando as variáveis *valorDocumento*, *valorGlosa* e *valorLiquido*, além da distribuição temporal dos gastos, dos principais fornecedores e dos respectivos tipos de despesa.
 
@@ -1246,7 +1218,7 @@ TURKEL, William J.; CRYMBLE, Adam. Reutilização de código e modularidade em P
 
 ## Notas de fim
 
-[^1]: Como *["Crowdsourced-Data Normalization with Python and Pandas"](https://programminghistorian.org/en/lessons/crowdsourced-data-normalization-with-pandas)*, *["Creating Interactive Visualizations with Plotly"](https://programminghistorian.org/en/lessons/interactive-visualization-with-plotly)* *["Manipular strings com Python"](https://programminghistorian.org/pt/licoes/manipular-strings-python)* e *["Reutilização de código e modularidade em Python"](https://programminghistorian.org/pt/licoes/reutilizacao-codigo-modularidade-python)*.
+[^1]: Como *["Crowdsourced-Data Normalization with Python and Pandas"](https://programminghistorian.org/en/lessons/crowdsourced-data-normalization-with-pandas)*, *["Manipular strings com Python"](https://programminghistorian.org/pt/licoes/manipular-strings-python)* e *["Reutilização de código e modularidade em Python"](https://programminghistorian.org/pt/licoes/reutilizacao-codigo-modularidade-python)*.
 
 [^2]: Estruturas genéricas que agregam classes, objetos, componentes e funções (Sommerville, 2010b).
 

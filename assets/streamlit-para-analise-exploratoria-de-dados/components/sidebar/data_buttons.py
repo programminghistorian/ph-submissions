@@ -80,24 +80,39 @@ def render_data_buttons():
         type="primary",
         width="stretch"
     ):
-        
-        try:
-            
-            shutil.rmtree(DATA_OUTPUT_DIR)
-            shutil.rmtree(DATA_RAW_DIR)
+
+        if (
+            DEPUTIES_RAW_FILE_JSON.exists()
+            or
+            DEPUTIES_RAW_EXPENSES_FILE_JSON.exists()
+            or
+            DATA_OUTPUT_FILE.exists()
+        ):
+
+            try:
+                
+                shutil.rmtree(DATA_OUTPUT_DIR)
+                shutil.rmtree(DATA_RAW_DIR)
+
+                st.toast(
+                    body=":green[Data deleted successfully!]",
+                    duration="short"
+                )
+
+                time.sleep(2)
+
+                st.rerun()
+
+            except Exception as error:
+
+                st.toast(
+                    body=f":red[Error deleting data]: {error}",
+                    duration="infinite"
+                )
+
+        else:
 
             st.toast(
-                body=":green[Data deleted successfully!]",
-                duration="short"
-            )
-
-            time.sleep(2)
-
-            st.rerun()
-
-        except Exception as error:
-
-            st.toast(
-                body=f":red[Error deleting data]: {error}",
-                duration="infinite"
+                body="You have no data!",
+                duration=3
             )

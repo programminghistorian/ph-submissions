@@ -1194,7 +1194,7 @@ A partir desses gráficos, podemos investigar se a dinâmica das despesas dos de
 
 Também poderíamos avançar para questões de natureza mais sociológica, posteriormente: "como se configuram as redes econômicas mobilizadas por parlamentares com perfis distintos?", "como as trajetórias e carreiras políticas se associam às formas de utilização das cotas parlamentares?" e entre outras possibilidades.
 
-Naturalmente, responder a questões dessa natureza exige complementações, tanto em termos de dados quanto de procedimentos de processamento e análise. De toda forma, essas são algumas das possibilidades de investigação que as visualizações disponibilizadas pela aplicação permitem explorar ou, ao menos, suscitar.
+Naturalmente, para responder às questões mencionadas, são necessárias complementações, tanto no que diz respeito aos dados quanto aos procedimentos de processamento e análise. De toda forma, essas são algumas das possibilidades de investigação que as visualizações disponibilizadas pela aplicação permitem explorar ou, ao menos, suscitar.
 
 ## Considerações finais
 
@@ -1205,6 +1205,12 @@ Evidentemente, aplicações dessa natureza dependem da disponibilidade de dados.
 Outra limitação se refere ao próprio *framework*, visto que o Streamlit foi concebido para o desenvolvimento ágil e relativamente simplificado de aplicações interativas. Em razão disso, sua adequação tende a diminuir à medida que aumentam as exigências técnicas do projeto: cenários que envolvem grande volume de acessos simultâneos, bancos de dados mais robustos — sejam eles relacionais, não relacionais ou inseridos em contextos de *Big Data* —, demandas elevadas de segurança, estruturas sofisticadas de paginação ou sistemas avançados de gerenciamento de estados tendem a tornar outras tecnologias mais adequadas.
 
 Por fim, deixo aqui uma das recomendações mais úteis (e simples) para quem desenvolve *software*: use sua própria aplicação. Dessa forma, tornam-se mais evidentes os ajustes necessários, como melhorias de lógica, reelaboração do *design* da interface, inclusão de mensagens de suporte (argumento `help`) ou notificações de *feedback* ao usuário [^7].
+
+### Uso de inteligência artificial
+
+Durante o desenvolvimento da lição, foi utilizada a ferramenta de inteligência artificial generativa (IAG) [**ChatGPT**](https://chatgpt.com/) para auxiliar na revisão e avaliação dos códigos apresentados, bem como na revisão textual do documento, incluindo correções ortográficas, gramaticais e de concordância.
+
+A ferramenta não teve contato direto com os dados dos deputados, tampouco acesso aos arquivos locais ou autonomia para executar tarefas — não tendo sido empregada, portanto, de maneira *agêntica*. Por isso mesmo, seu papel restringiu-se ao de ferramenta auxiliar. A seleção, revisão, validação e implementação dos códigos, assim como a elaboração e aprovação da versão final do texto, permanecem sob responsabilidade do autor, que reconhece e assume a responsabilidade pelas fragilidades e lacunas presentes em ambas as dimensões da lição.
 
 ## Referências
 

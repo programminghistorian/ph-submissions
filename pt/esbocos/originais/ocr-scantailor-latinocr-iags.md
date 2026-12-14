@@ -134,9 +134,39 @@ Para tornar essa etapa comparativa segura e repetível, o método inclui a const
 
 ### Passo a passo (ScanTailor Advanced)
 
+**Informações iniciais**
+
+O programa aceita somente imagens com as extensões .tif, .tiff, .png, .jpg e .jpeg. A saída é sempre um conjunto de arquivos TIFF, um por página, gravados na pasta de saída do projeto. 
+
+A interface se apresenta da seguite forma:
+Elemento:	Localização e função
+Lista de etapas:	Painel lateral; define a operação atual
+Opções:	Abaixo da lista de etapas; mudam conforme a etapa
+Área central:	Exibe a página e permite ajustes manuais
+Miniaturas:	Coluna lateral; permite navegar entre as páginas
+Botão ▶, ao lado da etapa:	Processa as páginas em lote
+Botão Stop:	Interrompe o processamento em lote
+? na miniatura:	Página ainda não processada na etapa, ou que precisa ser reprocessada
+Asterisco vermelho:	Página que destoa das demais (inclinação ou dimensões)
+
+Na tela, na parte superior esquerda fica a lista das seis etapas de processamento (descritas no passo a passo abaixo): Fix Orientation, Split Pages, Deskew, Select Content, Margins e Output. (Corrigir Orientação, Dividir Páginas, Inclinação, Selecionar Conteúdo (ou apenas, Content/Conteúdo), Margens e Saída/Resultado Final). Logo abaixo ficam as opções da etapa selecionada, organizadas em grupos que podem ser recolhidos ou expandidos.
+
+Diferentes marcaçẽos visuais coloridas (em forma de linhas ou blocos de cores) são empregadas pelo Scantaillor. Destacmos seus principais significados:
+
+O retângulo sombreado em cor marca o conteúdo que será preservado (Select Content).
+O espaço entre as linhas contínuas é a hard margin, definida pelo usuário. O espaço entre a linha contínua e a pontilhada é a soft margin, acrescentada automaticamente para igualar o tamanho das páginas.
+A grade azul representa o modelo de curvatura, ajustado pelos pontos vermelhos (Dewarping/Desencurvar).
+
 **Criar projeto**
 
 Abra o ScanTailor Advanced → New Project. Para o Input: selecione a imagem (em nosso caso, o arquivo intitulado `DSC_4456 (6).JPG`). Para facilitar a reprodução do exercício, preserve a fotografia original e utilize nomes simples para as cópias de trabalho, preferencialmente sem espaços, acentos ou caracteres especiais. Ao exportar a imagem tratada em PNG, nomeie-a imagem.png. Caso escolha TIFF, mantenha a extensão correspondente. A alteração da extensão de um arquivo JPEG, por si só, não o converte em PNG. Para o Output: escolha uma pasta vazia. Escolha o valor de DPI: como se trata de fotografia, defina manualmente 400 dpi. 
+
+    1. Na janela Fix DPI (Corrigir DPI), a aba Need Fixing (Necessita Correcção) lista somente as imagens com DPI ausente ou suspeito. 
+    2. Para dar o mesmo DPI a todas as imagens, selecione a linha "All Pages" que aparece no topo da lista. Não confunda com a aba de mesmo nome. Também é possível selecionar um grupo de imagens com as mesmas dimensões em pixels, ou uma imagem individual.
+    3. Escolha o valor no menu (400 x 400). Clique em Apply (Aplicar).
+    4. Quando a aba Need Fixing ficar vazia, clique em OK.
+
+Para alterar o valor de DPI de um projeto já criado, use Tools/Ferramentas > Fix DPI. O valor é registrado para o projet (não altera o arquivo original).
 
 **Clique em Fix Orientation (Rotação)**
 
@@ -146,7 +176,7 @@ Garanta que o texto esteja “em pé”. Use Rotate se necessário.
 
 A imagem apresenta duas páginas (esquerda em branco + direita com texto). Dentro da aba Split Pages: escolha Manual. Arraste a linha de divisão para separar as páginas. Se você só quer a página direita, marque a esquerda como Remove (ícone de lixeira) ou depois, em Select Pages, desmarque a esquerda para não processá-la.
 
-**Após isso clique em Deskew (Endireitar)**
+**Após isso clique em Deskew (Inclinação)**
 
 Vá em Deskew e ajuste o ângulo até as linhas ficarem horizontais. Clique em Apply to… → All selected para aplicar.
 
@@ -158,13 +188,17 @@ Em Content, mude para Manual (melhor para fotografias). Desenhe a caixa de conte
 
 Em Margins defina margens uniformes para padronizar o recorte final. Ative Equalize se quiser que todas as páginas fiquem com a mesma “moldura”.
 
-**Após isso clique em Dewarping (Desencurvar)**
-
-Tendo em vista tratar-se de livro, é comum as imagens capturadas apresentarem uma leve curvatura. Em Dewarping, escolha Manual. Marque pontos nas linhas de base do texto (topo e base de alguns parágrafos) para o software “retificar” a página. Confirme quando as linhas estiverem retas.
 
 **Por fim clique em Output (Saída)**
 
-Escolha Mode: para OCR em latim impresso, teste: Black & White; ae o output eliminar a pontuação, use Grayscale, pois costuma preservar melhor acentos e pontuações. Na aba Despeckle: Medium (remove ruído  - sujeiras na imagem - sem perder detalhes). Em Resolution: mantenha 400 dpi. Na hora de selecionar o "Output file type": TIFF ou PNG (evite JPEG para OCR). Posto isso, clique Generate para produzir os arquivos processados na pasta de Output.
+Escolha Mode: para OCR em latim impresso, teste: Black & White e Grayscale, pois costuma preservar melhor acentos e pontuações. 
+Na aba Despeckle: Medium (remove ruído  - sujeiras na imagem - sem perder detalhes). 
+Em Resolution: mantenha 400 dpi. 
+Equalize illumination	pode ser útil em caso de imagens com iluminação insuficiente ou variavel, pois compensa sombras e iluminação desigual. 
+Savitzky-Golay smoothing pode ser útil em caso de impressos com sugeiras, pois suaviza ruídos e irregularidades da folha, da impressão, do uso ou mesmo do tempo.
+Tendo em vista tratar-se de livro, é comum as imagens capturadas apresentarem uma leve curvatura. Em Dewarping/Desencurvar, escolha Manual. Marque pontos nas linhas de base do texto (topo e base de alguns parágrafos) para o software “retificar” a página. Depth perception (Percepção de profundidade) ajusta a compressão horizontal das letras junto à encadernação. Confirme quando as linhas estiverem retas.
+
+Na hora de selecionar o "Output file type": TIFF ou PNG (evite JPEG para OCR). Posto isso, clique Generate para produzir os arquivos processados na pasta de Output.
 
 **Input**
 

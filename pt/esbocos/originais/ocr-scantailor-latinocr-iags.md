@@ -97,7 +97,7 @@ No tratamento e na preparação das imagens, empregou-se o ScanTailor Advanced (
 
 De forma complementar e experimental, foram utilizadas inteligências artificiais generativas, como o ChatGPT (modelo GPT-5) e o QwenIA (modelo Qwen3-Next-80B-A3B), acessadas via navegador e suficientes, em suas versões gratuitas, para os testes descritos. Essas ferramentas não desempenham papel essencial no funcionamento do método, mas são mobilizadas como instrumentos de comparação, validação e apoio interpretativo, especialmente na identificação de abreviações recorrentes e na proposição de versões modernizadas das transcrições. A lição enfatiza, contudo, que tais recursos apresentam limites quanto à fidelidade estrita aos documentos e devem ser utilizados com cautela, sempre sob supervisão humana.
 
-No que diz respeito aos dados, a pesquisa utiliza imagens captadas no âmbito do projeto CBMA – Corpus Burgundiae Medii Aevi-, atualmente sediado no LaMOP - Laboratoire de médiévistique occidentale de Paris (UMR 8589 / CNRS - Université de Paris 1 Panthéon-Sorbonne) - em parceria com o LATHIMM - Laboratório de Teoria e História das Mídias Medievais -, da Universidade Federal do Rio de Janeiro. Ao final da pesquisa, pretende-se disponibilizar, na base de dados do CBMA, as versões digitalizadas dos textos obtidos no decorrer do projeto, ampliando o acesso e a reutilização desse material sobre os monges cartuxos por outros pesquisadores.
+No que diz respeito aos dados, a pesquisa utiliza imagens captadas no âmbito do projeto CBMA – Corpus Burgundiae Medii Aevi-, atualmente sediado no LaMOP - Laboratoire de médiévistique occidentale de Paris (UMR 8589 / CNRS - Université de Paris 1 Panthéon-Sorbonne) - em parceria com o LATHIMM - Laboratório de Teoria e História das Mídias Medievais -, da Universidade Federal do Rio de Janeiro. Ao final da pesquisa, pretende-se disponibilizar, na base de dados do CBMA, as versões digitalizadas dos textos obtidos no decorrer do projeto, ampliando o acesso e a reutilização desse material sobre os monges cartuxos por outros pesquisadores. Mais informações sobre o projeto CBMA disponíveis em: http://www.cbma-project.eu/
 
 Essa orientação reforça o alinhamento da lição aos princípios da Ciência Aberta, uma vez que combina o uso de softwares livres e dados públicos com a explicitação das escolhas metodológicas envolvidas. Ao tornar visível todo o percurso técnico e interpretativo, o método contribui para a democratização do conhecimento, o fortalecimento de práticas colaborativas nas Humanidades Digitais e a aproximação da pesquisa histórica de um ambiente científico mais inclusivo, acessível e compartilhável. Os programas e os dados descritos foram utilizados entre outubro de 2024 e agosto de 2025.
 
@@ -136,7 +136,7 @@ Para tornar essa etapa comparativa segura e repetível, o método inclui a const
 
 **Criar projeto**
 
-Abra o ScanTailor Advanced → New Project. Para o Input: selecione a imagem (em nosso caso, o arquivo intitulado `DSC_4456 (6).JPG`). Para o Output: escolha uma pasta vazia. Escolha o valor de DPI: como se trata de fotografia, defina manualmente 400 dpi.
+Abra o ScanTailor Advanced → New Project. Para o Input: selecione a imagem (em nosso caso, o arquivo intitulado `DSC_4456 (6).JPG`). Para facilitar a reprodução do exercício, preserve a fotografia original e utilize nomes simples para as cópias de trabalho, preferencialmente sem espaços, acentos ou caracteres especiais. Ao exportar a imagem tratada em PNG, nomeie-a imagem.png. Caso escolha TIFF, mantenha a extensão correspondente. A alteração da extensão de um arquivo JPEG, por si só, não o converte em PNG. Para o Output: escolha uma pasta vazia. Escolha o valor de DPI: como se trata de fotografia, defina manualmente 400 dpi. 
 
 **Clique em Fix Orientation (Rotação)**
 
@@ -176,21 +176,47 @@ Escolha Mode: para OCR em latim impresso, teste: Black & White; ae o output elim
 
 ### Passo a passo (Tesseract / Latin OCR)
 
-**Instalar o programa do Tesseract**
+**Instalação do Tesseract e do LatinOCR**
 
-**Instalar o Latin OCR**
+Instale o Tesseract OCR (v5.5.0), seguindo as instruções oficiais disponíveis em https://tesseract-ocr.github.io/tessdoc/Installation.html. Em seguida, acesse o site do LatinOCR (https://latinocr.org/) e baixe a versão v1.0 (for Tesseract v4.x), disponibilizada em https://latinocr.org/1.0/lat.traineddata. 
+
+Crie uma pasta chamada tessdata dentro da pasta de trabalho que contém as imagens tratadas e salve nela o arquivo lat.traineddata. Dessa maneira, o modelo LatinOCR permanecerá separado do modelo padrão de latim do Tesseract. A compatibilidade do arquivo com a versão instalada deve ser verificada pelos comandos apresentados a seguir.
 
 {% include figure.html filename="pt-or-ocr-scantailor-latinocr-iags-03.png" alt="Visual description of figure image" caption="Figura 3. Informações do LatinOCR" %}
 
-Após a instalação, abrir a pasta na qual estão os arquivos de trabalho. Depois será preciso abrir o painel de controle. Para isso, clique com o botão direito do mouse e clique em abrir terminal. No terminal, digite o seguinte comando:
+ Após instalar o Tesseract e preparar o LatinOCR, abra a pasta que contém as imagens tratadas. O terminal é a interface que permite executar comandos de texto. Para acessá-lo diretamente na pasta de trabalho, siga as instruções correspondentes ao seu sistema operacional:
+Windows: Abra a pasta no Explorador de Arquivos, clique na barra de endereços, digite cmd e pressione Enter. O Prompt de Comando será aberto nessa pasta.
+macOS: Abra o Terminal, digite cd seguido de um espaço, arraste a pasta do Finder para a janela do Terminal e pressione Enter.
+Linux: Abra a pasta no gerenciador de arquivos, clique com o botão direito do mouse em uma área vazia e selecione “Abrir no terminal”, se disponível. Caso contrário, abra o terminal e digite cd seguido do caminho da pasta entre aspas (por exemplo, cd "/home/usuario/ocr").
+Para verificar se a imagem e a pasta tessdata estão no diretório de trabalho, digite dir no Prompt de Comando do Windows ou ls no macOS e no Linux. Em seguida, verifique a versão do Tesseract e a disponibilidade do modelo de latim:
+tesseract --version
+tesseract --list-langs --tessdata-dir tessdata
+O primeiro comando informa a versão instalada e o segundo lista os modelos presentes na pasta tessdata. Verifique se lat aparece na lista. Em seguida, execute o comando de transcrição apresentado abaixo.
 
 `tesseract imagem.png saida -l lat`
 
-Neste caso, “imagem.png” é o nome do documento de imagem que se tem interesse em digitalizar. Adapte o nome ao arquivo que você pretende usar.
+**tesseract** - executa o programa de reconhecimento óptico de caracteres.
+**imagem.png** - indica o arquivo de imagem que será transcrito.
+**saida** - define o nome-base do arquivo de saída (saida.txt).
+**-l** - indica que será selecionado um modelo de idioma.
+**lat** - seleciona o modelo de latim (lat.traineddata) da pasta de modelos utilizada pelo Tesseract.
+
+Para utilizar especificamente o LatinOCR salvo na pasta tessdata, execute:
+tesseract imagem.png saida -l lat --tessdata-dir tessdata
+A opção --tessdata-dir indica a pasta em que se encontra o modelo de reconhecimento. Sem essa opção, o comando pode selecionar o modelo padrão de latim do Tesseract.
+
+ Os comandos utilizam caminhos relativos e podem ser empregados no Windows, no macOS e no Linux, desde que o Tesseract esteja disponível no terminal e o modelo esteja na pasta indicada. Utilize o nome e a extensão reais do arquivo, respeitando maiúsculas e minúsculas. Caso o nome contenha espaços, coloque-o entre aspas. Por exemplo:
+tesseract "DSC_4456 (6).JPG" saida -l lat --tessdata-dir tessdata
+
+- Links para consulta e instalação
+CBMA - página institucional: https://lamop.pantheonsorbonne.fr/axes-recherche/livres-textes-langages/cbma
+Tesseract OCR - instalação: https://tesseract-ocr.github.io/tessdoc/Installation.html
+LatinOCR - site oficial: https://latinocr.org/
+LatinOCR v1.0 - download direto: https://latinocr.org/1.0/lat.traineddata
 
 {% include figure.html filename="pt-or-ocr-scantailor-latinocr-iags-04.png" alt="Visual description of figure image" caption="Figura 4. Resultado no Painel de Controle Tesseract" %}
 
-Feito isso é criado um documento nomeado "saída" com a transcrição.
+Ao finalizar o processamento, abra o arquivo saida.txt, criado na pasta de trabalho, e compare a transcrição com a imagem original.
 
 {% include figure.html filename="pt-or-ocr-scantailor-latinocr-iags-05.png" alt="Visual description of figure image" caption="Figura 5. Resultado da transcrição Tesseract" %}
 
@@ -354,7 +380,7 @@ Esta lição foi elaborada por Antônio de Oliveira Salícios Rodrigues e Maria 
 
 Os autores agradecem à UFRJ, ao CNPq e ao CNRS pelo financiamento e apoio institucional à pesquisa que fundamenta esta proposta.
 
-**Declaração de uso de inteligências artificiais generativas:** os autores utilizaram a ferramenta ChatGPT (modelos 4 e 5, modo thinking) em 07 de outubro de 2025 exclusivamente para atividades de brainstorming inicial, revisão de estilo, tradução preliminar e sumarização de anotações. Todas as sugestões e saídas geradas foram cuidadosamente revisadas, verificadas e validadas pelos autores. Nenhum dado pessoal, sensível ou material sob sigilo foi inserido nas ferramentas de IAG. Os prompts desenvolvidos e os trechos específicos utilizados encontram-se protegidos por direitos autorais.
+**Declaração de uso de inteligências artificiais generativas:** os autores utilizaram a ferramenta ChatGPT (modelos 4 e 5, modo thinking) em 07 de outubro de 2025 exclusivamente para atividades de brainstorming inicial, revisão de estilo, tradução preliminar e sumarização de anotações. Todas as sugestões e saídas geradas foram cuidadosamente revisadas, verificadas e validadas pelos autores. Nenhum dado pessoal, sensível ou material sob sigilo foi inserido nas ferramentas de IAG. Os prompts desenvolvidos e os trechos específicos utilizados encontram-se protegidos por direitos autorais. ChatGPT (OpenAI, GPT-6.2),foi empregado em 14 de dezembro de 2026, como ferramenta auxiliar para aprimorar a formatação e a organização do arquivo Word, bem como para apoiar a reformulação dos trechos e a conferência das informações técnicas referentes solicitadas pelo parecerista 2 desta lição. A revisão, a validação das informações mediante consulta à lição e às fontes indicadas e a aprovação da versão final permanecem sob responsabilidade dos autores.
 
 ## Diálogo com lições de The Programming Historian:
 A presente lição dialoga com outras já publicadas em  Programming Historian. Sob diferentes ângulos, elas abordam o reconhecimento óptico de caracteres, o tratamento de manuscritos e as aplicações de visão computacional nas Humanidades. Contudo, o trabalho apresentado aqui busca avançar em direções que nenhuma das demais, isoladamente, percorre até o fim.

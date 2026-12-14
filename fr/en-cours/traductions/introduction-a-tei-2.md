@@ -76,7 +76,7 @@ Prenons [la carte postale](https://commons.wikimedia.org/wiki/File:Carte_postale
 
 Les cartes postales ont deux faces : le recto, qui contient une image, et le verso, qui contient l'adresse du destinataire, le timbre et le corps du message.
 
-En TEI, nous pourrions utiliser deux éléments [`<div>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-div.html) (« division ») pour chaque face. Ensuite, nous nous servirions de l’attribut [`@type`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.typed.html) (« type »)[^2] pour les distinguer avec respectivement les valeurs `recto` et `verso`, comme suit : 
+En TEI, nous pourrions utiliser deux éléments [`<div>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-div.html) (« division ») pour chaque face. Ensuite, nous nous servirions de l’attribut [`@type`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.typed.html) (« type »)[^2] pour les distinguer avec respectivement les valeurs `recto` et `verso`, comme suit : 
 
 ```xml
 <text>
@@ -101,7 +101,7 @@ Notre encodage ne doit pas être une représentation graphique du texte (c'est-�
 
 Ainsi, nous utiliserons trois éléments `<div>` pour chaque partie de notre carte postale, sans tenir compte de leur position spatiale exacte.
 
-Si leur position nous intéressait, nous pourrions utiliser les éléments TEI prévus pour encoder des [facsimilés numériques](https://tei-c.org/release/doc/tei-p5-doc/en/html/PH.html#PHFAX), mais nous ne nous en occuperons pas pour l’instant. 
+Si leur position nous intéressait, nous pourrions utiliser les éléments TEI prévus pour encoder des [facsimilés numériques](https://tei-c.org/release/doc/tei-p5-doc/fr/html/PH.html#PHFAX), mais nous ne nous en occuperons pas pour l’instant. 
 
 Nous pouvons donc commencer avec la structure suivante :
 
@@ -160,13 +160,13 @@ Nous pouvons donc commencer avec la structure suivante :
 </TEI>
 ```
 
-Le [`<teiHeader>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-teiHeader.html) de cet encodage contient les données de base de la carte postale [disponible sur le site du Fonds ancien et local de Dieppe](https://patrimoine.dieppe.fr/idurl/4/16072), ainsi que les métadonnées relatives à l’encodage.
+Le [`<teiHeader>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-teiHeader.html) de cet encodage contient les données de base de la carte postale [disponible sur le site du Fonds ancien et local de Dieppe](https://patrimoine.dieppe.fr/idurl/4/16072), ainsi que les métadonnées relatives à l’encodage.
 
-Dans [`<text>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-text.html) (texte) nous avons inclus les trois éléments `<div>` correspondant aux parties que nous avons identifiées et auxquels nous avons adjoint l’attribut `@type` avec les valeurs `message`,`destinataire`, et `timbres`.
+Dans [`<text>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-text.html) (texte) nous avons inclus les trois éléments `<div>` correspondant aux parties que nous avons identifiées et auxquels nous avons adjoint l’attribut `@type` avec les valeurs `message`,`destinataire`, et `timbres`.
 
 L'utilisation de cet attribut est facultative, il n'est donc pas nécessaire pour que l'encodage soit valide. Néanmoins, il permet de distinguer les différents types de `<div>` dans notre encodage. Il n’est utile de préciser le type de chacun comme nous l’avons fait que si nous comptons utiliser ces informations à des fins précises, par exemple, si nous souhaitons extraire seulement les informations relatives aux timbres.
 
-Il est également courant d'utiliser l'attribut global [`@n`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.html#tei_att.n), qui sert à numéroter les éléments du même type, plutôt que l’attribut @type.
+Il est également courant d'utiliser l'attribut global [`@n`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.global.html#tei_att.n), qui sert à numéroter les éléments du même type, plutôt que l’attribut @type.
 
 Par exemple : 
 
@@ -190,11 +190,12 @@ Cependant, dans le cas de notre carte postale, l’attribut `@type` nous convien
 
 ### Notre premier `<div>` : le message
 
-Premièrement, l'enfant direct du `<div>` est un élément de paragraphe [`<p>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-p.html). En effet, conformément aux [règles sémantiques de la TEI relatives aux éléments `<div>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-div.html), ceux-ci ne peuvent pas contenir directement du texte brut, mais doivent contenir d'autres éléments (par exemple `<p>`)[^5].
+Premièrement, l'enfant direct du `<div>` est un élément de paragraphe [`<p>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-p.html). En effet, conformément aux [règles sémantiques de la TEI relatives aux éléments `<div>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-div.html), ceux-ci ne peuvent pas contenir directement du texte brut, mais doivent contenir d'autres éléments (par exemple `<p>`)[^5].
 
-Deuxièmement, il est important de tenir compte des sauts de ligne de ce texte manuscrit. Pour cela, nous utiliserons l’élément autofermant [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-lb.html) (*line break* ou saut à la ligne[^4]). Cet élément vide `<lb/>` se place au début de la ligne qu'il identifie, et non à la fin comme on pourrait s'y attendre. Ce type d'éléments — appelés « bornes » (_milestones_) — sert à indiquer des endroits précis dans le texte (ici, des sauts de ligne, mais aussi, par exemple, des sauts de page ou de colonne).
+Deuxièmement, il est important de tenir compte des sauts de ligne de ce texte manuscrit. Pour cela, nous utiliserons l’élément auto-fermant [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-lb.html) (_line break_ ou saut à la ligne[^4]). Cet élément vide `<lb/>` se place au début de la ligne qu'il identifie, et non à la fin comme on pourrait s'y attendre. Ce type d'éléments — appelés « bornes » (_milestones_) — sert à indiquer des endroits précis dans le texte (ici, des sauts de ligne, mais aussi, par exemple, des sauts de page ou de colonne).
 
-> [!NOTE] La date « 4 juin 1907 » écrite de la main de Mistral, en haut de la partie « Correspondance » de la carte sera encodé plus tard.
+>[!NOTE]
+>La date « 4 juin 1907 » écrite de la main de Mistral, en haut de la partie « Correspondance » de la carte sera encodée plus tard.
 
 Ce message est écrit sur cinq lignes. Transcrivons-le d'abord fidèlement, en marquant chaque saut de ligne avec `<lb/>` :
 
@@ -216,10 +217,10 @@ Cependant, nous pouvons aussi souhaiter apporter des modifications éditoriales 
 
 Pour cela, nous utilisons deux éléments :
 
--   [`<orig>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-orig.html) (_original form_, « forme originale ») pour la forme telle qu'écrite par Mistral.
--   [`<reg>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-reg.html) (_regularization_, « régularisation ») pour la forme normalisée.
+-   [`<orig>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-orig.html) (_original form_, « forme originale ») pour la forme telle qu'écrite par Mistral.
+-   [`<reg>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-reg.html) (_regularization_, « régularisation ») pour la forme normalisée.
 
-Ces deux éléments doivent être placés dans un élément [`<choice>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-choice.html), afin de les relier :
+Ces deux éléments doivent être placés dans un élément [`<choice>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-choice.html), afin de les relier :
 
 ```xml
 <choice>
@@ -246,7 +247,7 @@ Nous pouvons maintenant normaliser le premier mot du message :
 </div>
 ```
 
-Dans son message, Mistral mentionne un nom de personne « Gounod », qui fait référence au compositeur Charles Gounod (1818-1893). Ce nom peut être encodé avec l’élément [`<persName>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-persName.html) (_person name_, « nom de personne ») :
+Dans son message, Mistral mentionne un nom de personne « Gounod », qui fait référence au compositeur Charles Gounod (1818-1893). Ce nom peut être encodé avec l’élément [`<persName>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-persName.html) (_person name_, « nom de personne ») :
 
 ```xml
 <div type="message">
@@ -260,11 +261,11 @@ Dans son message, Mistral mentionne un nom de personne « Gounod », qui fait 
 </div>
 ```
 
-Nous aurions également pu utiliser l'élément [`<name>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-name.html) (« nom »), mais `<persName>` est plus précis d’un point de vue sémantique en indiquant explicitement qu'il s'agit d'un nom de personne, ce qui pourrait être utile si, par exemple, nous souhaitions extraire automatiquement tous les noms de personnes mentionnés dans un document.
+Nous aurions également pu utiliser l'élément [`<name>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-name.html) (« nom »), mais `<persName>` est plus précis d’un point de vue sémantique en indiquant explicitement qu'il s'agit d'un nom de personne, ce qui pourrait être utile si, par exemple, nous souhaitions extraire automatiquement tous les noms de personnes mentionnés dans un document.
 
 Et voilà, le message est maintenant encodé. Cependant, les informations qui suivent ne correspondent pas exactement à la même valeur sémantique que le message que nous venons d'encoder. Il s'agit en effet d'une clôture composée par la signature de F. Mistral et le lieu d'origine du message.   
 
-La TEI nous offre l'élément [`<signed>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-signed.html) (_signed_, « signé ») pour encoder les signatures.
+La TEI nous offre l'élément [`<signed>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-signed.html) (_signed_, « signé ») pour encoder les signatures.
 
 Selon la documentation de la TEI, cet élément ne peut pas être un enfant de `<p>`, mais uniquement des éléments mentionnés ci-dessous. 
 
@@ -306,10 +307,10 @@ Commençons par encoder le nom de personne avec `<persName>`, comme nous l'avons
 
 Intéressons-nous maintenant à l'abréviation « F. ». Elle correspond au prénom « Frédéric ». La TEI nous offre deux éléments pour encoder ce type d'information :
 
--   [`<abbr>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-abbr.html) (_abbreviation_, « abréviation ») pour la forme abrégée.
--   [`<expan>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-expan.html) (_expansion_, « expansion ») pour la forme développée.
+-   [`<abbr>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-abbr.html) (_abbreviation_, « abréviation ») pour la forme abrégée.
+-   [`<expan>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-expan.html) (_expansion_, « expansion ») pour la forme développée.
 
-Comme pour `<orig>` et `<reg>` (utilisés dans le message), ces deux éléments doivent être placés dans un élément [`<choice>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-choice.html) qui les met en relation :
+Comme pour `<orig>` et `<reg>` (utilisés dans le message), ces deux éléments doivent être placés dans un élément [`<choice>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-choice.html) qui les met en relation :
 
 ```xml
 <choice>
@@ -385,9 +386,9 @@ L'encodage de notre premier `<div>` est donc composé par
 
 ### Notre deuxième `<div>` : l'adresse du destinataire
 
-Pour encoder une adresse, la TEI nous offre l'élément spécifique [`<address>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-address.html) (« adresse »), avec des éléments enfants comme [`<addrLine>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-addrLine.html) (_address line_, « ligne d'adresse ») pour chaque ligne d'adresse.
+Pour encoder une adresse, la TEI nous offre l'élément spécifique [`<address>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-address.html) (« adresse »), avec des éléments enfants comme [`<addrLine>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-addrLine.html) (_address line_, « ligne d'adresse ») pour chaque ligne d'adresse.
 
-Conformément à la documentation de la TEI, `<address>` doit être intégré dans un élément [`<opener>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-opener.html) (« ouverture »), qui sert à encoder le début d'une lettre ou d'une carte postale.
+Conformément à la documentation de la TEI, `<address>` doit être intégré dans un élément [`<opener>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-opener.html) (« ouverture »), qui sert à encoder le début d'une lettre ou d'une carte postale.
 
 Voici ce que cela donne :
 
@@ -420,7 +421,7 @@ Comme nous l'avons vu plus haut, nous pouvons encoder les éléments : le nom «
 
 Prenons maintenant la 4ème ligne de cette adresse[^8], écrite complètement en rouge et ayant deux traits sous les mots « Rue » et « champ » (de « Longchamp »). Comment encoder cela ?
 
-Pour encoder ces mises en valeur du texte, nous pouvons utiliser l’élément [`<hi>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-hi.html) (_highlight_, « mise en évidence ») avec l'attribut [`@rend`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.rendition.html) (_rendition_, « rendu ») pour préciser la nature de la mise en valeur. Ici, nous lui donnons deux valeurs `red` (« rouge »)  et `underline` (« souligné ») pour rendre compte de la couleur rouge et du soulignement de quelques lettres[^rend].
+Pour encoder ces mises en valeur du texte, nous pouvons utiliser l’élément [`<hi>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-hi.html) (_highlight_, « mise en évidence ») avec l'attribut [`@rend`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.global.rendition.html) (_rendition_, « rendu ») pour préciser la nature de la mise en valeur. Ici, nous lui donnons deux valeurs `red` (« rouge »)  et `underline` (« souligné ») pour rendre compte de la couleur rouge et du soulignement de quelques lettres[^rend].
 
 Nous encodons donc la ligne concernée ainsi :
 
@@ -655,9 +656,9 @@ Comme nous n'encodons qu'une seule page pour cet exercice, nous l'avons indiqué
 
 ### Le `<text>`
 
-L'élément [`<text>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-text.html) contient tout le texte du document. Il est composé d'un élément [`<body>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-body.html) (corps), qui contient le corps principal du texte.
+L'élément [`<text>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-text.html) contient tout le texte du document. Il est composé d'un élément [`<body>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-body.html) (corps), qui contient le corps principal du texte.
 
-Avant d’encoder le dialogue lui-même, nous plaçons le texte de la page dans un élément [`<div>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-div.html) (division), lui-même placé dans le [`<body>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-body.html), comme nous l'avons fait pour la carte postale de l'exemple précédent. Nous lui associons deux attributs : 
+Avant d’encoder le dialogue lui-même, nous plaçons le texte de la page dans un élément [`<div>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-div.html) (division), lui-même placé dans le [`<body>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-body.html), comme nous l'avons fait pour la carte postale de l'exemple précédent. Nous lui associons deux attributs : 
 
 1. Le premier, `@type`, prend la valeur `veillee`, pour indiquer qu'il s'agit d'une veillée du roman.
 2. Le second, `@n`, prend la valeur `16`, pour indiquer qu'il s'agit de la 16<sup>e</sup> veillée. Cela nous permet de situer le passage dans l'œuvre.
@@ -710,7 +711,7 @@ La première consiste à utiliser `<pb/>` avec l'attribut `@n`. Dans ce cas, `<p
 C'est la manière la plus simple et la plus courante d'encoder une pagination.
 
 La deuxième manière 
-Si nous souhaitions encoder le fait que cette pagination n’ait pas été écrite par George Sand mais vienne d’un archiviste, nous pourrions aussi utiliser l’élément `<ab>` (bloc anonyme) avec l'attribut `@hand` (main). La TEI (Text Encoding Initiative) propose en effet [plusieurs façons](https://tei-c.org/release/doc/tei-p5-doc/en/html/PH.html#PHDH) d’indiquer l’identité des personnes qui ont rédigé un document. En critique textuelle, on parle de « mains » lorsqu’il s’agit d’un texte manuscrit. L'attribut `@hand` peut-être utilisé dans de nombreux éléments TEI pour préciser cette responsabilité.
+Si nous souhaitions encoder le fait que cette pagination n’ait pas été écrite par George Sand mais vienne d’un archiviste, nous pourrions aussi utiliser l’élément `<ab>` (bloc anonyme) avec l'attribut `@hand` (main). La TEI (Text Encoding Initiative) propose en effet [plusieurs façons](https://tei-c.org/release/doc/tei-p5-doc/fr/html/PH.html#PHDH) d’indiquer l’identité des personnes qui ont rédigé un document. En critique textuelle, on parle de « mains » lorsqu’il s’agit d’un texte manuscrit. L'attribut `@hand` peut-être utilisé dans de nombreux éléments TEI pour préciser cette responsabilité.
 
 Pour l'utiliser, il faut d'abord définir à qui chaque « main » fait référence, dans un endroit du document prévu à cet effet. On peut utiliser pour cela l'élément `<standOff>`, placé entre le `<teiHeader>` et le `<text>`, suivi d'une liste de personnes (`<listPerson>`). Voici comment cela se présenterait :
 
@@ -755,8 +756,8 @@ Comme annoncé plus haut, dans le cadre de notre encodage, nous avons choisi de 
 Le texte principal est constitué de l'ensemble des 28 lignes de la page 6 du manuscrit. Il forme une unité structurelle, encadrée en vert clair sur l'image de la présentation du document.
 
 Commençons par l'encoder avec les éléments que nous connaissons déjà : 
-- [`<p>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-p.html) (paragraphe),
-- [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-lb.html) (saut de ligne). Chaque ligne est numérotée avec l'attribut `@n`.
+- [`<p>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-p.html) (paragraphe),
+- [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-lb.html) (saut de ligne). Chaque ligne est numérotée avec l'attribut `@n`.
 
 ```xml
 <p>
@@ -793,19 +794,19 @@ Commençons par l'encoder avec les éléments que nous connaissons déjà :
 
 Plusieurs points méritent d'être soulignés concernant cette première version.
 
-Premièrement, nous avons encodé le texte ligne par ligne avec [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-lb.html) et l'attribut `@n`, comme nous l'avons fait pour la carte postale. Cela permet de conserver la structure matérielle du manuscrit, et de retrouver chaque ligne dans la transcription.
+Premièrement, nous avons encodé le texte ligne par ligne avec [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-lb.html) et l'attribut `@n`, comme nous l'avons fait pour la carte postale. Cela permet de conserver la structure matérielle du manuscrit, et de retrouver chaque ligne dans la transcription.
 
-Deuxièmement, nous avons encodé les noms « Huriel », « Joseph », « Brulette » et « Malzac » avec l'élément [`<persName>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-persName.html) (_person name_, nom de personne), afin d'identifier les noms de personnes dans le texte.
+Deuxièmement, nous avons encodé les noms « Huriel », « Joseph », « Brulette » et « Malzac » avec l'élément [`<persName>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-persName.html) (_person name_, nom de personne), afin d'identifier les noms de personnes dans le texte.
 
-Enfin, si un mot est coupé en fin de ligne — ce qui n'est pas le cas dans notre page d'exemple, mais se produit sur d'autres pages de ce manuscrit —, on utilise l'attribut [`@break`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.html#tei_att.break) avec la valeur `no` pour indiquer que le mot continue sur la ligne suivante[^13]. 
+Enfin, si un mot est coupé en fin de ligne — ce qui n'est pas le cas dans notre page d'exemple, mais se produit sur d'autres pages de ce manuscrit —, on utilise l'attribut [`@break`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.global.html#tei_att.break) avec la valeur `no` pour indiquer que le mot continue sur la ligne suivante[^13]. 
 
 #### 3. Les ratures avec mot visible (jaune)
 
 Aux lignes 2 et 8, nous trouvons des ratures sous lesquelles un mot reste visible. Ces ratures sont encadrées en jaune sur l'image.
 
-La TEI nous offre l'élément [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-del.html) (deletion, suppression) pour encoder un passage qui a été supprimé. Cet élément peut contenir du texte, ou d'autres éléments.
+La TEI nous offre l'élément [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-del.html) (deletion, suppression) pour encoder un passage qui a été supprimé. Cet élément peut contenir du texte, ou d'autres éléments.
 
-Lorsque le mot raturé est difficile à lire, on peut l'encoder avec l'élément [`<unclear>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-unclear.html), qui signale des difficultés pour transcrire avec certitude ce qui apparaît dans la source.
+Lorsque le mot raturé est difficile à lire, on peut l'encoder avec l'élément [`<unclear>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-unclear.html), qui signale des difficultés pour transcrire avec certitude ce qui apparaît dans la source.
 
 À la ligne 2, le mot raturé est « mort », alors notre encodage serait :
 
@@ -834,13 +835,13 @@ Nous verrons dans la partie suivante comment encoder les ratures dont le contenu
 
 Aux lignes 24 et 25, nous trouvons des ratures dont le contenu est impossible à déchiffrer. Ces ratures sont encadrées en rouge sur l'image.
 
-La TEI nous offre l'élément [`<gap/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-gap.html) (« lacune ») que nous avons utilisé dans l'exercice de la carte postale. Il sert à signaler qu'un passage du texte n'est pas lisible, ou n'a pas été transcrit. Cet élément n'a pas de contenu : on utilise donc sa forme auto-fermante. Il peut être imbriqué dans [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-del.html) pour indiquer qu'il s'agit d'un passage supprimé et illisible.
+La TEI nous offre l'élément [`<gap/>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-gap.html) (« lacune ») que nous avons utilisé dans l'exercice de la carte postale. Il sert à signaler qu'un passage du texte n'est pas lisible, ou n'a pas été transcrit. Cet élément n'a pas de contenu : on utilise donc sa forme auto-fermante. Il peut être imbriqué dans [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-del.html) pour indiquer qu'il s'agit d'un passage supprimé et illisible.
 
 ```xml
 <del><gap reason="rature illisible"/></del>
 ```
 
-L'attribut [`@reason`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.html#tei_att.reason) (raison) est optionnel, mais il permet de documenter la raison de la lacune. Ici, il indique que la lacune est due à une rature illisible.
+L'attribut [`@reason`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.global.html#tei_att.reason) (raison) est optionnel, mais il permet de documenter la raison de la lacune. Ici, il indique que la lacune est due à une rature illisible.
 
 Ces deux ratures s'intègrent dans le texte principal de la manière suivante :
 
@@ -859,9 +860,9 @@ Georges Sand a raturé « personne » et a ajouté « les autres » au-dessu
 
 La TEI nous offre trois éléments pour encoder une substitution :
 
--   [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-del.html) (deletion, suppression), pour le texte supprimé.
--   [`<add>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-add.html) (addition, ajout), pour le texte ajouté.
--   [`<subst>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-subst.html) (substitution), qui relie les deux parties.
+-   [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-del.html) (deletion, suppression), pour le texte supprimé.
+-   [`<add>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-add.html) (addition, ajout), pour le texte ajouté.
+-   [`<subst>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-subst.html) (substitution), qui relie les deux parties.
     
 Ces trois éléments s'imbriquent de la manière suivante :
 
@@ -871,7 +872,7 @@ Ces trois éléments s'imbriquent de la manière suivante :
  <add>texte ajouté</add>
 </subst>
 ```
-On peut préciser l'emplacement de l'ajout avec l'attribut [`@place`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.place.html). Ici, « les autres » est écrit au-dessus de la rature, donc on utilise `@place="au-dessus"`.[^14]
+On peut préciser l'emplacement de l'ajout avec l'attribut [`@place`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.global.place.html). Ici, « les autres » est écrit au-dessus de la rature, donc on utilise `@place="au-dessus"`.[^14]
 
 Cela donne donc :
 
@@ -883,7 +884,7 @@ si <subst><del>personne</del><add place="au-dessus">les autres</add></subst>
 
 George Sand n'a pas raturé « n'osai ». Elle a ajouté « ent » à la fin du mot, qui devient ainsi « n'osaient ». Elle a également repassé le verbe à l'encre d'une autre couleur, mais le mot d'origine reste lisible.
 
-C'est un ajout, encodé avec l'élément [`<add>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-add.html) seul :
+C'est un ajout, encodé avec l'élément [`<add>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-add.html) seul :
 
 ```xml
 n'osai<add>ent</add>
@@ -910,8 +911,8 @@ Ces deux éléments doivent être placés à l'intérieur d'un élément pour qu
 ```
 
 La deuxième consiste à utiliser les éléments 
-- [`<orig>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-orig.html) (forme originale),
-- [`<reg>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-reg.html) (forme régularisée), que nous avons déjà vus dans l'exemple de la carte postale :
+- [`<orig>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-orig.html) (forme originale),
+- [`<reg>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-reg.html) (forme régularisée), que nous avons déjà vus dans l'exemple de la carte postale :
 
 ```xml
 <choice><orig>enfans</orig><reg>enfants</reg></choice>
@@ -947,7 +948,7 @@ Cela donne, aux lignes 5, 10 et 11 :
 
 À la ligne 15, un mot est difficile à identifier. Il est encadré en pourpre sur l'image.
 
-La TEI nous offre l'élément [`<unclear>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-unclear.html) pour signaler un passage dont la lecture est incertaine. Nous l'avons déjà utilisé au sein d'un élément `<del>` pour les ratures avec mot visible, et nous allons l'utiliser ici seul pour un mot qui n'est pas raturé mais qui est difficile à déchiffrer.
+La TEI nous offre l'élément [`<unclear>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-unclear.html) pour signaler un passage dont la lecture est incertaine. Nous l'avons déjà utilisé au sein d'un élément `<del>` pour les ratures avec mot visible, et nous allons l'utiliser ici seul pour un mot qui n'est pas raturé mais qui est difficile à déchiffrer.
 
 Nous devinons grâce au texte qui suit qu'il doit s'agir du mot « Il ». Nous encodons donc comme suit la ligne 15 :
 
@@ -961,13 +962,13 @@ L'élément `<unclear>` peut prendre un attribut [`@cert`](https://tei-c.org/rel
 
 À la ligne 23, Huriel prononce une phrase qui est une citation biblique : « toutes choses sont en la main de Dieu ». Cette phrase est encadrée en marron sur l'image.
 
-La TEI nous offre l'élément [`<quote>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-quote.html) pour encoder une citation, c'est-à-dire un passage de texte attribué à quelqu'un d'autre que l'auteur du document.
+La TEI nous offre l'élément [`<quote>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-quote.html) pour encoder une citation, c'est-à-dire un passage de texte attribué à quelqu'un d'autre que l'auteur du document.
 
 ```xml
 <quote>toutes choses sont en la main de Dieu</quote>
 ```
 
-Dans le manuscrit, la citation n'est pas encadrée par des guillemets. Nous les ajoutons pour faciliter la lecture, et nous les encodons avec une balise que nous avons introduit tout à l'heure : [`<corr>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-corr.html). En effet, cet élément nous permet de signaler une intervention éditoriale de notre part :
+Dans le manuscrit, la citation n'est pas encadrée par des guillemets. Nous les ajoutons pour faciliter la lecture, et nous les encodons avec une balise que nous avons introduit tout à l'heure : [`<corr>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-corr.html). En effet, cet élément nous permet de signaler une intervention éditoriale de notre part :
 
 ```xml
 <corr>« </corr><quote>toutes choses sont en la main de Dieu</quote><corr> »</corr>
@@ -1144,7 +1145,7 @@ Ces deux exemples de conversion peuvent sembler assez simples. De fait, le moteu
     
 -   Un bon tutoriel pour XML est disponible en anglais sur : [https://www.w3schools.com/xml/](https://www.w3schools.com/xml/) et sur : [https://www.tutorialspoint.com/xml/index.htm](https://www.tutorialspoint.com/xml/index.htm)
     
--   Le consortium TEI offre aussi une bonne introduction à XML : [https://www.tei-c.org/release/doc/tei-p5-doc/en/html/SG.html](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/SG.html)
+-   Le consortium TEI offre aussi une bonne introduction à XML : [https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/SG.html](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/SG.html)
     
 -   La documentation officielle de XML est disponible sur le site du consortium W3C : [https://www.w3.org/XML/](https://www.w3.org/XML/). La documentation pour toute la famille XSL (y compris XSLT) est également disponible : [https://www.w3.org/Style/XSL/](https://www.w3.org/Style/XSL/)
     
@@ -1195,7 +1196,7 @@ Ces deux exemples de conversion peuvent sembler assez simples. De fait, le moteu
 
 [^11]: Vous pouvez consulter [la documentation TEI à ce propos](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ND.html) afin de voir d'autres éléments possibles qui servent à l'enrichissement des informations. Cependant, il est conseillé de bien prendre compte des objectifs de votre projet pour bien cerner les éléments TEI à utiliser.
 
-[^12]. Dans le cas où un manuscrit contiendrait plusieurs mains, il faudrait définir ces mains dans un élément `<standOff>`, placé entre le `<teiHeader>` et le `<text>`. Cet élément contient une liste de personnes (`<listPerson>`), où chaque main est identifiée par un identifiant unique (`@xml:id`). C'est cet identifiant que l'on utilise ensuite dans l'attribut `@hand` pour indiquer qui a écrit quoi. C'est le cas de l'encodage du manuscrit d'Acosta de Samper, dans [la leçon originale en espagnol](https://programminghistorian.org/es/lecciones/introduccion-a-tei-2#la-paginaci%C3%B3n-texto-3).
+[^12]: Dans le cas où un manuscrit contiendrait plusieurs mains, il faudrait définir ces mains dans un élément `<standOff>`, placé entre le `<teiHeader>` et le `<text>`. Cet élément contient une liste de personnes (`<listPerson>`), où chaque main est identifiée par un identifiant unique (`@xml:id`). C'est cet identifiant que l'on utilise ensuite dans l'attribut `@hand` pour indiquer qui a écrit quoi. C'est le cas de l'encodage du manuscrit d'Acosta de Samper, dans [la leçon originale en espagnol](https://programminghistorian.org/es/lecciones/introduccion-a-tei-2#la-paginaci%C3%B3n-texto-3).
 
 [^13]: Exemple d'encodage avec break="no". Voici [documentation TEI par rapport à l'attribut `@break`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.breaking.html) pour plus d'informations.
 

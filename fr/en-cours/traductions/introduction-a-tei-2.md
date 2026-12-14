@@ -62,7 +62,7 @@ Même si, en principe, ces deux leçons sont indépendantes l’une de l’autre
 
 ### Le logiciel que nous utiliserons
 
-Comme dans la première partie, nous utiliserons l'éditeur de texte [Visual Studio Code](https://code.visualstudio.com/) (abrégé en VS Code) et l'extension (ou _plugin_) [Scholarly XML](https://marketplace.visualstudio.com/items?itemName=raffazizzi.sxml). Les détails de l'installation sont disponibles dans [la première partie]([xml complete](https://programminghistorian.org/fr/lecons/introduction-a-tei-1#le-logiciel-que-nous-utiliserons) de la leçon.
+Comme dans la première partie, nous utiliserons l'éditeur de texte [Visual Studio Code](https://code.visualstudio.com/) (abrégé en VS Code) et l'extension (ou _plugin_) [Scholarly XML](https://marketplace.visualstudio.com/items?itemName=raffazizzi.sxml). Les détails de l'installation sont disponibles dans [la première partie](https://programminghistorian.org/fr/lecons/introduction-a-tei-1#le-logiciel-que-nous-utiliserons) de la leçon.
 
 ### La déclaration de la langue
 
@@ -194,8 +194,7 @@ Premièrement, l'enfant direct du `<div>` est un élément de paragraphe [`<p>`]
 
 Deuxièmement, il est important de tenir compte des sauts de ligne de ce texte manuscrit. Pour cela, nous utiliserons l’élément autofermant [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-lb.html) (*line break* ou saut à la ligne[^4]). Cet élément vide `<lb/>` se place au début de la ligne qu'il identifie, et non à la fin comme on pourrait s'y attendre. Ce type d'éléments — appelés « bornes » (_milestones_) — sert à indiquer des endroits précis dans le texte (ici, des sauts de ligne, mais aussi, par exemple, des sauts de page ou de colonne).
 
-> [!NOTE]
-> Note : la date « 4 juin 1907 » écrite de la main de Mistral, en haut de la partie « Correspondance » de la carte sera encodé plus tard.
+> [!NOTE] La date « 4 juin 1907 » écrite de la main de Mistral, en haut de la partie « Correspondance » de la carte sera encodé plus tard.
 
 Ce message est écrit sur cinq lignes. Transcrivons-le d'abord fidèlement, en marquant chaque saut de ligne avec `<lb/>` :
 
@@ -278,7 +277,7 @@ figures: figure table
 textstructure: back body closer div div1 div2 div3 div4 div5 div6 div7 front group opener postscript
 ```
 
-Parmi ces éléments, on trouve [`<closer>`](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ref-closer.html)(« formule finale ») qui sert à encoder des informations à la fin d'une lettre ou, comme notre cas, d'un message de carte postale. Nous allons donc utiliser  :
+Parmi ces éléments, on trouve [`<closer>`](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ref-closer.html) (« formule finale ») qui sert à encoder des informations à la fin d'un message, comme notre cas. Nous allons donc utiliser  :
 
 ```xml
 <closer>
@@ -337,23 +336,25 @@ Nous pouvons donc encoder l'abréviation « F. » comme suit :
 
 La signature est ainsi codée : « F. » est reconnu comme une abréviation de « Frédéric », et « Mistral » complète le nom de personne.
 
-Comme information additionnelle à la signature, le lieu a une fonction de clôture qui indique la localisation géographique depuis laquelle la carte postale est écrite : Fréderic Mistral écrit depuis Maillane, en Provence, où il a vécu et écrit une grande partie de son œuvre. 
+Comme information additionnelle à la signature, le lieu a une fonction de clôture qui indique la localisation géographique depuis laquelle la carte postale est écrite : Frédéric Mistral écrit depuis Maillane, en Provence, où il a vécu et écrit une grande partie de son œuvre. 
 
-La TEI nous offre l'élément [`<dateline>`](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ref-dateline.html)(« mention de date »), qui contient une brève description des lieux, date, etc. concernant la production d’un texte et il se place aussi dans [`<closer>`]. De cette manière, nous pouvons inclure les deux informations manquantes de cette partie de la carte postale : le lieu et la date (que nous n'avions pas abordée au début de la leçon) grâce aux deux éléments suivants :
+La TEI nous offre l'élément [`<dateline>`](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ref-dateline.html)(« mention de date »), qui contient une brève description des lieux, date, etc. concernant la production d’un texte et il se place aussi dans `<closer>`. De cette manière, nous pouvons inclure les deux informations manquantes de cette partie de la carte postale : le lieu et la date (que nous n'avions pas abordée au début de la leçon) grâce aux deux éléments suivants :
 
 - [`<placeName>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-placeName.html) (_place name_, « nom de lieu »)
 - [`<date>`](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ref-date.html) (« date »)
 
-Nous aurions également pu utiliser l'élément `<name>` (« nom »), comme pour les personnes, mais `<placeName>` est plus précis d’un point de vue sémantique en indiquant explicitement qu'il s'agit d'un nom de lieu, ce qui pourrait être utile si nous souhaitions par la suite extraire automatiquement tous les lieux mentionnés dans la carte[^7].
+Nous aurions également pu utiliser l'élément `<name>` (« nom »), mais `<placeName>` est plus précis d’un point de vue sémantique en indiquant explicitement qu'il s'agit d'un nom de lieu, ce qui pourrait être utile si nous souhaitions par la suite extraire automatiquement tous les lieux mentionnés dans la carte postale[^7].
 
-Par rapport à l'encodage de la date, l'élément [`<date>`] possède un attribut @when qui permet d'enregistrer la forme normalisée de la date, au format [`AAAA-MM-JJ`]. Dans notre cas, 
+Par rapport à l'encodage de la date, l'élément `<date>` possède un attribut @when qui permet d'enregistrer la forme normalisée de la date, au format [`AAAA-MM-JJ`].  
 
 ```xml
 <date when="1907-06-04">4 juin 1907</date>
 ```
-signifie que le texte affiché est « 4 juin 1907 », mais que la machine comprend qu'il s'agit du 4 juin 1907. Cette distinction entre forme affichée (le contenu de l'élément) et forme normalisée (la valeur de @when) est essentielle. Elle permet de conserver la graphie originale du document en rendant la date exploitable pour le tri, la recherche ou l'analyse. Sans @when, la date resterait un simple texte que l'ordinateur ne pourrait pas interpréter.
+Dans notre encodage, le texte affiché est « 4 juin 1907 », mais la machine comprend qu'il s'agit du 4 juin 1907. Cette distinction entre forme affichée (le contenu de l'élément) et forme normalisée (la valeur de @when) est essentielle. Elle permet de conserver la graphie originale du document en rendant la date exploitable pour le tri, la recherche ou l'analyse. Sans @when, la date resterait un simple texte que l'ordinateur ne pourrait pas interpréter.
 
-L'encodage de notre premier [`<div>`] est donc composé par le contenu et la clôture du message comme suit :
+L'encodage de notre premier `<div>` est donc composé par 
+- le contenu du message structuré avec des lignes (`<lb>`) dans un paragraphe (`<p>`)
+- et la clôture du message dans un `<closer>` qui contient une balise `<signed>` pour la signature et une balise `<dateline>`.
 
 ```xml
 <div type="message">
@@ -417,17 +418,16 @@ Comme nous l'avons vu plus haut, nous pouvons encoder les éléments : le nom «
 </div>
 ```
 
-Prenons maintenant la 4ème ligne de cette adresse[^8], écrite en rouge avec deux traits sous les mots « Rue » et « champ » (de « Longchamp »). Comment encoder cela ?
+Prenons maintenant la 4ème ligne de cette adresse[^8], écrite complètement en rouge et ayant deux traits sous les mots « Rue » et « champ » (de « Longchamp »). Comment encoder cela ?
 
-Pour encoder cette mise en valeur du texte, nous pouvons utiliser l’élément [`<hi>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-hi.html) (_highlight_, « mise en évidence ») avec l'attribut [`@rend`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.rendition.html) (_rendition_, « rendu ») pour préciser la nature de cette mise en valeur. Ici, nous lui donnons deux valeurs [`red`] et [`underline`] (« souligné ») pour rendre compte à la fois de la couleur rouge et du soulignement de quelques lettres[^rend].
+Pour encoder ces mises en valeur du texte, nous pouvons utiliser l’élément [`<hi>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-hi.html) (_highlight_, « mise en évidence ») avec l'attribut [`@rend`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-att.global.rendition.html) (_rendition_, « rendu ») pour préciser la nature de la mise en valeur. Ici, nous lui donnons deux valeurs `red` (« rouge »)  et `underline` (« souligné ») pour rendre compte de la couleur rouge et du soulignement de quelques lettres[^rend].
 
 Nous encodons donc la ligne concernée ainsi :
 
 ```xml
-<addrLine>17, <hi rend="red underline">Rue</hi> du Long<hi rend="red underline">champ</hi></addrLine>
+<addrLine><hi rend="red">17, <hi rend="underline">Rue</hi> du Long<hi rend="underline">champ</hi></hi></addrLine>
 ```
-
-Ainsi, notre deuxième `<div>` de l'adresse du destinataire complet :
+Avec cet encodage, nous disons à la machine que la ligne complète est en rouge et quels sont les parties soulignées dans la même ligne. C'est pour cela que nous ajoutons deux éléments `<hi>`. Ainsi, notre deuxième `<div>` de l'adresse du destinataire complet est :
 
 ```xml
 <div type="destinataire">
@@ -436,7 +436,7 @@ Ainsi, notre deuxième `<div>` de l'adresse du destinataire complet :
 		 <addrLine>Monsieur <persName>Saint-Saëns</persName>,</addrLine>
 		 <addrLine>Membre de l'Institut,</addrLine>
 		 <addrLine><placeName>Paris</placeName></addrLine>
-		 <addrLine>17, <hi rend="red underline">Rue</hi> du Long<hi rend="red underline">champ</hi></addrLine>
+		 <addrLine><hi rend="red">17, <hi rend="underline">Rue</hi> du Long<hi rend="underline">champ</hi></hi></addrLine>
 	 </address>
  </opener>
 </div>
@@ -444,9 +444,9 @@ Ainsi, notre deuxième `<div>` de l'adresse du destinataire complet :
 
 ### Notre troisième `<div>` : les timbres et les cachets
 
-Le dernier `<div>` de notre carte postale contient les timbres et les cachets postaux. Ici, les timbres et cachets sont dispersés un peu partout sur la carte postale et ne forment pas un ensemble ordonné. Cependant, nous les regroupons au sein d’un même élément [`<ab>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-ab.html) (_anonymous block_, « bloc anonyme »).
+Le dernier `<div>` de notre carte postale contient les timbres et les cachets postaux. Ici, les timbres et cachets sont dispersés un peu partout sur la carte postale et ne forment pas un ensemble ordonné. Cependant, nous les regroupons au sein d’un même élément [`<ab>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-ab.html) (_anonymous block_, « bloc anonyme »).
 
-L'élément [`<stamp>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-stamp.html) (« cachet », « timbre ») permet d'encoder les marques apposées sur un document : timbres-poste, cachets de la poste, cachets administratifs, etc. Chaque marque est encodée dans un `<stamp>` distinct et nous les distinguerons à l'aide de l'attribut @n. Son utilisation est optionnelle, mais utile.
+L'élément [`<stamp>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-stamp.html) (« cachet », « timbre ») permet d'encoder les marques apposées sur un document : timbres-poste, cachets de la poste, cachets administratifs, etc. Chaque marque est encodée dans un `<stamp>` distinct et nous les distinguerons à l'aide de l'attribut @n. Son utilisation est optionnelle, mais utile.
 
 ```xml
 <div type="timbres">
@@ -462,7 +462,7 @@ L'élément [`<stamp>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-sta
 
 Parmi ces cachets, deux proviennent de Maillane. Le premier, qui se trouve en bas de la carte postale, est bien lisible dans son intégralité. Mais le second est partiellement illisible car il manque une partie du cachet. Dans ce cas, on ne peut pas être sûr de ce qui est écrit.
 
-Nous transcrivons uniquement ce que nous lisons réellement et pour signaler les lacunes dans notre [`<stamp n="3">`], nous utilisons l'élément  [`<gap/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-gap.html) (« lacune »), qui sert à indiquer une partie du texte qui n'est pas lisible ou qui n'a pas été transcrite. Comme cet élément n'a pas de contenu, on utilise sa forme autofermante[^9].
+Nous transcrivons uniquement ce que nous lisons réellement et pour signaler les lacunes dans notre `<stamp n="3">`, nous utilisons l'élément  [`<gap/>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-gap.html) (« lacune »), qui sert à indiquer une partie du texte qui n'est pas lisible ou qui n'a pas été transcrite. Comme cet élément n'a pas de contenu, on utilise sa forme auto-fermante[^9].
 
 ```xml
 <stamp n="3"><gap/>ILLANE <gap/>U-RHÔNE</stamp>
@@ -470,19 +470,19 @@ Nous transcrivons uniquement ce que nous lisons réellement et pour signaler les
 
 La TEI nous offre les attributs pour documenter l'étendue de la perte et facilite l'interprétation ultérieure du document.
 
-- @unit pour préciser l'unité de mesure : chars pour des caractères et @quantity la quantité approximative de caractères. On peut affirmer qu'il manque 2 caractères au début du cachet, et 4 caractères au milieu, ainsi :
+1. @unit pour préciser l'unité de mesure : chars pour des caractères et @quantity la quantité approximative de caractères. On peut affirmer qu'il manque 2 caractères au début du cachet, et 4 caractères au milieu, ainsi :
 
 ```xml
 <stamp n="3"><gap unit="chars" quantity="2"/>ILLANE <gap unit="chars" quantity="4"/>U-RHÔNE</stamp>
 ```
   
-- @atLeast et @atMost permettent de donner une fourchette. Dans l'exemple suivant, nous disons qu'il manque au moins un caractère, et au plus trois caractères :
+2. @atLeast et @atMost permettent de donner une fourchette. Dans l'exemple suivant, nous disons qu'il manque au moins un caractère, et au plus, trois caractères :
 
 ```xml
 <gap unit="chars" atLeast="1" atMost="3"/>
 ```
  
-Cette précision n'est pas obligatoire, un simple <gap/> suffirait. Nous choisissons les attributs @unit et @quantity car nous avons une idée du contenu du cachet. L'encodage du dernier [`<div>`] est donc :
+Cette précision n'est pas obligatoire, un simple `<gap/>` suffirait. Nous choisissons les attributs @unit et @quantity car nous avons une idée du contenu du cachet. L'encodage du dernier `<div>` est donc :
 
 ```xml
 <div type="timbres">
@@ -573,7 +573,7 @@ Le [code complet](https://github.com/programminghistorian/ph-submissions/tree/gh
             <addrLine>Monsieur <persName>Saint-Saëns</persName>,</addrLine>
             <addrLine>Membre de l'Institut,</addrLine>
             <addrLine><placeName>Paris</placeName></addrLine>
-            <addrLine>17, <hi rend="red underline">Rue</hi> du Long<hi rend="red underline">champ</hi></addrLine>
+            <addrLine><hi rend="red">17, <hi rend="underline">Rue</hi> du Long<hi rend="underline">champ</hi></hi></addrLine>
           </address>
         </opener>
       </div>

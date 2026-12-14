@@ -36,17 +36,17 @@ Cette leçon nécessite l’utilisation d’un logiciel dont la prise en main pe
 
 L’installation et l’utilisation du logiciel peuvent également être plus complexes sur les systèmes Linux et macOS, notamment parce qu’elles peuvent nécessiter le recours à une solution d’émulation. La procédure proposée dans cette leçon est principalement conçue pour Windows et peut ne pas être directement transposable à d’autres systèmes d’exploitation.
 
-Les solutions d’émulation et leurs alternatives étant susceptibles d’évoluer ou de ne plus être maintenues, leur présentation détaillée dépasse le cadre de cette leçon. Les utilisateurs et utilisatrices sont invités à vérifier au préalable la compatibilité de leur système d’exploitation et les prérequis nécessaires à l’installation du logiciel.
+Les solutions d’émulation et leurs alternatives étant susceptibles d’évoluer ou de ne plus être maintenues, leur présentation détaillée dépasse le cadre de cette leçon. Les utilisateurs et utilisatrices sont invité·es à vérifier au préalable la compatibilité de leur système d’exploitation et les prérequis nécessaires à l’installation du logiciel.
 
 ## Introduction
 
-Les élèves ne sont plus systématiquement invités à mémoriser par cœur des tableaux d'événements historiques et leurs dates, comme cela pouvait être le cas aux États-Unis au milieu du XIXe siècle[^1]. Sans entrer dans les débats[^2] sur l’intérêt d’enseigner la chronologie en classe, cette leçon part du principe qu'il est utile « d'aider les élèves à développer de solides connaissances de base dans nos disciplines »[^3] et que les jeux peuvent constituer un outil intéressant pour y parvenir.
+Les élèves ne sont plus systématiquement invité·es à mémoriser par cœur des tableaux d'événements historiques et leurs dates, comme cela pouvait être le cas aux États-Unis au milieu du XIXe siècle[^1]. Sans entrer dans les débats[^2] sur l’intérêt d’enseigner la chronologie en classe, cette leçon part du principe qu'il est utile « d'aider les élèves à développer de solides connaissances de base dans nos disciplines »[^3] et que les jeux peuvent constituer un outil intéressant pour y parvenir. 
 
 Inviter les élèves à créer un jeu — ou à modifier un jeu existant (un “mod”) — peut également leur permettre d'apprendre à manipuler et à transformer des objets numériques en objets physiques, lesquels sont ensuite réutilisables dans d'autres expériences pédagogiques. Ce tutoriel propose ainsi de créer un jeu, en version papier ou numérique, en s’appuyant sur la mécanique de construction chronologique popularisée par *Timeline*, le jeu de Frédéric Henry.
 
 Tout comme les auteurs et autrices utilisent des traitements de texte pour concevoir des livres imprimés, les concepteurs et conceptrices de jeux disposent eux aussi d’outils spécialisés pour préparer leurs créations. Deux de ces outils numériques spécialisés sont présentés dans ce tutoriel : nanDECK d'Andrea Nini et Tabletop Simulator développé et édité par Berserk Games.
 
-Enfin, la possibilité de créer un même jeu sous forme physique et numérique offre l’occasion de comparer ces deux supports et d’interroger leur influence sur l’expérience de jeu. La modification des règles ou des éléments d’un jeu familier permet également d’explorer les effets de ces transformations et d’envisager le jeu comme un objet que les élèves peuvent eux-mêmes analyser, créer et transformer[^4].
+Enfin, la possibilité de créer un même jeu sous forme physique et numérique offre l’occasion de comparer ces deux supports et d’interroger leur influence sur l’expérience de jeu. La modification des règles ou des éléments d’un jeu familier permet également d’explorer les effets de ces transformations et d’envisager le jeu comme un objet que les élèves peuvent elles et eux-mêmes analyser, créer et transformer[^4].
 
 ## Aperçu de la leçon
 

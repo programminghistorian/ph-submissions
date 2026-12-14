@@ -38,15 +38,15 @@ doi: XX.XXXXX/phen0000
     <dt><b>Compatibilité testée :</b></dt>
     <dd>Windows 10</dd>
     <dt><b>Matériel ou ressources requis :</b></dt>
-    <dd>4 Go de RAM minimum (8 Go recommandés pour les projets multipistes), environ 500 Mo d'espace disque libre pour l'installation (plus pour les projets audio).</dd>
+    <dd>4 Go de RAM minimum (8 Go recommandés pour les projets multipistes).</dd>
     <dt><b>Logiciel et dépendances :</b></dt>
-    <dd markdown="span">Audacity 4 (version 4.0, licence GPLv3). Interface reconstruite sur Qt6, thème sombre/clair, espaces de travail (Modern, Classic, Music). Aucun pilote externe requis ; FFmpeg facultatif pour les formats supplémentaires (M4A, WMA, AC3).</dd>
+    <dd markdown="span">Audacity 4 (version 4.0, licence GPLv3).</dd>
     <dt><b>Données :</b></dt>
-    <dd markdown="span">Fichiers audio aux formats WAV, AIFF, FLAC, MP3, Ogg Vorbis et Opus ; projets enregistrés au nouveau format .aup4 (conversion automatique des projets .aup3 réalisés avec Audacity 3).</dd>
+    <dd markdown="span">INSÉRER LA RÉFÉRENCE pour bach-goldberg-variations.mp3</dd>
     <dt><b>Services externes :</b></dt>
-    <dd>aucun service externe requis ; Audio.com (companion en ligne d'Audacity) est facultatif pour la sauvegarde cloud et le partage de projets.</dd>
+    <dd>Aucun.</dd>
     <dt><b>Informations de test :</b></dt>
-    <dd>Testé lors d'une relecture par les pairs en décembre 2026.</dd>
+    <dd>Testé lors d'une relecture par les pairs en MOIS AAAA.</dd>
   </dl>
 </div>
 

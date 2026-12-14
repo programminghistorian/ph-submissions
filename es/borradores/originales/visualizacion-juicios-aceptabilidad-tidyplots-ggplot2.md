@@ -24,12 +24,12 @@ doi: XX.XXXXX/phen0000
 
 ## Introducción y motivación
 
-La adquisición de segundas lenguas (ASL) es un campo de investigación en el que los investigadores recogen con frecuencia datos en forma de tareas de [juicios de aceptabilidad](https://perma.cc/QVC9-BW3V) en las cuales los aprendientes de una L2 y los hablantes nativos evalúan distintos tipos de estímulos lingüísticos, dependiendo del objetivo del experimento (es decir, según qué fenómeno lingüístico se está poniendo a prueba). Los estímulos evaluados pueden ser oraciones aisladas, continuaciones de oración, pares mínimos, mini-discursos, diálogos, estímulos audiovisuales (por ejemplo, vídeos cortos y frases que describen las escenas). A su vez, los participantes evalúan su aceptabilidad gramatical, naturalidad, coherencia discursiva, plausibilidad semántica, interpretabilidad en contexto o adecuación pragmática. Estos datos son ricos en información, pero también muy complejos porque presentan distribuciones asimétricas, alta variabilidad entre participantes e interacciones entre múltiples variables lingüísticas e individuales. Visualizarlos de forma clara y reproducible es, por tanto, un paso esencial antes de cualquier análisis estadístico. 
+La adquisición de segundas lenguas (ASL) es un campo de investigación en el que los investigadores recogen con frecuencia datos en forma de tareas de [juicios de aceptabilidad](https://perma.cc/QVC9-BW3V) en las cuales los aprendientes de una segunda lengua (L2) y los hablantes nativos evalúan distintos tipos de estímulos lingüísticos, dependiendo del objetivo del experimento (es decir, según qué fenómeno lingüístico se está poniendo a prueba). Los estímulos evaluados pueden ser oraciones aisladas, continuaciones de oración, pares mínimos, mini-discursos, diálogos, estímulos audiovisuales (por ejemplo, vídeos cortos y frases que describen las escenas). A su vez, los participantes evalúan su aceptabilidad gramatical, naturalidad, coherencia discursiva, plausibilidad semántica, interpretabilidad en contexto o adecuación pragmática. Estos datos son ricos en información, pero también muy complejos porque presentan distribuciones asimétricas, alta variabilidad entre participantes e interacciones entre múltiples variables lingüísticas e individuales. Visualizarlos de forma clara y reproducible es, por tanto, un paso esencial antes de cualquier análisis estadístico. 
 
 ### ¿Por qué visualizar juicios de aceptabilidad?
 
-Uno de los tipos de juicios de aceptabilidad más utilizado en ASL consiste en presentar a los participantes una serie de estímulos lingüísticos y pedirles que evalúen su aceptabilidad mediante una [escala de Likert](https://perma.cc/4BB7-SWES) con un número finito de puntos ordenados (p. ej., del 1 al 7), cuyos extremos están etiquetados para indicar los números mínimo y máximo de aceptabilidad. 
-Para ilustrar este tipo de tarea, consideremos un estudio sobre la variación dialectal en la concordancia temporal del subjuntivo en subordinadas sustantivas. En este diseño se manipula el tiempo verbal de la subordinada en relación con el tiempo verbal de la oración principal. Las condiciones con tiempos concordantes (*Quiero que venga*, *Quería que viniera*) se contrastan con una condición no concordante (*Quería que venga*), con el objetivo de determinar si los hablantes de español rioplatense y los hablantes de español peninsular aceptan la falta de concordancia temporal. Otro ejemplo es el estudio realizado por Arechabaleta Regulez y Montrul (2023) con dos grupos de hablantes residentes en Estados Unidos: hablantes de herencia del español mexicano y aprendientes de español como segunda lengua (L2) cuya primera lengua era el inglés. Los participantes leían oraciones que variaban en dos aspectos: la animacidad del objeto directo y la presencia de marcador diferencial de objeto (la preposición *a*) (MDO). Con un objeto animado, por ejemplo, veían *El niño acusó al señor de las gafas azules* (con MDO) y *Diego acogió el estudiante de intercambio* (sin MDO, agramatical en la mayoría de las variedades, pero documentado en el español de herencia). Con un objeto inanimado, veían *La actriz dibujó el carro de sus sueños* (sin MDO) y *El joven apreció al esfuerzo económico por parte de sus padres* (con MDO, una extensión no estándar que algunos hablantes del español de México aceptan). Los participantes valoraban cada oración según su intuición, sin que se les explicara la regla. Algunos estudios también han utilizado juicios de aceptabilidad para investigar la adquisición de una L2 en aprendientes jóvenes (alumnado de primaria y secundaria) en relación con una diferencia individual específica, como la edad de primera exposición a la L2 (García Mayo, 2003) o el tipo de instrucción: clases de inglés como lengua extranjera frente a aprendizaje integrado de contenidos y lenguas extranjeras (AICLE) (Toquero Unanue & García Mayo, 2025).
+Uno de los tipos de juicios de aceptabilidad más utilizado en ASL consiste en presentar a los participantes una serie de estímulos lingüísticos y pedirles que evalúen su aceptabilidad mediante una [escala de Likert](https://perma.cc/4BB7-SWES) con un número finito de puntos ordenados (por ejemplo, del 1 al 7), cuyos extremos están etiquetados para indicar los números mínimo y máximo de aceptabilidad. 
+Para ilustrar este tipo de tarea, considera un estudio sobre la variación dialectal en la concordancia temporal del subjuntivo en subordinadas sustantivas. En este diseño se manipula el tiempo verbal de la subordinada en relación con el tiempo verbal de la oración principal. Las condiciones con tiempos concordantes (*Quiero que venga*, *Quería que viniera*) se contrastan con una condición no concordante (*Quería que venga*), con el objetivo de determinar si los hablantes de español rioplatense y los hablantes de español peninsular aceptan la falta de concordancia temporal. Otro ejemplo es el estudio realizado por Arechabaleta Regulez y Montrul (2023) con dos grupos de hablantes residentes en Estados Unidos: hablantes de herencia del español mexicano y aprendientes de español como segunda lengua (L2) cuya primera lengua era el inglés. Los participantes leían oraciones que variaban en dos aspectos: la animacidad del objeto directo y la presencia de marcador diferencial de objeto  (MDO, la preposición *a*). Con un objeto animado, por ejemplo, veían *El niño acusó al señor de las gafas azules* (con MDO) y *Diego acogió el estudiante de intercambio* (sin MDO, agramatical en la mayoría de las variedades, pero documentado en el español de herencia). Con un objeto inanimado, veían *La actriz dibujó el carro de sus sueños* (sin MDO) y *El joven apreció al esfuerzo económico por parte de sus padres* (con MDO, una extensión no estándar que algunos hablantes del español de México aceptan). Los participantes valoraban cada oración según su intuición, sin que se les explicara la regla. Algunos estudios también han utilizado juicios de aceptabilidad para investigar la adquisición de una L2 en aprendientes jóvenes (alumnado de primaria y secundaria) en relación con una diferencia individual específica, como la edad de primera exposición a la L2 (García Mayo, 2003) o el tipo de instrucción: clases de inglés como lengua extranjera frente a aprendizaje integrado de contenidos y lenguas extranjeras (AICLE) (Toquero Unanue y García Mayo, 2025).
 
 Estos ejemplos muestran que los juicios de aceptabilidad permiten identificar diferencias entre grupos, condiciones experimentales y participantes con distintas características o experiencias de aprendizaje. Sin embargo, las tablas de medias y otras medidas de tendencia central no permiten apreciar plenamente la variabilidad ni la forma de la distribución de las respuestas. Las representaciones gráficas complementan esta información y facilitan la exploración de los datos. Por ejemplo, un gráfico de violín muestra simultáneamente la distribución, la densidad y la dispersión de los juicios de aceptabilidad, mientras que un diagrama de dispersión facilita la exploración de la relación entre los juicios y variables continuas, como los años de aprendizaje y la exposición a la L2. 
 
@@ -40,7 +40,7 @@ Los juicios de aceptabilidad presentan varias características que condicionan s
 - Naturaleza ordinal: las respuestas son categorías ordenadas (1, 2, 3, 4, 5, 6, 7), no distancias iguales entre valores continuos. 
 - Variabilidad interindividual elevada: los aprendientes con el mismo nivel de competencia pueden diferir considerablemente en sus juicios. 
 - Estructura de medidas repetidas: cada participante evalúa múltiples ítems, lo que crea dependencia en los datos. 
-- Diferencias individuales relevantes: variables como la edad de adquisición, los años de aprendizaje o el tipo de instrucción recibida (por ejemplo, clases de ELE versus instrucción bilingüe) modulan los juicios.
+- Diferencias individuales relevantes: variables como la edad de adquisición, los años de aprendizaje o el tipo de instrucción recibida (por ejemplo, clases de español como lengua extranjera (ELE) versus instrucción bilingüe) modulan los juicios.
 
 ### Objetivos de la lección
 Esta lección tiene los siguientes objetivos:   
@@ -61,13 +61,13 @@ Esta lección utiliza dos herramientas complementarias:
 
 Aunque esta lección utiliza juicios de aceptabilidad gramatical como hilo conductor, las técnicas de visualización y el marco estadístico que se presentan también pueden aplicarse a otro tipo de diseños experimentales que recojan respuestas en [escala ordinal](https://perma.cc/PR5F-EW5W) o continua con estructura de medidas repetidas. Los siguientes ejemplos ilustran esta transferibilidad.
 
-1. Otros usos de los juicios de aceptabilidad en lingüística. Las tareas de juicios de aceptabilidad se emplean ampliamente más allá de la morfología verbal. En sociolingüística, se usan para evaluar la aceptabilidad de variantes dialectales o de contacto, por ejemplo, construcciones de español en contacto con el inglés entre hablantes de herencia en EE. UU. (Arechabaleta Regulez & Montrul, 2023), y las visualizaciones por grupo etario, de género o generacional (Gondra, 2021) siguen exactamente la misma lógica que la comparación nativos/aprendientes de esta lección. En pragmática experimental, se emplean para valorar la adecuación de actos de habla (peticiones, rechazos, disculpas) en diferentes contextos culturales o interlingüísticos (Leimkuhler, 2025). En fonología, se recogen juicios de naturalidad sobre secuencias de sonidos o sobre el acento de hablantes no nativos.
+1. Otros usos de los juicios de aceptabilidad en lingüística. Las tareas de juicios de aceptabilidad se emplean ampliamente más allá de la morfología verbal. En sociolingüística, se usan para evaluar la aceptabilidad de variantes dialectales o de contacto, por ejemplo, construcciones de español en contacto con el inglés entre hablantes de herencia en EE. UU. (Arechabaleta Regulez y Montrul, 2023), y las visualizaciones por grupo etario, de género o generacional (Gondra, 2021) siguen exactamente la misma lógica que la comparación nativos/aprendientes de esta lección. En pragmática experimental, se emplean para valorar la adecuación de actos de habla (peticiones, rechazos, disculpas) en diferentes contextos culturales o interlingüísticos (Leimkuhler, 2025). En fonología, se recogen juicios de naturalidad sobre secuencias de sonidos o sobre el acento de hablantes no nativos.
 
 2. Cuestionarios con escala Likert en educación y psicología. Cualquier instrumento que pida a los participantes valorar su acuerdo, satisfacción o frecuencia en una escala de varios puntos genera datos estructuralmente parecidos a los de esta lección. Por ejemplo: encuestas sobre motivación para el aprendizaje de lenguas (una escala del 1 al 5 sobre el grado de acuerdo con afirmaciones como "Estudio español porque me gusta su cultura"), cuestionarios de autoevaluación de competencia, o escalas de actitud lingüística hacia variedades del español (Badiola et al., 2018). En todos estos casos, los gráficos de violín y los modelos de enlace acumulativo mixto son igualmente apropiados.
 
-3. Tareas de tiempo de reacción y lectura. En psicolingüística experimental, los tiempos de lectura palabra por palabra (Alkain Arizmendi, García Mayo & Polyanskaya, 2026) o los tiempos de reacción en tareas de decisión léxica (González Alonso, Villegas & García Mayo, 2016) son variables continuas con estructura de medidas repetidas (cada participante responde a múltiples estímulos). Aunque en ese caso los datos no son ordinales, por lo cual se usaría un modelo lineal mixto en lugar de un CLMM (Cumulative Link Mixed Model, en español: modelo mixto de enlace acumulativo), las estrategias de visualización con `tidyplots` y `ggplot2` que se presentan en esta lección se aplican directamente: gráficos de violín por condición, dispersión entre variables individuales y tiempos medios, y facetas por grupo.
+3. Tareas de tiempo de reacción y lectura. En psicolingüística experimental, los tiempos de lectura palabra por palabra (Alkain Arizmendi, García Mayo y Polyanskaya, 2026) o los tiempos de reacción en tareas de decisión léxica (González Alonso, Villegas y García Mayo, 2016) son variables continuas con estructura de medidas repetidas (cada participante responde a múltiples estímulos). Aunque en ese caso los datos no son ordinales, por lo cual se usaría un modelo lineal mixto en lugar de un modelo mixto de enlace acumulativo (CLMM, Cumulative Link Mixed Model), las estrategias de visualización con `tidyplots` y `ggplot2` que se presentan en esta lección se aplican directamente: gráficos de violín por condición, dispersión entre variables individuales y tiempos medios, y facetas por grupo.
 
-4. Estudios de producción y corpus. En análisis de corpus o estudios de producción oral o escrita (Vyatkina, Hirschmann & Golcher, 2015), es habitual contar frecuencias de uso de una construcción gramatical por participante o por texto, o asignar puntuaciones de corrección a producciones de aprendientes. Estos datos, que representan frecuencias por condición o puntuaciones por rasgo analizado, pueden visualizarse y analizarse con los mismos modelos mixtos que se describen en la sección de análisis estadístico.
+4. Estudios de producción y corpus. En análisis de corpus o estudios de producción oral o escrita (Vyatkina, Hirschmann y Golcher, 2015), es habitual contar frecuencias de uso de una construcción gramatical por participante o por texto, o asignar puntuaciones de corrección a producciones de aprendientes. Estos datos, que representan frecuencias por condición o puntuaciones por rasgo analizado, pueden visualizarse y analizarse con los mismos modelos mixtos que se describen en la sección de análisis estadístico.
 
 En todos estos contextos, la pregunta de investigación es la misma: ¿cómo varía la respuesta en función de las condiciones experimentales y de las características individuales de los participantes, teniendo en cuenta que cada participante contribuye con múltiples observaciones? Es precisamente esa pregunta la que los modelos mixtos están diseñados para responder.
 
@@ -75,7 +75,7 @@ En todos estos contextos, la pregunta de investigación es la misma: ¿cómo var
 
 ## Estudio de caso integrador: descripción del estudio y del conjunto de datos
 
-Para ilustrar la visualización y el análisis de datos, utilizaremos un conjunto de datos del campo de ASL. Este conjunto de datos proviene de un estudio sobre la aceptabilidad de la alternancia aspectual pretérito perfecto simple (*PPS*) y pretérito perfecto compuesto (*PPC*) en interacción con modificadores adverbiales de distancia temporal en español como L2. Los participantes son 60 aprendientes eslovacos de español de nivel avanzado y 20 hablantes nativos de español peninsular. Todos evaluaron en una escala Likert de 7 puntos la aceptabilidad de 18 pares de oraciones que combinaban dos tiempos verbales: el PPS (*canté*) y el PPC (*he cantado*) con tres tipos de modificadores temporales: los modificadores temporales que aluden a anterioridad inmediata (por ejemplo, *hace un rato/hace dos horas/hace unas horas*), los modificadores temporales que aluden a anterioridad más lejana (por ejemplo, *hace dos meses/hace unos meses/hace tres semanas*) y los modificadores temporales que aluden al momento no terminado (por ejemplo, *hoy/esta mañana/esta semana*). El experimento se diseñó con la plataforma [L-rex](https://www.l-rex.de) y los datos se recogieron en línea. Los participantes accedieron a la tarea mediante un enlace y, tras leer y aceptar el consentimiento informado, leyeron en la pantalla 54 oraciones, de las cuales 18 eran experimentales y 36 distractores. Las oraciones se presentaron en orden aleatorio, de modo que solo una oración era visible en la pantalla a la vez. La tarea no fue temporizada y los participantes valoraron la aceptabilidad de cada oración en una escala Likert de siete puntos (1 = completamente inaceptable, 7 = completamente aceptable). Dentro del grupo de los aprendientes, las diferencias individuales de interés son:
+Para ilustrar la visualización y el análisis de datos, utilizarás un conjunto de datos del campo de ASL. Este conjunto de datos proviene de un estudio sobre la aceptabilidad de la alternancia aspectual pretérito perfecto simple (PPS) y pretérito perfecto compuesto (PPC) en interacción con modificadores adverbiales de distancia temporal en español como L2. Los participantes son 60 aprendientes eslovacos de español de nivel avanzado y 20 hablantes nativos de español peninsular. Todos evaluaron en una escala Likert de 7 puntos la aceptabilidad de 18 pares de oraciones que combinaban dos tiempos verbales: el PPS (*canté*) y el PPC (*he cantado*) con tres tipos de modificadores temporales: los modificadores temporales que aluden a anterioridad inmediata (por ejemplo, *hace un rato/hace dos horas/hace unas horas*), los modificadores temporales que aluden a anterioridad más lejana (por ejemplo, *hace dos meses/hace unos meses/hace tres semanas*) y los modificadores temporales que aluden al momento no terminado (por ejemplo, *hoy/esta mañana/esta semana*). El experimento se diseñó con la plataforma [L-rex](https://www.l-rex.de) y los datos se recogieron en línea. Los participantes accedieron a la tarea mediante un enlace y, tras leer y aceptar el consentimiento informado, leyeron en la pantalla 54 oraciones, de las cuales 18 eran experimentales y 36 distractores. Las oraciones se presentaron en orden aleatorio, de modo que solo una oración era visible en la pantalla a la vez. La tarea no fue temporizada y los participantes valoraron la aceptabilidad de cada oración en una escala Likert de siete puntos (1 = completamente inaceptable, 7 = completamente aceptable). Dentro del grupo de los aprendientes, las diferencias individuales de interés son:
 - `instruction`: instrucción bilingüe versus clases de ELE (variable categórica nominal)
 - `aoa` (age of acquisition): edad de adquisición del español (variable continua)
 - `years_learning`: años de aprendizaje de español (variable continua)
@@ -132,7 +132,7 @@ datos <- datos |>
 
 ### Cálculo de puntuaciones medias por condición
 
-Para muchos gráficos es útil contar con un resumen por condición. Lo calculamos utilizando el paquete `dplyr` de R:
+Para muchos gráficos es útil contar con un resumen por condición. Lo calcularás utilizando el paquete `dplyr` de R:
 
 ```r
 resumen <- datos |>
@@ -165,7 +165,7 @@ Esta estructura sigue una lógica de capas encadenadas mediante el operador pipe
 
 ### Gráficos de violín con `tidyplots` 
 
-Para aplicar esta estructura básica a nuestro estudio de caso, podemos empezar con un simple [gráfico de violín](https://perma.cc/DSK6-V8DG ) para visualizar la distribución de juicios de los dos tiempos verbales entre los dos grupos de participantes según su lengua materna: 
+Para aplicar esta estructura básica a nuestro estudio de caso, puedes empezar con un simple [gráfico de violín](https://perma.cc/DSK6-V8DG ) para visualizar la distribución de juicios de los dos tiempos verbales entre los dos grupos de participantes según su lengua materna (L1): 
 
 ```r
 violinchart00 <- datos |>
@@ -180,9 +180,9 @@ Puedes guardar el gráfico con la función `ggsave("violinchart00.png", plot = v
     
 El resultado es el gráfico en la Figura 1, que revela una tendencia interesante con respecto a la interacción entre la L1 y el tiempo verbal. Los hablantes nativos muestran una preferencia más clara por el PPS sobre el PPC (media ≈  5.5 para el PPS, media ≈ 4 para el PPC), mientras que los juicios del PPC y el PPS de los aprendientes muestran una distribución diferente (media ≈  4 para el PPS, media ≈  5 para el PPC).
 
-{% include figure.html filename="es-or-visualizacion-juicios-aceptabilidad-tidyplots-ggplot2-01.png" alt="La Figura 1 es un gráfico de violín que muestra la distribución completa de los juicios de aceptabilidad (escala 1-7) para dos grupos de L1 (eslovaco y español) y dos tiempos verbales (PPC y PPS), con una línea horizontal marcando la mediana de cada distribución. En el grupo de L1 eslovaco, ambas distribuciones son similares y bastante amplias, con medianas cercanas (PPC: 5; PPS: 4). En el grupo de L1 español, la distribución de PPC es más dispersa con mediana más baja (4), mientras que la de PPS se concentra más hacia valores altos con mediana más alta (5.5). En general, ambos grupos muestran una alta dispersión de juicios a lo largo de casi toda la escala, sin una preferencia extrema y clara por un solo valor." caption="Figura 1. Distribución de los juicios de aceptabilidad según la L1 (eslovaco vs. español) y el tiempo verbal (PPC vs. PPS). Las líneas horizontales dentro de cada violín indican la mediana." %}
+{% include figure.html filename="es-or-visualizacion-juicios-aceptabilidad-tidyplots-ggplot2-01.png" alt="La Figura 1 es un gráfico de violín que muestra la distribución completa de los juicios de aceptabilidad (escala 1-7) para dos grupos de L1 (eslovaco y español) y dos tiempos verbales (PPC y PPS), con una línea horizontal marcando la mediana de cada distribución. En el grupo de L1 eslovaco, ambas distribuciones son similares y bastante amplias, con medianas cercanas (PPC: 5; PPS: 4). En el grupo de L1 español, la distribución de PPC es más dispersa con mediana más baja (4), mientras que la de PPS se concentra más hacia valores altos con mediana más alta (5.5). En general, ambos grupos muestran una alta dispersión de juicios a lo largo de casi toda la escala, sin una preferencia extrema y clara por un solo valor." caption="Figura 1. Distribución de los juicios de aceptabilidad según la L1 (eslovaco versus español) y el tiempo verbal (PPC versus PPS). Las líneas horizontales dentro de cada violín indican la mediana." %}
    
-Sin embargo, para visualizar nuestro conjunto de datos, necesitaremos gráficos más detallados. Específicamente, necesitaremos visualizar la distribución de las combinaciones de los dos tiempos verbales con los tres tipos de modificadores adverbiales según la L1 de los participantes. Esto se puede lograr mediante un gráfico de violín facetado (es decir, dos gráficos idénticos para los dos subconjuntos del mismo conjunto de datos), dividido según la variable L1 mediante la función `split_plot()`.
+Sin embargo, para visualizar nuestro conjunto de datos, te harán falta gráficos más detallados. Específicamente, necesitarás visualizar la distribución de las combinaciones de los dos tiempos verbales con los tres tipos de modificadores adverbiales según la L1 de los participantes. Esto se puede lograr mediante un gráfico de violín facetado (es decir, dos gráficos idénticos para los dos subconjuntos del mismo conjunto de datos), dividido según la variable L1 mediante la función `split_plot()`.
 
 ```r
 violinchart01 <- datos |>
@@ -193,18 +193,18 @@ violinchart01 <- datos |>
   adjust_y_axis_title("Juicio de aceptabilidad (1–7)") |>
   adjust_y_axis(limits = c(1, 7), breaks = 1:7) |>
   adjust_colors(c("#1B7837", "#762A83", "#808080")) |>
-  adjust_title("Los juicios según el tiempo verbal y el modificador adverbial: Hablantes nativos vs. aprendientes de español") |>
+  adjust_title("Los juicios según el tiempo verbal y el modificador adverbial: Hablantes nativos versus aprendientes de español") |>
   split_plot(by = l1)  
 violinchart01  
 ```
-La función `add_violin()` dibuja el violín; `add_mean_dot()` superpone el punto de la media, y `split_plot()` divide el gráfico en dos paneles separados. Con `adjust_colors()` asignamos colores a los tres tipos de adverbios: `#1B7837`, verde, para anterioridad inmediata; `#808080`, gris, para anterioridad lejana, y `#762A83`, morado, para momento no terminado. [^2]  
+La función `add_violin()` dibuja el violín; `add_mean_dot()` superpone el punto de la media, y `split_plot()` divide el gráfico en dos paneles separados. Con `adjust_colors()` asignarás colores a los tres tipos de adverbios: `#1B7837`, verde, para anterioridad inmediata; `#808080`, gris, para anterioridad lejana, y `#762A83`, morado, para momento no terminado. [^2]  
 
 {% include figure.html filename="es-or-visualizacion-juicios-aceptabilidad-tidyplots-ggplot2-02.png" alt="La Figura 2 es un diagrama de violín con dos paneles que muestra la distribución completa de los juicios de aceptabilidad (escala 1-7) según el tiempo verbal (PPC, PPS) y el tipo de modificador adverbial (anterioridad inmediata, anterioridad lejana, momento no terminado), con un punto marcando la media de cada distribución. En el panel de los aprendientes, las distribuciones son amplias y se superponen considerablemente entre los tres tipos de modificador, tanto en PPC como en PPS, indicando poca diferenciación clara entre condiciones. En el panel de los nativos, en cambio, las distribuciones son más estrechas y polarizadas: en PPC, anterioridad lejana se concentra en valores bajos (1-2) y momento no terminado en valores altos (5-7); en PPS, este patrón se invierte, con anterioridad inmediata y anterioridad lejana concentrados en valores altos (5-7) y momento no terminado más disperso hacia valores bajos y medios." caption="Figura 2. Gráfico de violín que muestra la distribución de los juicios de aceptabilidad según el tiempo verbal (PPC vs. PPS) y el tipo de modificador adverbial, comparando hablantes nativos (Spanish) y aprendientes (Slovak). Los puntos indican la media de cada distribución." %}
 
 Este gráfico revela patrones más detallados con respecto a la interacción entre el tiempo verbal, el tipo de modificador adverbial y la L1: los hablantes nativos concentran sus juicios de los adverbios de momento no terminado en los valores altos con el PPC (media ≈ 6.1) y en los valores bajos con el PPS (media ≈ 2.6), mientras que sus juicios de los adverbios de anterioridad lejana son bajos con el PPC (media ≈ 1.8) y altos con el PPS (media ≈ 5.8). Los adverbios de anterioridad inmediata son aceptados por este grupo más con el PPS que con el PPC (media ≈ 5.8 versus 3.6). La valoración alta del PPS con estos adverbios (media ≈ 5.8) se puede explicar por el hecho de que dos de los tres adverbios seleccionados (*hace dos horas* y *hace unas horas*, versus *hace un rato*), aunque aluden a un intervalo temporal más reciente que los adverbios de anterioridad lejana (*hace dos meses*, *hace unos meses*, *hace una semana*), fijan de manera precisa un punto temporal cerrado y así podrían reforzar la lectura de intervalo clausurado que favorece el PPS.  
 Los aprendientes muestran más variabilidad en sus juicios (con ambos tiempos verbales, las medias de los tres adverbios están entre 3.4 y 5.5), posiblemente porque en su L1 no se conceptualiza esta distinción aspectual de la misma manera: los conceptos semánticos relacionados con el PPC y el PPS en español se expresan a través de un solo tiempo verbal en eslovaco (el tiempo pasado simple). 
 
-`tidyplots` nos permite dividir el gráfico por dos variables a la vez. Por ejemplo, para mostrar el efecto del tiempo verbal (la variable `tense`) y del tipo de instrucción bilingüe versus ELE (la variable `instruction`), podemos crear otro gráfico de violín facetado, esta vez incorporando las funciones `filter(group == "learner")` y `split_plot(by = instruction)`. Con la primera función filtramos las filas del dataframe antes de pasarlas a `tidyplots` para que el gráfico solo incluya los datos donde la variable `group` tiene el valor `learner`, mientras que con la segunda dividimos el gráfico en dos paneles según el tipo de instrucción recibida.
+`tidyplots` te permite dividir el gráfico por dos variables a la vez. Por ejemplo, para mostrar el efecto del tiempo verbal (la variable `tense`) y del tipo de instrucción bilingüe versus ELE (la variable `instruction`), puedes crear otro gráfico de violín facetado, esta vez incorporando las funciones `filter(group == "learner")` y `split_plot(by = instruction)`. Con la primera función filtras las filas del *dataframe* antes de pasarlas a `tidyplots` para que el gráfico solo incluya los datos donde la variable `group` tiene el valor `learner`, mientras que con la segunda dividides el gráfico en dos paneles según el tipo de instrucción recibida.
 
 ```r
 violinchart02 <- datos |>
@@ -226,7 +226,7 @@ Este gráfico responde directamente a una pregunta de investigación interesante
  
 ### Diagramas de caja y de líneas con `tidyplots`
 
-Un tipo de gráfico que se puede utilizar para comparar las medias de los juicios entre condiciones e identificar valores extremos es el [diagrama de caja](https://perma.cc/6T58-KTCR) con barras de error que representan el error estándar de la media.
+Un tipo de gráfico que puedes utilizar para comparar las medias de los juicios entre condiciones e identificar valores extremos es el [diagrama de caja](https://perma.cc/6T58-KTCR) con barras de error que representan el error estándar de la media.
 
 ```r
 boxplot01 <- datos |>
@@ -236,17 +236,17 @@ boxplot01 <- datos |>
   adjust_x_axis_title("Tipo de modificador adverbial") |>
   adjust_y_axis(limits = c(1, 7), breaks = 1:7) |>
   adjust_y_axis_title("Juicio de aceptabilidad (1–7)") |>
-  adjust_title("Juicios de aceptabilidad por grupo y modificador adverbial: PPC vs. PPS") |>
+  adjust_title("Juicios de aceptabilidad por grupo y modificador adverbial: PPC versus PPS") |>
   adjust_legend_title("L1") |>
   split_plot(by = tense)
 boxplot01
 ```
-Este gráfico confirma que los nativos tienden a mostrar una distinción más marcada entre el PPS y el PPC según el tipo de adverbio, lo que sugiere mayor sensibilidad gramatical. Los aprendientes de español muestran distribuciones más uniformes entre estas condiciones. En ambos grupos, podemos observar algunos valores atípicos, sobre todo con el PPC. 
+Este gráfico confirma que los nativos tienden a mostrar una distinción más marcada entre el PPS y el PPC según el tipo de adverbio, lo que sugiere mayor sensibilidad gramatical. Los aprendientes de español muestran distribuciones más uniformes entre estas condiciones. En ambos grupos, puedes observar algunos valores atípicos, sobre todo con el PPC. 
 Para añadir una raya de la media o un punto de la media al diagrama de caja, puedes insertar la función `add_mean_dash() |>` o `add_mean_dot() |>` después de la función `add_boxplot() |>`.
 
 {% include figure.html filename="es-or-visualizacion-juicios-aceptabilidad-tidyplots-ggplot2-04.png" alt="La Figura 4 es un diagrama de cajas con dos paneles (PPC y PPS) que muestra la distribución de los juicios de aceptabilidad (escala 1-7) según el tipo de modificador adverbial (anterioridad inmediata, anterioridad lejana, momento no terminado) y la lengua materna (eslovaco, español), con la mediana marcada dentro de cada caja y los valores atípicos como puntos. En PPC, el grupo español tiene medianas más bajas que el eslovaco en anterioridad inmediata (3 vs. 6) y anterioridad lejana (2 vs. 4), pero una mediana más alta en momento no terminado (6-7 vs. 4). En PPS, este patrón se invierte: el grupo español tiene medianas más altas en anterioridad inmediata (6 vs. 3) y anterioridad lejana (6 vs. 5), pero más baja en momento no terminado (3 vs. 4). En general, el grupo español muestra cajas más compactas (menor dispersión) en las condiciones donde tiene medianas extremas, mientras que el grupo eslovaco mantiene rangos intercuartílicos más amplios en casi todas las condiciones." caption="Figura 4. Gráfico de cajas comparando juicios de aceptabilidad de los dos tiempos verbales (PPC vs. PPS) según el tipo de modificador adverbial (anterioridad inmediata, anterioridad lejana, momento no terminado) y la lengua materna (eslovaco vs. español). La línea dentro de cada caja indica la mediana, los puntos representan valores atípicos." %}
 
-Si sustituimos la función `add_boxplot() |>` con `add_line() |>`, podemos visualizar los juicios medios mediante un [gráfico de líneas](https://perma.cc/93GW-DZ3G): 
+Si sustituyes la función `add_boxplot() |>` por `add_line() |>`, podemos visualizar los juicios medios mediante un [gráfico de líneas](https://perma.cc/93GW-DZ3G): 
 
 ```r
 linechart01 <- resumen |>
@@ -268,7 +268,7 @@ A diferencia del gráfico de violín en la Figura 4 que muestra los valores cent
 
 ### Más gráficos facetados para comparar grupos
 
-Como ya hemos visto en el apartado anterior, las facetas permiten dividir un gráfico en varios paneles según los niveles de una variable categórica, lo que facilita la comparación visual entre grupos. Por ejemplo, si queremos comparar los juicios medios de los dos grupos por separado, podemos combinar un [gráfico de barras](https://perma.cc/HV2T-E3HR) con la función `split_plot(by = group)` para generar un panel independiente para cada grupo.
+Como ya has visto en el apartado anterior, las facetas permiten dividir un gráfico en varios paneles según los niveles de una variable categórica, lo que facilita la comparación visual entre grupos. Por ejemplo, si quieres comparar los juicios medios de los dos grupos por separado, puedes combinar un [gráfico de barras](https://perma.cc/HV2T-E3HR) con la función `split_plot(by = group)` para generar un panel independiente para cada grupo.
 
 ```r
 barchart01 <- datos |>
@@ -288,7 +288,7 @@ barchart01
 
 El gráfico de barras también muestra que en el grupo de los aprendientes, las medias son similares entre los tres tipos de adverbios con cada tiempo verbal, mientras que los hablantes nativos prefieren el PPC con momento no terminado, seguido de anterioridad inmediata y anterioridad lejana, y el PPS con anterioridad lejana, seguida de anterioridad inmediata y momento no terminado. Un dato interesante es la puntuación (media ≈ 2.6) de la combinación del PPS con el momento no terminado por los hablantes nativos (no la rechazan completamente), la cual se puede explicar debido al tipo de modificadores adverbiales de momento no terminado utilizados en este estudio (*hoy*, *esta mañana*, *esta semana*, en vez de *todavía*, *aún*, etc.). Algunos de estos modificadores adverbiales (por ejemplo, *esta mañana*) se refieren a un período que puede considerarse concluido dentro de un marco temporal más amplio (*esta mañana* = un lapso que ya terminó el día de hoy).
 
-Para visualizar las correlaciones entre la variable dependiente y las variables independientes, `tidyplots` nos permite crear [gráficos de dispersión](https://perma.cc/4PCR-AJCJ). Por ejemplo, si nos interesa explorar la relación entre la edad de adquisición del español `aoa` y los juicios medios de aceptabilidad para los dos grupos de aprendientes `bilingual` versus `ELE`, filtramos los datos para seleccionar solo los aprendientes, los agrupamos por participante, edad de adquisición y tipo de instrucción, calculamos las medias por participante y visualizamos la relación entre la edad de adquisición y los juicios de aceptabilidad, diferenciando entre aprendientes bilingües y aprendientes con ELE.
+Para visualizar las correlaciones entre la variable dependiente y las variables independientes, `tidyplots` te permite crear [gráficos de dispersión](https://perma.cc/4PCR-AJCJ). Por ejemplo, si te interesa explorar la relación entre la edad de adquisición del español `aoa` y los juicios medios de aceptabilidad para los dos grupos de aprendientes `bilingual` versus `ELE`, filtras los datos para seleccionar solo los aprendientes, los agrupas por participante, edad de adquisición y tipo de instrucción, calculas las medias por participante y visualizas la relación entre la edad de adquisición y los juicios de aceptabilidad, diferenciando entre aprendientes bilingües y aprendientes con ELE.
 
 ```r
 scatterplot01 <- datos |>
@@ -301,11 +301,11 @@ scatterplot01 <- datos |>
   adjust_y_axis_title("Juicio medio de aceptabilidad") |>
   adjust_y_axis(limits = c(1, 7), breaks = 1:7) |>
   adjust_legend_title("Tipo de instrucción") |>
-  adjust_title("Juicios medios según el tipo de instrucción: Bilingüe vs. ELE") |>
+  adjust_title("Juicios medios según el tipo de instrucción: Bilingüe versus ELE") |>
   adjust_colors(new_colors = c("#1B7837", "#762A83")) 
 scatterplot01
 ```
-{% include figure.html filename="es-or-visualizacion-juicios-aceptabilidad-tidyplots-ggplot2-07.png" alt="La Figura 7 es un diagrama de dispersión que muestra la relación entre la edad de adquisición del español (7-18 años, eje X) y los juicios medios de aceptabilidad (1–7, eje Y) para los aprendientes con instrucción bilingüe y para los de instrucción ELE. No hay una diferencia clara y consistente entre los dos grupos en cuanto a nivel de aceptabilidad, y los juicios se distribuyen de manera relativamente similar en todo el rango de edades, sin una tendencia clara asociada a la edad de adquisición." caption="Figura 7. Gráfico de dispersión que representa la relación entre la edad de adquisición del español y los juicios medios de aceptabilidad en el grupo de aprendientes por tipo de instrucción (bilingüe vs. ELE). Cada punto representa la media de juicios de un participante." %}
+{% include figure.html filename="es-or-visualizacion-juicios-aceptabilidad-tidyplots-ggplot2-07.png" alt="La Figura 7 es un diagrama de dispersión que muestra la relación entre la edad de adquisición del español (7-18 años, eje X) y los juicios medios de aceptabilidad (1–7, eje Y) para los aprendientes con instrucción bilingüe y para los de instrucción ELE. No hay una diferencia clara y consistente entre los dos grupos en cuanto a nivel de aceptabilidad, y los juicios se distribuyen de manera relativamente similar en todo el rango de edades, sin una tendencia clara asociada a la edad de adquisición." caption="Figura 7. Gráfico de dispersión que representa la relación entre la edad de adquisición del español y los juicios medios de aceptabilidad en el grupo de aprendientes por tipo de instrucción (bilingüe versus ELE). Cada punto representa la media de juicios de un participante." %}
 
 El gráfico de dispersión indica que ambos grupos tienen sus juicios concentrados cerca del punto medio de la escala y los puntos de los dos grupos están entremezclados entre sí, sin mostrar una correlación con la edad de adquisición. 
 
@@ -321,12 +321,12 @@ ggplot(datos, aes(x = variable_x, y = variable_y, color = grupo)) +
   labs(x = "etiqueta x", y = "etiqueta y") +
   theme_classic()
 ```
-Para aprender a visualizar los gráficos que hemos visto en esta lección hasta ahora (gráficos de dispersión, diagramas de barras y diagramas de caja) con `ggplot2`, te recomendamos la lección de *Programming Historian* [Visualizing Urban and Demographic data in R with ggplot2](https://programminghistorian.org/en/lessons/urban-demographic-data-r-ggplot2). Si te gustaría aprender cómo organizar tus datos en el formato `tidy` y cómo utilizar el paquete `dplyr` para manipular tus datos, te recomendamos la lección [Data Wrangling and Management in R](https://programminghistorian.org/en/lessons/data-wrangling-and-management-in-r) de *Programming Historian*. 
+Para aprender a visualizar los gráficos que has visto en esta lección hasta ahora (gráficos de dispersión, diagramas de barras y diagramas de caja) con `ggplot2`, te recomendamos la lección de *Programming Historian* [Visualizing Urban and Demographic data in R with ggplot2](https://programminghistorian.org/en/lessons/urban-demographic-data-r-ggplot2). Si te gustaría aprender cómo organizar tus datos en el formato `tidy` y cómo utilizar el paquete `dplyr` para manipular tus datos, te recomendamos la lección [Data Wrangling and Management in R](https://programminghistorian.org/en/lessons/data-wrangling-and-management-in-r) de *Programming Historian*. 
 
-En la siguiente sección vamos a ver algunos gráficos para ejemplificar cómo podemos complementar `tidyplots` con `ggplot2` o recurrir a `ggplot2` para combinar múltiples tipos de geometrías o facetas en dos dimensiones (filas y columnas). 
+En la siguiente sección verás algunos gráficos para ejemplificar cómo puedes complementar `tidyplots` con `ggplot2` o recurrir a `ggplot2` para combinar múltiples tipos de geometrías o facetas en dos dimensiones (filas y columnas). 
  
 ### Complementar `tidyplots` con `ggplot2` mediante la función `add()`
-`tidyplots` se puede complementar con `ggplot2` mediante la función `add()` dentro de una cadena de pipes de `tidyplots` con `|>`  para añadir funciones `geom`, por ejemplo, `geom_hline()`, `geom_point()` o `geom_text()`. En nuestro caso, podríamos modificar en `ggplot2` el gráfico de dispersión en la Figura 6 añadiendo una línea de regresión sin intervalo de confianza y/o una línea horizontal punteada en el valor de la media global de todas las medias de aceptabilidad:
+`tidyplots` se puede complementar con `ggplot2` mediante la función `add()` dentro de una cadena de *pipes* de `tidyplots` con `|>`  para añadir funciones `geom`, por ejemplo, `geom_hline()`, `geom_point()` o `geom_text()`. En nuestro caso, podrías modificar en `ggplot2` el gráfico de dispersión en la Figura 6 añadiendo una línea de regresión sin intervalo de confianza y/o una línea horizontal punteada en el valor de la media global de todas las medias de aceptabilidad:
 
 ```r
 scatterplot02 <- scatterplot01 |>
@@ -336,13 +336,13 @@ scatterplot02 <- scatterplot01 |>
   adjust_y_axis(limits = c(1, 7), breaks = 1:7)
 scatterplot02
 ```
-El resultado de esta modificación muestra dos líneas de regresión para cada grupo y una línea de la media global de los juicios de todos los aprendientes, lo que permite no solo ver si los participantes con `aoa` más alta están por debajo de esa media, sino también comparar la tendencia de cada grupo (`bilingual` vs. `ELE`) con respecto al rendimiento medio general:
+El resultado de esta modificación muestra dos líneas de regresión para cada grupo y una línea de la media global de los juicios de todos los aprendientes, lo que permite no solo ver si los participantes con `aoa` más alta están por debajo de esa media, sino también comparar la tendencia de cada grupo (`bilingual` versus `ELE`) con respecto al rendimiento medio general:
 
 {% include figure.html filename="es-or-visualizacion-juicios-aceptabilidad-tidyplots-ggplot2-08.png" alt="La Figura 8 es un diagrama de dispersión que muestra la relación entre la edad de adquisición del español (7-18 años, eje X) y los juicios medios de aceptabilidad (1-7, eje Y) para los aprendientes con instrucción bilingüe y ELE, con una línea de tendencia añadida para cada grupo. La línea del grupo bilingüe muestra una leve tendencia positiva, mientras que la del grupo ELE se mantiene prácticamente plana. Aun así, ambas líneas convergen alrededor de un valor similar (~4.2-4.5) en las edades más altas, por lo que la diferencia entre grupos sigue sin ser marcada." caption="Figura 8. Gráfico de dispersión que representa la relación entre la edad de adquisición del español y los juicios medios de aceptabilidad en el grupo de aprendientes por tipo de instrucción (bilingüe versus ELE), con líneas de tendencia. Cada punto representa la media de juicios de un participante." %}
 
 La línea verde (instrucción bilingüe) indica que entre los participantes con instrucción bilingüe, la edad más alta se relaciona con juicios más altos (media ≈ 4.5) y la edad más temprana con juicios más bajos (media ≈ 3.8), mientras que para los participantes con instrucción ELE (línea morada), no se asocia con cambios en los juicios medios (media ≈ 4.2 - 4.3 en todo el rango de edades). 
 
-Para resaltar visualmente las diferencias entre los dos grupos de participantes, podemos diferenciar los dos grupos mediante puntos de dos colores distintos y dos formas distintas mediante la función add `ggplot2::geom_point`. Primero, calculamos las medias por participante y después creamos un gráfico de dispersión con círculos naranjas (grupo `bilingual`) y triángulos azules (grupo `ELE`).
+Para resaltar visualmente las diferencias entre los dos grupos de participantes, puedes diferenciar los dos grupos mediante puntos de dos colores distintos y dos formas distintas mediante la función add `ggplot2::geom_point`. Primero, calculas las medias por participante y después creas un gráfico de dispersión con círculos naranjas (grupo `bilingual`) y triángulos azules (grupo `ELE`).
 
 ```r
 library(dplyr)
@@ -355,18 +355,18 @@ scatterplot03 <- datos_means |>
   tidyplot(x = aoa, y = mean_rating, color = instruction) |>
   add(ggplot2::geom_point(aes(shape = instruction), size = 2)) |>
   adjust_colors(new_colors = c("bilingual" = "#E69F00", "ELE" = "#0072B2")) |>
-  adjust_title("Juicios medios según el tipo de instrucción: Bilingüe vs. ELE") |>
+  adjust_title("Juicios medios según el tipo de instrucción: Bilingüe versus ELE") |>
   adjust_y_axis(limits = c(1, 7), breaks = 1:7)
 
 scatterplot03
 ```
 El resultado de este código es el siguiente gráfico: 
 
-{% include figure.html filename="es-or-visualizacion-juicios-aceptabilidad-tidyplots-ggplot2-09.png" alt="La Figura 9 es un diagrama de dispersión que muestra la relación entre la edad de adquisición del español (eje X, 7-18 años) y el juicio medio de aceptabilidad (eje Y, escala 1-7), diferenciando el tipo de instrucción mediante forma y color: círculos naranjas para bilingüe y triángulos azules para ELE. Al igual que en el diagrama de dispersión anterior, no hay una diferencia clara y consistente entre los dos grupos, y los juicios se distribuyen de manera relativamente similar en todo el rango de edades." caption="Figura 9. Gráfico de dispersión que muestra la relación entre la edad de adquisición del español y los juicios medios de aceptabilidad por tipo de instrucción (bilingüe vs. ELE). Cada punto representa la media de juicios de un participante." %}
+{% include figure.html filename="es-or-visualizacion-juicios-aceptabilidad-tidyplots-ggplot2-09.png" alt="La Figura 9 es un diagrama de dispersión que muestra la relación entre la edad de adquisición del español (eje X, 7-18 años) y el juicio medio de aceptabilidad (eje Y, escala 1-7), diferenciando el tipo de instrucción mediante forma y color: círculos naranjas para bilingüe y triángulos azules para ELE. Al igual que en el diagrama de dispersión anterior, no hay una diferencia clara y consistente entre los dos grupos, y los juicios se distribuyen de manera relativamente similar en todo el rango de edades." caption="Figura 9. Gráfico de dispersión que muestra la relación entre la edad de adquisición del español y los juicios medios de aceptabilidad por tipo de instrucción (bilingüe versus ELE). Cada punto representa la media de juicios de un participante." %}
 
 ### Faceting con `facet_grid` para comparar dos factores
 
-En esta lección hemos visto que `tidyplots` nos permite incorporar facetas para dividir el gráfico en paneles mediante la [función `split_plot()`](https://jbengler.github.io/tidyplots/articles/Advanced-plotting.html#multiplot-layouts), lo que facilita la comparación visual entre grupos. Sin embargo, si queremos crear un gráfico de violín parecido a la Figura 3, pero preferimos dividirlo en una cuadrícula de paneles según dos variables simultáneamente (una en filas y otra en columnas), necesitamos recurrir a la [función `facet_grid()` de `ggplot2`](https://perma.cc/ZV5M-K8RP). Esto es muy útil cuando se quiere visualizar la interacción entre el tiempo verbal (filas) y el tipo de instrucción (columnas) para los aprendientes en un solo gráfico:
+En esta lección has visto que `tidyplots` te permite incorporar facetas para dividir el gráfico en paneles mediante la [función `split_plot()`](https://jbengler.github.io/tidyplots/articles/Advanced-plotting.html#multiplot-layouts), lo que facilita la comparación visual entre grupos. Sin embargo, si quieres crear un gráfico de violín parecido a la Figura 3, pero prefieres dividirlo en una cuadrícula de paneles según dos variables simultáneamente (una en filas y otra en columnas), necesitarás recurrir a la [función `facet_grid()` de `ggplot2`](https://perma.cc/ZV5M-K8RP). Esto es muy útil cuando se quiere visualizar la interacción entre el tiempo verbal (filas) y el tipo de instrucción (columnas) para los aprendientes en un solo gráfico:
 
 ```r
 matrix <- datos |>
@@ -430,8 +430,8 @@ Esta matriz de diagramas de dispersión muestra las asociaciones entre el juicio
 
 [Un modelo mixto](https://perma.cc/QD49-V3VQ), también llamado modelo de efectos mixtos o modelo multinivel, es un modelo estadístico que incluye dos tipos de efectos:
 
-- Efectos fijos: los predictores cuyo efecto queremos estimar y generalizar; en nuestro caso, el tiempo verbal, el tipo de modificador adverbial, el grupo (nativo o aprendiente) y las diferencias individuales. Se llaman ‘fijos‘ porque asumimos que representan efectos constantes en la población de interés.
-- Efectos aleatorios: fuentes de variabilidad que no nos interesa estimar directamente, pero que debemos tener en cuenta para no distorsionar las estimaciones de los efectos fijos. En un diseño con medidas repetidas, los participantes y los ítems son efectos aleatorios típicos: cada participante tiene su propio ‘nivel de base‘ de aceptabilidad, y cada ítem tiene su propio nivel de dificultad, independientemente de la condición experimental.
+- Efectos fijos: los predictores cuyo efecto quieres estimar y generalizar; en nuestro caso, el tiempo verbal, el tipo de modificador adverbial, el grupo (nativo o aprendiente) y las diferencias individuales. Se llaman ‘fijos’ porque asumes que representan efectos constantes en la población de interés.
+- Efectos aleatorios: fuentes de variabilidad que no te interesa estimar directamente, pero que debes tener en cuenta para no distorsionar las estimaciones de los efectos fijos. En un diseño con medidas repetidas, los participantes y los ítems son efectos aleatorios típicos: cada participante tiene su propio ‘nivel de base’ de aceptabilidad, y cada ítem tiene su propio nivel de dificultad, independientemente de la condición experimental.
 
 ### ¿Cuándo conviene usar un modelo mixto? 
 
@@ -439,10 +439,10 @@ Los modelos mixtos son apropiados cuando se cumplen una o más de las siguientes
 
 - Los datos tienen estructura de medidas repetidas: cada participante contribuye con más de una observación (como en cualquier experimento con múltiples ítems).
 - Los datos tienen estructura jerárquica o anidada: los participantes están agrupados dentro de aulas, centros educativos, regiones, etc.
-- Se trabaja con muestras de participantes e ítems que son representativas de poblaciones más amplias y se quieren generalizar las conclusiones más allá de los participantes e ítems concretos del estudio.
+- Trabajas con muestras de participantes e ítems que son representativas de poblaciones más amplias y quieres generalizar las conclusiones más allá de los participantes e ítems concretos del estudio.
 - La variabilidad entre unidades (participantes, ítems, grupos) es grande y podría enmascarar o inflar los efectos de interés.
 
-El artículo [Using Mixed Effects Models to Analyze Acceptability Ratings](https://perma.cc/62MF-7NPZ) ofrece un tutorial detallado en inglés sobre cómo utilizar los modelos de efectos mixtos para analizar juicios de aceptabilidad, mientras que en el artículo [Rating norms should be calculated from cumulative link mixed effects models](https://perma.cc/4J46-C26J) se puede encontrar una explicación detallada de por qué los datos de escalas Likert deberían analizarse utilizando modelos mixtos lineales acumulativos (CLMM).
+El artículo [Using Mixed Effects Models to Analyze Acceptability Ratings](https://perma.cc/62MF-7NPZ) ofrece un tutorial detallado en inglés sobre cómo utilizar los modelos de efectos mixtos para analizar juicios de aceptabilidad, mientras que en el artículo [Rating norms should be calculated from cumulative link mixed effects models](https://perma.cc/4J46-C26J) puedes encontrar una explicación detallada de por qué los datos de escalas Likert deberían analizarse utilizando modelos mixtos lineales acumulativos (CLMM).
 
 ### Efectos aleatorios: interceptos y pendientes
 
@@ -453,7 +453,7 @@ Una explicación visual de la diferencia entre los interceptos y las pendientes 
 
 ### Instalación y carga del paquete `ordinal`
 
-Primero, instalamos y cargamos los paquetes `ordinal` y `emmeans`.  
+Primero, instala y carga los paquetes `ordinal` y `emmeans`.  
 
 ```r
 install.packages(c("ordinal", "emmeans"))
@@ -463,7 +463,7 @@ library(emmeans)
 
 ### Modelo 1: efecto del grupo y las variables lingüísticas
 
-Después, preparamos las variables para todos nuestros modelos estadísticos: transformamos la variable dependiente en factor ordenado para su uso en el CLMM y convertimos las variables `group`, `instruction`, `tense` y `adverb_type` en factores. Después estandarizamos las variables continuas (`aoa` y `years_learning`) mediante puntuaciones z (M = 0, DT = 1). También filtramos el dataframe `datos` para incluir solo los aprendientes (para luego utilizarlo en los modelos 2.1 y 2.2).
+Después, prepara las variables para todos nuestros modelos estadísticos: transforma la variable dependiente en factor ordenado para su uso en el CLMM y convierte las variables `group`, `instruction`, `tense` y `adverb_type` en factores. Después estandariza las variables continuas (`aoa` y `years_learning`) mediante puntuaciones z (M = 0, DT = 1). También filtra el *dataframe* `datos` para incluir solo a los aprendientes (para luego utilizarlo en los modelos 2.1 y 2.2).
 
 ```r
 datos <- datos |>
@@ -476,8 +476,8 @@ datos_aprendientes$years_learning_s <- as.numeric(scale(datos_aprendientes$years
 ```
 #### Ajuste y selección del modelo 1
 
-El primer modelo compara hablantes nativos y aprendientes, incluyendo como efectos fijos el grupo, y también el tiempo verbal y el tipo de modificador adverbial asi como su interacción. 
-Con respecto a la especificación de los efectos aleatorios, sugerimos seguir las recomendaciones de [Barr et al. (2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3881361/) sobre estructuras de efectos aleatorios máximas (especificar la estructura máxima justificada teóricamente para el diseño experimental). En un experimento con nuestro diseño (cada participante evaluó ítems en ambos tiempos verbales en combinación con los tres tipos de modificadores adverbiales), esto significa que incluiremos un intercepto aleatorio y pendientes aleatorias para el tiempo verbal, el tipo de adverbio y su interacción, agrupados por el participante  `(1 + tense * adverb_type | participant_id)`. Para controlar la variabilidad asociada a los ítems lingüísticos, añadiremos un intercepto aleatorio por ítem  `(1 | item_id)`. La variable `group` no se incluyó como pendiente aleatoria porque cada participante pertenece a un único grupo, por lo cual su efecto no varía dentro de cada participante:  
+El primer modelo compara hablantes nativos y aprendientes, incluyendo como efectos fijos el grupo, y también el tiempo verbal y el tipo de modificador adverbial así como su interacción. 
+Con respecto a la especificación de los efectos aleatorios, te sugerimos seguir las recomendaciones de [Barr et al. (2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3881361/) sobre estructuras de efectos aleatorios máximas (especificar la estructura máxima justificada teóricamente para el diseño experimental). En un experimento con tu diseño (cada participante evaluó ítems en ambos tiempos verbales en combinación con los tres tipos de modificadores adverbiales), esto significa que incluirás un intercepto aleatorio y pendientes aleatorias para el tiempo verbal, el tipo de adverbio y su interacción, agrupados por el participante  `(1 + tense * adverb_type | participant_id)`. Para controlar la variabilidad asociada a los ítems lingüísticos, añadirás un intercepto aleatorio por ítem  `(1 | item_id)`. La variable `group` no se incluyó como pendiente aleatoria porque cada participante pertenece a un único grupo, por lo cual su efecto no varía dentro de cada participante:  
 
 ```r
 modelo1.1 <- clmm(
@@ -489,7 +489,7 @@ modelo1.1 <- clmm(
 )
 summary(modelo1.1)
 ```
-También podemos ajustar un segundo modelo con la estructura de efectos aleatorios simplificada, eliminando la pendiente aleatoria para el tipo de modificador adverbial y su interacción con el tiempo verbal, manteniendo únicamente la pendiente aleatoria para el tiempo verbal `(1 + tense | participant_id)`: 
+También puedes ajustar un segundo modelo con la estructura de efectos aleatorios simplificada, eliminando la pendiente aleatoria para el tipo de modificador adverbial y su interacción con el tiempo verbal, manteniendo únicamente la pendiente aleatoria para el tiempo verbal `(1 + tense | participant_id)`: 
 
 ```r
 modelo1.2 <- clmm(
@@ -502,7 +502,7 @@ modelo1.2 <- clmm(
 )
 summary(modelo1.2)
 ```
-Podemos comparar los modelos 1.1 y 1.2 mediante las siguientes pruebas: 
+Puedes comparar los modelos 1.1 y 1.2 mediante las siguientes pruebas: 
 
 ```r
 AIC(modelo1.1, modelo1.2) 
@@ -511,8 +511,8 @@ anova(modelo1.1, modelo1.2)
 summary(modelo1.1)
 summary(modelo1.2)
 ```
-El modelo con el valor más bajo de AIC y BIC es preferible y si [el p-valor de la prueba de razón de verosimilitudes (Likelihood ratio test, LRT)](https://perma.cc/R3AT-Q5QR) obtenido mediante la función `anova` es significativo (p < .05), el modelo más complejo ajusta significativamente mejor los datos y debería preferirse. En nuestro caso, los valores de AIC y BIC son más bajos para el modelo 1.2 y la prueba de razón de verosimilitud no resultó ser estadísticamente significativa, lo que implica que el modelo más complejo (modelo1.1) no ajusta los datos mejor. [^3]
-Podemos reportar e interpretar el output del modelo 1.2 de la siguiente manera [^4]: 
+Al comparar dos modelos, suele preferirse aquel con los valores más bajos de AIC y BIC. Sin embargo, si [el p-valor de la prueba de razón de verosimilitudes (Likelihood ratio test, LRT)](https://perma.cc/R3AT-Q5QR) obtenido mediante la función `anova` es significativo (p < .05), el modelo más complejo acaba ajustándose notablemente mejor a los datos y debería elegirse. En este ejemplo, los valores de AIC y BIC son más bajos para el modelo 1.2 y la prueba de razón de verosimilitud no resultó estadísticamente relevante, lo que significa que el modelo 1.2 ajusta los datos mejor que el modelo 1.1 [^3]
+Puedes reportar e interpretar el resultado del modelo 1.2 de la siguiente manera [^4]: 
 
 | Term | β | SE | z | p |
 |---|---:|---:|---:|---:|
@@ -530,10 +530,10 @@ Podemos reportar e interpretar el output del modelo 1.2 de la siguiente manera [
 
 
 El modelo 1.2 indica que, en la condición de referencia (PPC con anterioridad inmediata), los hablantes nativos muestran juicios significativamente más bajos que los aprendientes (β = −2.51, z = −7.48, p < 0.001). Asimismo, para los aprendientes, el PPS recibe juicios significativamente más bajos que el PPC en esta condición (β = −2.66, z = −12.66, p < 0.001), y tanto la anterioridad lejana (β = −2.36, z = −11.80, p < 0.001) como el momento no terminado (β = −1.46, z = −7.45, p < 0.001) reciben juicios significativamente más bajos entre los aprendientes que la anterioridad inmediata cuando se combinan con el PPC.
-Con respecto a las interacciones de dos vías, la diferencia entre PPC y PPS en la anterioridad inmediata mostró diferencias estadísticamente significativas entre nativos y aprendientes (β = 5.66, z = 13.29, p < 0.001). Mientras que los aprendientes valoran el PPC más alto que el PPS en la condición de anterioridad inmediata. Este patrón se invierte en los nativos, quienes valoran el PPS más alto que el PPC en esta condición. De forma similar, la diferencia entre el momento no terminado y la anterioridad inmediata (dentro del PPC) varió significativamente entre grupos (β = 5.07, z = 12.33, p < 0.001). En cambio, la diferencia correspondiente para la anterioridad lejana no varió significativamente entre grupos (β = −0.12, z = −0.30, p = 0.76). Por otro lado, las interacciones entre tiempo verbal y tipo de modificador adverbial revelan que, para los aprendientes, tanto la anterioridad lejana (β = 3.72, z = 13.11, p < 0.001) como el momento no terminado (β = 2.23, z = 8.15, p < 0.001) reciben juicios relativamente más altos, respecto a la anterioridad inmediata, bajo el PPS que bajo el PPC.
+Con respecto a las interacciones de dos vías, la diferencia entre PPC y PPS en la anterioridad inmediata mostró diferencias estadísticamente significativas entre nativos y aprendientes (β = 5.66, z = 13.29, p < 0.001). Mientras que los aprendientes valoran el PPC más alto que el PPS en la condición de anterioridad inmediata, este patrón se invierte en los nativos, quienes valoran el PPS más alto que el PPC en esta condición. De forma similar, la diferencia entre el momento no terminado y la anterioridad inmediata (dentro del PPC) varió significativamente entre grupos (β = 5.07, z = 12.33, p < 0.001). En cambio, la diferencia correspondiente para la anterioridad lejana no varió significativamente entre grupos (β = −0.12, z = −0.30, p = 0.76). Por otro lado, las interacciones entre tiempo verbal y tipo de modificador adverbial revelan que, para los aprendientes, tanto la anterioridad lejana (β = 3.72, z = 13.11, p < 0.001) como el momento no terminado (β = 2.23, z = 8.15, p < 0.001) reciben juicios relativamente más altos, respecto a la anterioridad inmediata, bajo el PPS que bajo el PPC.
 Por último, el modelo reveló una interacción triple significativa entre grupo, tiempo verbal y tipo de modificador adverbial para el momento no terminado (β = −9.97, z = −16.79, p < 0.001), lo que indica que el patrón de interacción entre tiempo verbal y modificador adverbial difiere significativamente entre nativos y aprendientes específicamente para este modificador. En cambio, la interacción triple correspondiente para la anterioridad lejana no alcanzó significancia (β = 0.02, z = 0.04, p = 0.97).
 
-Después de ajustar los modelos e interpretar sus coeficientes, podemos obtener medias marginales estimadas y comparaciones por pares con [corrección de Bonferroni](https://perma.cc/CC7K-EXQ7), utilizando el paquete `emmeans`. Para el modelo 1.2: 
+Después de ajustar los modelos e interpretar sus coeficientes, puedes obtener medias marginales estimadas y comparaciones por pares con [corrección de Bonferroni](https://perma.cc/CC7K-EXQ7), utilizando el paquete `emmeans`. Para el modelo 1.2: 
 
 ```r
 emm1 <- emmeans(modelo1.2, ~ group | tense * adverb_type)
@@ -567,7 +567,7 @@ modelo2.1 <- clmm(
 )
 summary(modelo2.1)
 ```
-Igual que con el modelo 1, aquí también podemos ajustar un segundo modelo con la estructura de los efectos aleatorios simplificada y comparar los dos modelos:  
+Igual que con el modelo 1, aquí también puedes ajustar un segundo modelo con la estructura de los efectos aleatorios simplificada y comparar los dos modelos:  
 
 ```r
 modelo2.2 <- clmm(
@@ -580,9 +580,9 @@ modelo2.2 <- clmm(
 )
 summary(modelo2.2)
 ```
-Igual que en el caso anterior, la comparación de los dos modelos indica que el modelo 2.2 es suficiente para explicar nuestros datos. 
+Igual que en el caso anterior, la comparación de los dos modelos indica que el modelo 2.2 es suficiente para explicar los datos. 
 
-El output del modelo 2.2 está resumido en la siguiente tabla:
+El resultado del modelo 2.2 está resumido en la siguiente tabla:
 
 | Term | β | SE | z | p |
 |---|---:|---:|---:|---:|

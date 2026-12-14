@@ -712,7 +712,7 @@ C'est la manière la plus simple et la plus courante d'encoder une pagination.
 La deuxième manière 
 Si nous souhaitions encoder le fait que cette pagination n’ait pas été écrite par George Sand mais vienne d’un archiviste, nous pourrions aussi utiliser l’élément `<ab>` (bloc anonyme) avec l'attribut `@hand` (main). La TEI (Text Encoding Initiative) propose en effet [plusieurs façons](https://tei-c.org/release/doc/tei-p5-doc/en/html/PH.html#PHDH) d’indiquer l’identité des personnes qui ont rédigé un document. En critique textuelle, on parle de « mains » lorsqu’il s’agit d’un texte manuscrit. L'attribut `@hand` peut-être utilisé dans de nombreux éléments TEI pour préciser cette responsabilité.
 
-Pour l'utiliser, il faut d'abord définir à qui chaque « main » fait référence, dans un endroit du document prévu à cet effet. On peut utiliser pour cela l'élément `<standOff>`, placé entre le <teiHeader> et le <text>, suivi d'une liste de personnes (`<listPerson>`). Voici comment cela se présenterait :
+Pour l'utiliser, il faut d'abord définir à qui chaque « main » fait référence, dans un endroit du document prévu à cet effet. On peut utiliser pour cela l'élément `<standOff>`, placé entre le `<teiHeader>` et le `<text>`, suivi d'une liste de personnes (`<listPerson>`). Voici comment cela se présenterait :
 
 ```xml
 <standOff>
@@ -834,7 +834,7 @@ Nous verrons dans la partie suivante comment encoder les ratures dont le contenu
 
 Aux lignes 24 et 25, nous trouvons des ratures dont le contenu est impossible à déchiffrer. Ces ratures sont encadrées en rouge sur l'image.
 
-La TEI nous offre l'élément [`<gap/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-gap.html) (lacune) pour signaler qu'un passage du texte n'est pas lisible, ou n'a pas été transcrit. Cet élément n'a pas de contenu : on utilise donc sa forme autofermante. Il peut être imbriqué dans [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-del.html) pour indiquer qu'il s'agit d'un passage supprimé et illisible.
+La TEI nous offre l'élément [`<gap/>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-gap.html) (« lacune ») que nous avons utilisé dans l'exercice de la carte postale. Il sert à signaler qu'un passage du texte n'est pas lisible, ou n'a pas été transcrit. Cet élément n'a pas de contenu : on utilise donc sa forme auto-fermante. Il peut être imbriqué dans [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-del.html) pour indiquer qu'il s'agit d'un passage supprimé et illisible.
 
 ```xml
 <del><gap reason="rature illisible"/></del>
@@ -1193,9 +1193,9 @@ Ces deux exemples de conversion peuvent sembler assez simples. De fait, le moteu
 
 [^10]: Choix éditorial pour cette version de la leçon : Contrairement à la version originale de la leçon, où les cachets et timbres sont transcrits en minuscules (la casse étant jugée non pertinente pour le contenu), nous avons choisi ici de conserver les majuscules telles qu'elles apparaissent sur la carte, afin de rester plus fidèle à la représentation visuelle du document. Ce choix n'a pas d'incidence sur le contenu sémantique. Pour plus de détails sur la distinction entre représentation visuelle et représentation sémantique, le lecteur pourra se reporter à [la première leçon](https://programminghistorian.org/fr/lecons/introduction-a-tei-1).
 
-[^11]: Vous pouvez consulter [la documentation TEI à ce propos](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ND.html) afin de voir d'autres éléments possibles qui servent à l'enrichissement des informations. Cepedant, il est conseillé de bien prendre compte des objectifs de votre projet pour bien cerner les éléments TEI à utiliser.
+[^11]: Vous pouvez consulter [la documentation TEI à ce propos](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ND.html) afin de voir d'autres éléments possibles qui servent à l'enrichissement des informations. Cependant, il est conseillé de bien prendre compte des objectifs de votre projet pour bien cerner les éléments TEI à utiliser.
 
-[^12]. Dans le cas où un manuscrit contiendrait plusieurs mains, il faudrait définir ces mains dans un élément `<standOff>`, placé entre le `<teiHeader>` et le `<text>`. Cet élément contient une liste de personnes (`<listPerson>`), où chaque main est identifiée par un identifiant unique (`@xml:id`). C'est cet identifiant que l'on utilise ensuite dans l'attribut `@hand` pour indiquer qui a écrit quoi. C'est le cas de l'encodage du manuscrit d'Acosta de Samper, dans [la leçon originale en espagnol]((https://programminghistorian.org/es/lecciones/introduccion-a-tei-2#la-paginaci%C3%B3n-texto-3).
+[^12]. Dans le cas où un manuscrit contiendrait plusieurs mains, il faudrait définir ces mains dans un élément `<standOff>`, placé entre le `<teiHeader>` et le `<text>`. Cet élément contient une liste de personnes (`<listPerson>`), où chaque main est identifiée par un identifiant unique (`@xml:id`). C'est cet identifiant que l'on utilise ensuite dans l'attribut `@hand` pour indiquer qui a écrit quoi. C'est le cas de l'encodage du manuscrit d'Acosta de Samper, dans [la leçon originale en espagnol](https://programminghistorian.org/es/lecciones/introduccion-a-tei-2#la-paginaci%C3%B3n-texto-3).
 
 [^13]: Exemple d'encodage avec break="no". Voici [documentation TEI par rapport à l'attribut `@break`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.breaking.html) pour plus d'informations.
 

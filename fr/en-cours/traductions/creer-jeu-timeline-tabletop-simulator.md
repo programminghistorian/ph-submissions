@@ -473,7 +473,7 @@ Bien que Tabletop Simulator (TTS) ne soit pas la seule plateforme numérique per
 
 ## Créer des cartes virtuelles pour Tabletop Simulator
 
-*À noter : Depuis la version 1.29, NanDeck propose une fonctionnalité intégrée permettant d’exporter directement les cartes vers Tabletop Simulator. Cette fonctionnalité peut simplifier la procédure présentée dans cette leçon et éviter certaines étapes décrites ci-dessous. Pour connaître les autres nouveautés et modifications apportées par cette version, consultez la [liste complète des changements](https://nandeck.com/).*
+*À noter : Depuis la version 1.29, nanDeck propose une fonctionnalité intégrée permettant d’exporter directement les cartes vers Tabletop Simulator. Cette fonctionnalité peut simplifier la procédure présentée dans cette leçon et éviter certaines étapes décrites ci-dessous. Pour connaître les autres nouveautés et modifications apportées par cette version, consultez la [liste complète des changements](https://nandeck.com/).*
 
 Il est également possible d’importer les cartes dans TTS afin de transformer le jeu en une sorte de jeu vidéo, sans avoir à coder ses règles. Bien que TTS ne requiert pas de connaissances en programmation pour utiliser sa boîte à outils, son environnement n’est pas pour autant simple ou intuitif. Berserk Games, la société qui développe TTS, propose une série de sept [tutoriels vidéo sur YouTube](https://www.youtube.com/watch?v=6e8RFMtAVac&list=PLA16SF2eexlUtH2AM4V8VF9rDpekW2uYA) pour permettre aux personnes débutantes d’apprendre à créer des jeux et à y jouer dans cet environnement.
 

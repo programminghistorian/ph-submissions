@@ -593,9 +593,9 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 [^9]: David Leonhardt, &laquo;&nbsp;A New Times Quiz&nbsp;&raquo, _The New York Times_, 6 août 2023, https://www.nytimes.com/2023/08/06/briefing/a-new-times-quiz.html
 [^10]: Cass. 1re civ., 29 novembre 2005, n° 04-12.721, Légifrance.
 [^11]: Richard Malena-Webber, &laquo;&nbsp;Timeline & Stag Hunt&nbsp;&raquo, épisode 8, 2017, vidéo YouTube, https://www.youtube.com/watch?v=dZbkxMuBR_I.
-[^12]: Zygomatic, (n.d.), “Games—Dobble”, Retrieved January 26, 2024, from https://www.dobblegame.com/en/games/.
-[^13]: Jones, R. A. (n.d.). “LibGuides: Free Images from Libraries, Museums, and Archives”. Retrieved January 26, 2024, from https://libguides.lib.msu.edu/c.php?g=138076&p=7641602.
-[^14]: C. propr. intell., art. L. 122-5.
+[^12]: Zygomatic, &laquo;&nbsp;Games—Dobble&nbsp;&raquo, consulté le 26 janvier 2024, https://www.dobblegame.com/en/games/.
+[^13]: R. A. Jones, &laquo;&nbsp;LibGuides: Free Images from Libraries, Museums, and Archives&nbsp;&raquo, consulté le 26 janvier 2024, https://libguides.lib.msu.edu/c.php?g=138076&p=7641602.
+[^14]: Code de la propriété intellectuelle, article L. 122-5, Légifrance.
 [^15]: Ludology. Ludology: Ludology Episode 203 - Winging It. 203, https://ludology.libsyn.com/ludology-episode-203-winging-it. Accessed 8 Oct. 2022.
 [^16]: Nini, Andrea “Nand.” NanDECK Manual Program Version 1.28.3, 2025-08-07. Andrea “Nand” Nini, 2025, https://www.nandeck.com/download/204/.
 [^17]: Hall, C. “Tabletop gaming in 2021 will be defined by these last 12 months of chaos”, 8 Jan. 2021, Polygon. https://www.polygon.com/2021/1/8/22178462/board-games-rpgs-2021-magic-dungeons-dragons-pandemic-black-lives-matter. Accessed 25 Jan. 2024.

@@ -583,7 +583,7 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 ## Notes de fin
 
 [^1]: Daniel Rosenberg, &laquo;&nbsp;Mark Twain Memory-Builder&nbsp;&raquo; _Time OnLine_, 2013, https://timeonline.uoregon.edu/twain/pleasures.php.
-[^2]: Hodkinson, Alan, and Christine Smith. “Chronology and the New National Curriculum for History: Is It Time to Refocus the Debate?” Education 3-13, vol. 46, no. 6, Sept. 2018, pp. 700–11. Taylor and Francis+NEJM, https://doi.org/10.1080/03004279.2018.1483804.
+[^2]: Alan Hodkinson et Christine Smith, &laquo;&nbsp;Chronology and the New National Curriculum for History: Is It Time to Refocus the Debate?&nbsp;&raquo; _Education 3-13_, vol. 46, n° 6 (2018):  700–711. Taylor and Francis+NEJM, https://doi.org/10.1080/03004279.2018.1483804.
 [^3]: Lang, James M. Small Teaching: Everyday Lessons from the Science of Learning. First edition., Jossey-Bass, 2016.
 [^4]: Zimmerman, Eric. (2022). The rules we break: Lessons in play, thinking, and design. Princeton Architectural Press.
 [^5]: Zimmerman, Eric. “Manifesto for a Ludic Century.” The Gameful World: Approaches, Issues, Applications, edited by Steffen P. Walz and Sebastian Deterding, The MIT Press, 2015, pp. 19–22.

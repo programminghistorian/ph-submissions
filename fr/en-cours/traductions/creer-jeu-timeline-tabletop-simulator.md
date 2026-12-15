@@ -449,7 +449,7 @@ La ligne 8 indique que, dans la mesure du possible, les images doivent être pla
 
 La ligne 9 indique à nanDECK quelle police utiliser pour le texte suivant : ici, Arial 14 points en gras et noir, sur un fond transparent.
 
-La ligne 10 indique à nanDECK d'imprimer l'année (`YEAR`) pour chaque ligne de la feuille Google Sheets dont le champ "année" est renseigné, en la positionnant horizontalement au centre, mais un peu en dessous de la moitié de la hauteur de la carte.
+La ligne 10 indique à nanDECK d'imprimer l'année (`YEAR`) pour chaque ligne de la feuille Google Sheets dont le champ &laquo;&nbsp;année&nbsp;&raquo; est renseigné, en la positionnant horizontalement au centre, mais un peu en dessous de la moitié de la hauteur de la carte.
 
 La ligne 11 modifie la police, passant de 14 points à 7,5 points (Arial), en noir mais sans gras. Elle définit ainsi le style utilisé à la ligne 12, qui imprime, pour les cartes concernées, l’évènement (`FACT`), centré, sous l’année (`YEAR`). La ligne 12 indique également à nanDECK d'ajuster le texte s'il dépasse les dimensions de la carte.
 
@@ -477,9 +477,9 @@ Bien que Tabletop Simulator (TTS) ne soit pas la seule plateforme numérique per
 
 Il est également possible d’importer les cartes dans TTS afin de transformer le jeu en une sorte de jeu vidéo, sans avoir à coder ses règles. Bien que TTS ne requiert pas de connaissances en programmation pour utiliser sa boîte à outils, son environnement n’est pas pour autant simple ou intuitif. Berserk Games, la société qui développe TTS, propose une série de sept [tutoriels vidéo sur YouTube](https://www.youtube.com/watch?v=6e8RFMtAVac&list=PLA16SF2eexlUtH2AM4V8VF9rDpekW2uYA) pour permettre aux personnes débutantes d’apprendre à créer des jeux et à y jouer dans cet environnement.
 
-La partie suivante explique comment convertir le jeu  "Timeline Réunion" en format numérique pour TTS. Des instructions générales indiquent comment appliquer le même procédé aux éléments utilisés précédemment pour créer le jeu de démarrage de six cartes.
+La partie suivante explique comment convertir le jeu  &laquo;&nbsp;Timeline Réunion&nbsp;&raquo; en format numérique pour TTS. Des instructions générales indiquent comment appliquer le même procédé aux éléments utilisés précédemment pour créer le jeu de démarrage de six cartes.
 
-### Créer séparément les faces et les dos des cartes pour “Timeline Réunion”
+### Créer séparément les faces et les dos des cartes pour &laquo;&nbsp;Timeline Réunion&nbsp;&raquo;
 
 Contrairement à nanDECK, qui génère chaque carte séparément, Tabletop Simulator exige le téléversement de deux fichiers image (un pour chaque côté des cartes) dans un format standardisé, afin de pouvoir les diviser en plusieurs cartes. Un jeu de cartes classique comporte généralement une illustration au dos de la carte (par exemple un motif en mosaïque), tandis que les informations et les symboles apparaissent sur la face  (par exemple le 4 de Trèfle). En d'autres termes, TTS a besoin d'un fichier image représentant l’ensemble des faces des cartes et d'un autre représentant l’ensemble de leurs dos.
 
@@ -566,7 +566,7 @@ Vous pouvez désormais jouer à votre version de Timeline en ligne avec jusqu'à
 
 ## Conclusion
 
-Nous pouvons conclure cette leçon avec un autre principe tiré du "Manifesto for a Ludic Century” d'Eric Zimmerman :
+Nous pouvons conclure cette leçon avec un autre principe tiré du &laquo;&nbsp;Manifesto for a Ludic Century” d'Eric Zimmerman :
 
 
 >**La technologie numérique a donné une nouvelle pertinence aux jeux.**
@@ -574,7 +574,7 @@ Nous pouvons conclure cette leçon avec un autre principe tiré du "Manifesto fo
 >Dans notre culture, le développement de l’informatique a accompagné la résurgence des jeux. Ce n'est pas un hasard. Les jeux comme les échecs, le go, ou le parcheesi ont un point commun avec les ordinateurs : ce sont des machines créées pour générer et emmagasiner des états numériques. Si on considère les choses ainsi, ce ne sont pas les ordinateurs qui ont créé les jeux, mais les jeux qui ont créé les ordinateurs.
 
 
-Zimmerman n'est pas le seul à le penser. Les jeux de société ont déjà été décrits comme des "ordinateurs en papier", car ils sont conçus par des humains et " mettent en œuvre des systèmes de règles et de procédures".[^20]
+Zimmerman n'est pas le seul à le penser. Les jeux de société ont déjà été décrits comme des &laquo;&nbsp;ordinateurs en papier&nbsp;&raquo;, car ils sont conçus par des humains et &laquo;&nbsp;mettent en œuvre des systèmes de règles et de procédures&nbsp;&raquo;.[^20]
 
 Cette leçon a pour but d’aider les étudiants et étudiantes en histoire ainsi que les personnes qui débutent dans la conception de jeux à créer leurs propres variantes du jeu *Timeline*, en choisissant peut-être un thème ou un aspect spécifique de l'histoire, puis à partager leur travail avec d'autres personnes. Ces jeux de cartes peuvent être combinés pour mêler, par exemple, l'histoire locale et l'histoire internationale. Grâce à ce processus, les joueurs et joueuses découvriront des moments de simultanéité et de chevauchements entre différents événements historiques, à la fois surprenants et fascinants (saviez-vous que l'université d'Oxford est plus ancienne que l'empire aztèque ?)
 

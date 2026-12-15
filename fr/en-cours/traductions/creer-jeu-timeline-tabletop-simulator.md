@@ -283,12 +283,12 @@ Le tableau ci-dessous présente une version tronquée de la feuille de calcul, a
 |                    | A                   | B                   | C                   |
 | --------------------------- | --------------------------- | --------------------------- | --------------------------- |
 | 1 | Année | Évènement | Images  |
-| 2 | 1153 | Le géographe arabe Al Idrissi cartographie l'île sous le nom de « Dina Morgabin » | Dina-Morgabin.jpg |
+| 2 | 1153 | Le géographe arabe Al Idrissi cartographie l'île sous le nom de &laquo;&nbsp;Dina Morgabin&nbsp;&raquo; | Dina-Morgabin.jpg |
 | 3 | 1663 | Les français peuplent l’île pour la première fois | francais-peuplent-ile.jpg |
 | 4 | 1730 | Le pirate La Buse est exécuté | pirate-calaisien-olivier-levasseur-dit-la-buse.jpg |
 | 5 | 1811 | Révolte des esclaves de Saint-Leu | revolte-des-esclaves.jpg |
 | 6 | 1841 | Edmond Albius découvre le processus de fécondation de la vanille | edmond-albius-764e6.jpg |
-| 7 |  | Le géographe arabe Al Idrissi cartographie l'île sous le nom de « Dina Morgabin&nbsp;&raquo; | Dina-Morgabin.jpg |
+| 7 |  | Le géographe arabe Al Idrissi cartographie l'île sous le nom de &laquo;&nbsp;Dina Morgabin&nbsp;&raquo; | Dina-Morgabin.jpg |
 | 8 |  | Les français peuplent l’île pour la première fois | francais-peuplent-ile.jpg |
 | 9 |  | Le pirate La Buse est exécuté | pirate-calaisien-olivier-levasseur-dit-la-buse.jpg |
 | 10 |  | Révolte des esclaves de Saint-Leu | revolte-des-esclaves.jpg |
@@ -373,7 +373,7 @@ Plutôt que d'utiliser des scripts complexes pour s'assurer que l'année n'appar
 | --------------------------- | --------------------------- | --------------------------- | --------------------------- |
 | 1 | Année | Évènement | Images  |
 | ... | ... | ... | ... |
-| 57 | 1642 | Au nom du roi Louis XIII, les Français s'approprient le territoire, baptisé « île Bourbon » | Louis_XIII_par_de_Champaigne.jpg |
+| 57 | 1642 | Au nom du roi Louis XIII, les Français s'approprient le territoire, baptisé &laquo;&nbsp;île Bourbon&nbsp;&raquo; | Louis_XIII_par_de_Champaigne.jpg |
 | 58 | 1668 | Anne Mousse est la première femme à naître sur l'île | Anne_Mousse.jpg |
 | 59 | 1848 | L'abolition de l'esclavage est proclamée | garreau-abolition-esclavage-reunion.jpg |
 | 60 | 1918 | Grippe espagnole : 10% de la population est décimée | grippeespagnole.jpg |

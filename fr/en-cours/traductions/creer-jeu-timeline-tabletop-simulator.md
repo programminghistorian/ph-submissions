@@ -582,7 +582,7 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 
 ## Notes de fin
 
-[^1]: Rosenberg, Daniel. “Mark Twain Memory-Builder.” Time OnLine, 2013, https://timeonline.uoregon.edu/twain/pleasures.php.
+[^1]: Daniel Rosenberg, &laquo;&nbsp;Mark Twain Memory-Builder&nbsp;&raquo; _Time OnLine_, 2013, https://timeonline.uoregon.edu/twain/pleasures.php.
 [^2]: Hodkinson, Alan, and Christine Smith. “Chronology and the New National Curriculum for History: Is It Time to Refocus the Debate?” Education 3-13, vol. 46, no. 6, Sept. 2018, pp. 700–11. Taylor and Francis+NEJM, https://doi.org/10.1080/03004279.2018.1483804.
 [^3]: Lang, James M. Small Teaching: Everyday Lessons from the Science of Learning. First edition., Jossey-Bass, 2016.
 [^4]: Zimmerman, Eric. (2022). The rules we break: Lessons in play, thinking, and design. Princeton Architectural Press.

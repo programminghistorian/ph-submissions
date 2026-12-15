@@ -585,7 +585,7 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 [^1]: Daniel Rosenberg, &laquo;&nbsp;Mark Twain Memory-Builder&nbsp;&raquo; _Time OnLine_, 2013, https://timeonline.uoregon.edu/twain/pleasures.php.
 [^2]: Alan Hodkinson et Christine Smith, &laquo;&nbsp;Chronology and the New National Curriculum for History: Is It Time to Refocus the Debate?&nbsp;&raquo; _Education 3-13_, vol. 46, n° 6 (2018):  700–711. Taylor and Francis+NEJM, https://doi.org/10.1080/03004279.2018.1483804.
 [^3]: James M. Lang, _Small Teaching: Everyday Lessons from the Science of Learning_. First edition (San Francisco : Jossey-Bass, 2016).
-[^4]: Zimmerman, Eric. (2022). The rules we break: Lessons in play, thinking, and design. Princeton Architectural Press.
+[^4]: Eric Zimmerman, The Rules We Break: Lessons in Play, Thinking, and Design. (New York : Princeton Architectural Press, 2022).
 [^5]: Zimmerman, Eric. “Manifesto for a Ludic Century.” The Gameful World: Approaches, Issues, Applications, edited by Steffen P. Walz and Sebastian Deterding, The MIT Press, 2015, pp. 19–22.
 [^6]: McCall, J. (2016). “Teaching History With Digital Historical Games: An Introduction to the Field and Best Practices”. Simulation & Gaming, 47(4), 517–542. https://doi.org/10.1177/1046878116646693.
 [^7]: Kirilloff, G. “Interactive Fiction in the Humanities Classroom: How to Create Interactive Text Games Using Twine”, Programming Historian 10, 2021. https://doi.org/10.46430/phen0095, 2021.

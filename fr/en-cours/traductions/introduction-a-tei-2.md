@@ -16,7 +16,7 @@ editors:
 translator:
 - Nataly Garzón Díaz
 translation-editor:
-- Forename Surname
+- Hélène Gautier
 translation-reviewer:
 - Forename Surname
 - Forename Surname
@@ -809,7 +809,7 @@ Deuxièmement, nous avons encodé les noms « Huriel », « Joseph », « B
 
 Enfin, si un mot est coupé en fin de ligne — ce qui n'est pas le cas dans notre page d'exemple, mais se produit sur d'autres pages de ce manuscrit —, on utilise l'attribut [`@break`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.global.html#tei_att.break) avec la valeur `no` pour indiquer que le mot continue sur la ligne suivante[^13]. Pour illustrer ceci, nous pouvons nous référér à la première page de la veillée seizième [disponible sur Gallica](https://gallica.bnf.fr/ark:/12148/btv1b525107009/f13.item) et et que nous pouvons voir dans l'image suivante.
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-14.png" alt="Visual description of figure image" caption="Figure 14. Extrait de la première page du manuscrit des Maîtres sonneurs (seizième veillée) uniquement utilisée comme exemple de l'élément line break égal no." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-06.png" alt="Visual description of figure image" caption="Figure 6. Extrait de la première page du manuscrit des Maîtres sonneurs (seizième veillée) uniquement utilisée comme exemple de l'élément line break égal no." %}
 
 Cet extrait est composé de cinq lignes, donc cinq éléments `<lb>`. Cependant, si nous regardons les mots en fin de ligne, nous remarquons que le mot « quelque » est divisé entre la quatrième et la cinquième ligne. Nous devons donc utiliser `<lb break="no"/>` pour l'indiquer à la machine.
 
@@ -1110,7 +1110,7 @@ Voici [le code complet](https://github.com/programminghistorian/ph-submissions/t
 
 Bien que Visual Studio Code nous indique que notre code est valide syntaxiquement en XML, nous pouvons vérifier qu'il est également valide sémantiquement en TEI à l'aide du [TBE Validation Service](https://teibyexample.org/tools/TBEvalidator.htm) :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-06.png" alt="Visual description of figure image" caption="Figure 6. Validation TEI de notre encodage des Maîtres sonneurs en TBE Validation Service. La couleur verte après *Validation Result* indique que notre validation est réussie. S'il y avait des erreurs, nous aurions un message en rouge." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-07.png" alt="Visual description of figure image" caption="Figure 7. Validation TEI de notre encodage des Maîtres sonneurs en TBE Validation Service. La couleur verte après *Validation Result* indique que notre validation est réussie. S'il y avait des erreurs, nous aurions un message en rouge." %}
 
 ## Conclusion
 
@@ -1155,33 +1155,33 @@ Avant de commencer, il faut s'assurer que le document TEI est valide syntaxiquem
 
 Une fois [la page de TEIGarage](https://teigarage.tei-c.org/) ouverte, on clique sur l'option « Documents » :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-07.png" alt="Visual description of figure image" caption="Figure 7. Sur le site web TEIGarage *TEI Garage Conversion*, nous cliquons sur l'option Documents." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-08.png" alt="Visual description of figure image" caption="Figure 8. Sur le site web TEIGarage *TEI Garage Conversion*, nous cliquons sur l'option Documents." %}
 
 Ensuite, on sélectionne « TEI P5 XML Document » dans la colonne « Convert from » :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-08.png" alt="Visual description of figure image" caption="Figure 8. Sur le site web TEIGarage *TEI Garage Conversion*, nous choisissons le format d'entrée : « TEI P5 XML Document »." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-09.png" alt="Visual description of figure image" caption="Figure 9. Sur le site web TEIGarage *TEI Garage Conversion*, nous choisissons le format d'entrée : « TEI P5 XML Document »." %}
 
 On choisit le format de sortie parmi 19 possibilités : LaTeX, ePub, DOCX, PDF, XHTML, etc. Pour notre exemple, nous choisissons « xHTML » :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-09.png" alt="Visual description of figure image" caption="Figure 9. Sur le site web TEIGarage *TEI Garage Conversion*, nous choisissons le format de sortie xHTML." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-10.png" alt="Visual description of figure image" caption="Figure 10. Sur le site web TEIGarage *TEI Garage Conversion*, nous choisissons le format de sortie xHTML." %}
 
 Nous téléversons notre document TEI (notre fichier en *.xml*) en cliquant sur « Parcourir » à gauche. Nous vérifions que le nom de notre fichier s'affiche bien. Si notre document contenait des images, nous pourrions les téléverser dans une archive *.zip* avec l'option « Téléverser des images » (*Upload images*) à droite.
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-10.png" alt="Visual description of figure image" caption="Figure 10. Sur le site web TEIGarage *TEI Garage Conversion*, nous téléversons le document TEI" %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-11.png" alt="Visual description of figure image" caption="Figure 11. Sur le site web TEIGarage *TEI Garage Conversion*, nous téléversons le document TEI" %}
 
 Enfin, on clique sur « Convert » et on attend que le serveur renvoie le résultat. Si rien ne se passe, il y a probablement une erreur dans le document TEI. Malheureusement, TEIGarage ne signale pas les erreurs.
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-11.png" alt="Visual description of figure image" caption="Figure 11. Sur le site web TEIGarage *TEI Garage Conversion*, nous lançons la conversion en cliquant sur « Convertir »." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-12.png" alt="Visual description of figure image" caption="Figure 12. Sur le site web TEIGarage *TEI Garage Conversion*, nous lançons la conversion en cliquant sur « Convertir »." %}
 
 Essayons d'abord avec la carte postale, puis avec le manuscrit. On peut ouvrir les fichiers *.html* obtenus dans n'importe quel navigateur, en double-cliquant dessus.
 
 Voici le résultat de la transformation pour notre carte postale :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-12.png" alt="Visual description of figure image" caption="Figure 12. Résultat de la conversion de notre encodage de la carte postale en XHTML, ouvert dans un navigateur." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-13.png" alt="Visual description of figure image" caption="Figure 13. Résultat de la conversion de notre encodage de la carte postale en XHTML, ouvert dans un navigateur." %}
 
 Et voici le résultat pour le manuscrit :
 
-{% include figure.html filename="fr-tr-introduction-a-tei-2-13.png" alt="Visual description of figure image" caption="Figure 13. Résultat de la conversion de notre encodage des Maîtres sonneurs en XHTML, ouvert dans un navigateur." %}
+{% include figure.html filename="fr-tr-introduction-a-tei-2-14.png" alt="Visual description of figure image" caption="Figure 14. Résultat de la conversion de notre encodage des Maîtres sonneurs en XHTML, ouvert dans un navigateur." %}
 
 Comme on peut le voir, TEIGarage a transformé notre encodage en un document lisible, avec une traduction visuelle des éléments TEI. Par exemple, les mots encodés avec `<add>` apparaissent entre crochets (⟨⟩), et les mots encodés avec `<unclear>` sont suivis d'un point d'interrogation [?].
 

@@ -42,7 +42,7 @@ Les solutions d’émulation et leurs alternatives étant susceptibles d’évol
 
 Les élèves ne sont plus systématiquement invité·es à mémoriser par cœur des tableaux d'événements historiques et leurs dates, comme cela pouvait être le cas aux États-Unis au milieu du XIXe siècle[^1]. Sans entrer dans les débats[^2] sur l’intérêt d’enseigner la chronologie en classe, cette leçon part du principe qu'il est utile &laquo;&nbsp;d'aider les élèves à développer de solides connaissances de base dans nos disciplines&nbsp;&raquo;[^3] et que les jeux peuvent constituer un outil intéressant pour y parvenir. 
 
-Inviter les élèves à créer un jeu — ou à modifier un jeu existant (un “mod”) — peut également leur permettre d'apprendre à manipuler et à transformer des objets numériques en objets physiques, lesquels sont ensuite réutilisables dans d'autres expériences pédagogiques. Ce tutoriel propose ainsi de créer un jeu, en version papier ou numérique, en s’appuyant sur la mécanique de construction chronologique popularisée par *Timeline*, le jeu de Frédéric Henry.
+Inviter les élèves à créer un jeu — ou à modifier un jeu existant (un &laquo;&nbsp;mod&nbsp;&raquo;) — peut également leur permettre d'apprendre à manipuler et à transformer des objets numériques en objets physiques, lesquels sont ensuite réutilisables dans d'autres expériences pédagogiques. Ce tutoriel propose ainsi de créer un jeu, en version papier ou numérique, en s’appuyant sur la mécanique de construction chronologique popularisée par *Timeline*, le jeu de Frédéric Henry.
 
 Tout comme les auteurs et autrices utilisent des traitements de texte pour concevoir des livres imprimés, les concepteurs et conceptrices de jeux disposent eux aussi d’outils spécialisés pour préparer leurs créations. Deux de ces outils numériques spécialisés sont présentés dans ce tutoriel : nanDECK d'Andrea Nini et Tabletop Simulator développé et édité par Berserk Games.
 
@@ -54,7 +54,7 @@ Cette leçon débute par une brève réflexion sur les jeux, envisagés comme un
 
 La leçon présente ensuite *Timeline*, un jeu éducatif sur le thème de l'histoire, ainsi que certaines de ses variantes. Les mécaniques de jeu n'étant pas protégées par le droit d'auteur, vous pouvez utiliser celles de *Timeline* pour créer votre propre jeu, que ce soit pour jouer ou pour explorer l'histoire. Après avoir posé ce cadre, deux outils numériques couramment utilisés par les personnes qui conçoivent des jeux, qu’elles soient amatrices ou professionnelles, sont présentés : nanDECK et Tabletop Simulator. Les différentes étapes permettant de créer un jeu de cartes inspiré de *Timeline* sont ensuite décrites : d'abord à l'aide du modèle de jeu fourni, consacré à l’histoire de l’île de La Réunion (France), puis à partir des éléments d’un prototype de six cartes que les lecteurs et lectrices peuvent télécharger et imprimer elles et eux-mêmes.
 
-## Jouer durant le “Siècle ludique”
+## Jouer durant le &laquo;&nbsp;Siècle ludique&nbsp;&raquo;
 
 En 2013, le concepteur de jeux Eric Zimmerman publie &laquo;&nbsp;Manifesto for a Ludic Century&nbsp;&raquo;[^5] (Manifeste pour un Siècle ludique). Il y défend l’idée que les jeux occupent une place de plus en plus importante dans notre culture et que cette évolution nous amène à développer de nouvelles compétences pour comprendre et créer des expériences ludiques. 
 
@@ -154,7 +154,7 @@ Chaque commande d'un script dans nanDECK se compose d’un mot-clé, d’un sign
 >
 >Paramètres :
 >
->* “nom de la police" : nom de la police de caractères (chaîne)
+>* &laquo;&nbsp;nom de la police" : nom de la police de caractères (chaîne)
 >* taille de la police : taille de la police de caractères, en points typographiques (1 point = 1/72 de pouce)
 > * style : style de la police et options de mise en forme (flag) utilisés ; les valeurs acceptées sont : 
 	* B : gras
@@ -244,7 +244,7 @@ La commande `LINK` permet de connecter nanDECK à des données externes, soit à
 Il est également possible de connecter nanDECK à un tableur Google Sheets en suivant les étapes supplémentaires décrites dans le manuel de nanDECK, dans la partie consacrée à la commande `LINK`[^16]. Ces étapes sont reproduites ci-dessous :
 
 
->Vous pouvez également connecter un document Google Sheets en utilisant l'identifiant (ID) du fichier à la place du paramètre "filename” (nom de fichier), mais vous devez d’abord le partager en suivant les étapes suivantes :
+>Vous pouvez également connecter un document Google Sheets en utilisant l'identifiant (ID) du fichier à la place du paramètre &laquo;&nbsp;filename&nbsp;&raquo; (nom de fichier), mais vous devez d’abord le partager en suivant les étapes suivantes :
 
 >* Ouvrez le fichier dans Google Drive, depuis un navigateur web
 >* Cliquez sur l'icône Partager (en haut à droite)
@@ -566,7 +566,7 @@ Vous pouvez désormais jouer à votre version de Timeline en ligne avec jusqu'à
 
 ## Conclusion
 
-Nous pouvons conclure cette leçon avec un autre principe tiré du &laquo;&nbsp;Manifesto for a Ludic Century” d'Eric Zimmerman :
+Nous pouvons conclure cette leçon avec un autre principe tiré du &laquo;&nbsp;Manifesto for a Ludic Century&nbsp;&raquo; d'Eric Zimmerman :
 
 
 >**La technologie numérique a donné une nouvelle pertinence aux jeux.**

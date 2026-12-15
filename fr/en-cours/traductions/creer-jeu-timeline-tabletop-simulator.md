@@ -101,7 +101,7 @@ Un modèle numérique (template) peut également être partagé au sein d’un g
 S'il est utilisé en classe, ce tutoriel peut être complété par les conseils d’un bibliothécaire pour trouver sur Internet des images historiques pertinentes[^13]. Cette occasion peut également être mise à profit pour apprendre aux élèves à reconnaître et à comprendre les mentions de droits d’auteur liées aux licences Creative Commons, afin de déterminer si les images trouvées peuvent être utilisées en dehors des &laquo;&nbsp;exceptions pédagogiques&nbsp;&raquo; prévues par le droit français.[^14]
 
 ## Comment créer votre propre version de *Timeline* à l'aide d'outils numériques ?
-Au moment de la publication de cet article, Microsoft met gratuitement à disposition les versions web de Word et d'Excel pour toute personne disposant d’une adresse e-mail et créant un compte sur sa plateforme. Il est possible de générer et d'imprimer des cartes à jouer grâce à la fonctionnalité de publipostage de Word, qui permet d'importer du texte et des images stockées localement à partir d'un fichier Excel dans des "étiquettes" (cartes) personnalisées dans Word. Des solutions libres et gratuites telles que LibreOffice et Apache OpenOffice proposent également des fonctionnalités de publipostage entre leur tableur et leur traitement de texte, permettant de générer des documents ou des étiquettes à partir de données structurées. Pour concevoir des cartes simples, cette solution, à la fois largement accessible et fonctionnelle, peut tout à fait répondre aux besoins.
+Au moment de la publication de cet article, Microsoft met gratuitement à disposition les versions web de Word et d'Excel pour toute personne disposant d’une adresse e-mail et créant un compte sur sa plateforme. Il est possible de générer et d'imprimer des cartes à jouer grâce à la fonctionnalité de publipostage de Word, qui permet d'importer du texte et des images stockées localement à partir d'un fichier Excel dans des &laquo;&nbsp;étiquettes&nbsp;&raquo; (cartes) personnalisées dans Word. Des solutions libres et gratuites telles que LibreOffice et Apache OpenOffice proposent également des fonctionnalités de publipostage entre leur tableur et leur traitement de texte, permettant de générer des documents ou des étiquettes à partir de données structurées. Pour concevoir des cartes simples, cette solution, à la fois largement accessible et fonctionnelle, peut tout à fait répondre aux besoins.
 
 Cela étant, la création de prototypes de cartes peut également se faire avec nanDECK, un outil couramment utilisé par les personnes qui créent des jeux, qu’elles soient amatrices ou professionnelles — c’est le cas notamment d’[Elizabeth Hargrave](https://fr.wikipedia.org/wiki/Elizabeth_Hargrave), autrice de jeux de société[^15].
 
@@ -171,7 +171,7 @@ FONT = Arial, 32, B, #0000FF
 
 Il définit les paramètres suivants : police Arial, taille 32, style gras, et texte en couleur bleue (au format hexadécimal).
 
-La commande `FONT` fait partie des rares instructions de nanDECK qui s’appliquent à l’ensemble des cartes du jeu. Pour la plupart des autres commandes de nanDECK, le premier paramètre sert à indiquer la plage de cartes à laquelle la commande s’applique. Par exemple, le premier paramètre de `FONT RANGE` est "`range`" (*plage*). Pour utiliser la police Arial, en bleu et en gras pour les 20 premières cartes, il faudrait utiliser le code suivant :
+La commande `FONT` fait partie des rares instructions de nanDECK qui s’appliquent à l’ensemble des cartes du jeu. Pour la plupart des autres commandes de nanDECK, le premier paramètre sert à indiquer la plage de cartes à laquelle la commande s’applique. Par exemple, le premier paramètre de `FONT RANGE` est `range` (*plage*). Pour utiliser la police Arial, en bleu et en gras pour les 20 premières cartes, il faudrait utiliser le code suivant :
 
 ```
 FONTRANGE = 1-20, Arial, 32, B, #0000FF
@@ -263,7 +263,7 @@ Il est également possible de connecter nanDECK à un tableur Google Sheets en s
 >Mais vous devez également activer la publication sur le Web en suivant ces étapes :
 >* Ouvrez la feuille de calcul dans un navigateur
 >* Dans le menu, sélectionnez Fichier → Partager → Publier sur le Web
->* Cliquez sur le bouton "Publier”
+>* Cliquez sur le bouton &laquo;&nbsp;Publier&nbsp;&raquo;
 
 
 À noter : nanDECK part du principe que la première ligne du fichier lié contient les noms des champs à importer.
@@ -578,7 +578,7 @@ Zimmerman n'est pas le seul à le penser. Les jeux de société ont déjà été
 
 Cette leçon a pour but d’aider les étudiants et étudiantes en histoire ainsi que les personnes qui débutent dans la conception de jeux à créer leurs propres variantes du jeu *Timeline*, en choisissant peut-être un thème ou un aspect spécifique de l'histoire, puis à partager leur travail avec d'autres personnes. Ces jeux de cartes peuvent être combinés pour mêler, par exemple, l'histoire locale et l'histoire internationale. Grâce à ce processus, les joueurs et joueuses découvriront des moments de simultanéité et de chevauchements entre différents événements historiques, à la fois surprenants et fascinants (saviez-vous que l'université d'Oxford est plus ancienne que l'empire aztèque ?)
 
-Cette expérience pourra encourager la création de variantes de jeux existants. Il serait ainsi possible de créer et d’ajouter ses propres cartes à des jeux comme "Trivial Pursuit", "Magic : The Gathering" ou même "Uno". Ce processus pourrait également mener à la création de jeux entièrement nouveaux.
+Cette expérience pourra encourager la création de variantes de jeux existants. Il serait ainsi possible de créer et d’ajouter ses propres cartes à des jeux comme &laquo;&nbspTrivial Pursuit&nbsp;&raquo;, &laquo;&nbspMagic : The Gathering&nbsp;&raquo; ou même &laquo;&nbspUno&nbsp;&raquo;. Ce processus pourrait également mener à la création de jeux entièrement nouveaux.
 
 ## Notes de fin
 

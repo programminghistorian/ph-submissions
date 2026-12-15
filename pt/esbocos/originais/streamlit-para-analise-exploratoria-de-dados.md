@@ -629,7 +629,7 @@ Diferentemente de um fluxo de *ETL* mais próximo dos contextos profissionais, n
 
 Aqui, temos duas funções mais simples: `format_brl()`, que formata valores numéricos segundo o padrão monetário brasileiro, utilizando duas casas decimais e os separadores adequados para milhares e decimais; e `filter_by_subject()`, uma função genérica para filtrar um `DataFrame` com base em um valor específico de determinada coluna, retornando apenas os registros correspondentes ao nome informado.
 
-A função `create_df()`, por sua vez, realiza a integração dos dados cadastrais dos deputados (obtidos por meio de `get_deputies()`) com seus respectivos registros de despesas. Para isso, carrega os arquivos JSON, transforma os registros de despesas em um `DataFrame` do Pandas, incorpora o identificador de cada deputado a cada registro e realiza uma junção entre as duas bases a partir da coluna `id`. O resultado é uma estrutura do tipo [*long*](https://en.wikipedia.org/wiki/Wide_and_narrow_data).
+A função `create_df()`, por sua vez, realiza a integração dos dados cadastrais dos deputados (obtidos por meio de `get_deputies()`) com seus respectivos registros de despesas. Para isso, carrega os arquivos JSON, transforma os registros de despesas em um `DataFrame` do Pandas, incorpora o identificador de cada deputado a cada registro e realiza uma junção entre as duas bases a partir da coluna `id`.
 
 `table_of_counts_and_percentages()` produz uma tabela de frequências absolutas e relativas para uma coluna específica de um `DataFrame`. Para isso, contabiliza as ocorrências de cada valor distinto e, em seguida, calcula sua proporção percentual em relação ao total de registros. Por fim, formata as frequências com separadores de milhar e os percentuais com duas casas decimais.
 

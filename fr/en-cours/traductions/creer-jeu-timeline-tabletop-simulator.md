@@ -587,8 +587,8 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 [^3]: James M. Lang, _Small Teaching: Everyday Lessons from the Science of Learning_. Première édition (San Francisco : Jossey-Bass, 2016).
 [^4]: Eric Zimmerman, The Rules We Break: Lessons in Play, Thinking, and Design. (New York : Princeton Architectural Press, 2022).
 [^5]: Eric Zimmerman, &laquo;&nbsp;Manifesto for a Ludic Century&nbsp;&raquo;, dans _The Gameful World: Approaches, Issues, Applications_, sous la direction de Steffen P. Walz et Sebastian Deterding (Cambridge, Massachussets : The MIT Press, 2015, 19–22.
-[^6]: Jeremiah McCall, &laquo;&nbsp;Teaching History With Digital Historical Games: An Introduction to the Field and Best Practices&nbsp;&raquo;. _Simulation & Gaming_ 47, n°4 (2016): 517–542. https://doi.org/10.1177/1046878116646693.
-[^7]: Kirilloff, G. “Interactive Fiction in the Humanities Classroom: How to Create Interactive Text Games Using Twine”, Programming Historian 10, 2021. https://doi.org/10.46430/phen0095, 2021.
+[^6]: Jeremiah McCall, &laquo;&nbsp;Teaching History With Digital Historical Games: An Introduction to the Field and Best Practices&nbsp;&raquo;. _Simulation & Gaming_ 47, n°4 (2016): 517–542, https://doi.org/10.1177/1046878116646693.
+[^7]: Gabi Kirilloff,  &laquo;&nbsp;Interactive Fiction in the Humanities Classroom: How to Create Interactive Text Games Using Twine&nbsp;&raquo;, _Programming Historian_ 10 (2021), https://doi.org/10.46430/phen0095, 2021.
 [^8]: “Timeline.” BoardGameGeek. Accessed February 21, 2024. https://boardgamegeek.com/boardgame/128664/timeline.
 [^9]: Leonhardt, D. (2023, August 6). “A new Times quiz”. The New York Times. https://www.nytimes.com/2023/08/06/briefing/a-new-times-quiz.html
 [^10]: Cass. 1re civ., 29 nov. 2005, n° 04-12.721, Légifrance

@@ -598,8 +598,8 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 [^14]: Code de la propriété intellectuelle, article L. 122-5, Légifrance.
 [^15]: _Ludology_, épisode 203, &laquo;&nbsp;Winging It&nbsp;&raquo, consulté le 8 octobre 2022, podcast audio, https://ludology.libsyn.com/ludology-episode-203-winging-it. 
 [^16]: Andrea &laquo;&nbsp;Nand&nbsp;&raquo Nini, manuel du logiciel NanDECK, version 1.28.3, 7 août 2025, https://www.nandeck.com/download/204/.
-[^17]: Charlie Hall, “Tabletop gaming in 2021 will be defined by these last 12 months of chaos”, 8 Jan. 2021, Polygon. https://www.polygon.com/2021/1/8/22178462/board-games-rpgs-2021-magic-dungeons-dragons-pandemic-black-lives-matter. Accessed 25 Jan. 2024.
-[^18]: Boyle, B. “How Board Gamers Embraced Tabletop Sims During Lockdown”, 29 May 2020, Vice. https://www.vice.com/en/article/pkybxv/board-games-tabletop-simulator-tabletopia-quarantine. Accessed 25 Jan. 2024.
+[^17]: Charlie Hall, &laquo;&nbsp;Tabletop gaming in 2021 will be defined by these last 12 months of chaos&nbsp;&raquo, _Polygon_, 8 janvier 2021, https://www.polygon.com/2021/1/8/22178462/board-games-rpgs-2021-magic-dungeons-dragons-pandemic-black-lives-matter.
+[^18]: Brian Boyle, &laquo;&nbsp;How Board Gamers Embraced Tabletop Sims During Lockdown&nbsp;&raquo, _Vice_, 29 mai 2020, https://www.vice.com/en/article/pkybxv/board-games-tabletop-simulator-tabletopia-quarantine.
 [^19]: Berzerk Games. “Developer & Publisher Information.” Tabletop_Simulator, 2023, https://tabletopsimulator.com/contact/publishers.
 [^20]: Sayers, Jentery. Paper Computers. 2018, https://jntry.work/archive/syllabi/508v4/.
 

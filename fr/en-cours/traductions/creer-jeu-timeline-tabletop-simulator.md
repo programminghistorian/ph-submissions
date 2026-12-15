@@ -584,24 +584,24 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 
 [^1]: Daniel Rosenberg, &laquo;&nbsp;Mark Twain Memory-Builder&nbsp;&raquo; _Time OnLine_, 2013, https://timeonline.uoregon.edu/twain/pleasures.php.
 [^2]: Alan Hodkinson et Christine Smith, &laquo;&nbsp;Chronology and the New National Curriculum for History: Is It Time to Refocus the Debate?&nbsp;&raquo; _Education 3-13_, vol. 46, n° 6 (2018):  700–711. Taylor and Francis+NEJM, https://doi.org/10.1080/03004279.2018.1483804.
-[^3]: James M. Lang, _Small Teaching: Everyday Lessons from the Science of Learning_. Première édition (San Francisco : Jossey-Bass, 2016).
-[^4]: Eric Zimmerman, The Rules We Break: Lessons in Play, Thinking, and Design. (New York : Princeton Architectural Press, 2022).
+[^3]: James M. Lang, _Small Teaching: Everyday Lessons from the Science of Learning_ (San Francisco : Jossey-Bass, 2016).
+[^4]: Eric Zimmerman, _The Rules We Break: Lessons in Play, Thinking, and Design_ (New York : Princeton Architectural Press, 2022).
 [^5]: Eric Zimmerman, &laquo;&nbsp;Manifesto for a Ludic Century&nbsp;&raquo;, dans _The Gameful World: Approaches, Issues, Applications_, sous la direction de Steffen P. Walz et Sebastian Deterding (Cambridge, Massachussets : The MIT Press, 2015, 19–22.
 [^6]: Jeremiah McCall, &laquo;&nbsp;Teaching History With Digital Historical Games: An Introduction to the Field and Best Practices&nbsp;&raquo;. _Simulation & Gaming_ 47, n°4 (2016): 517–542, https://doi.org/10.1177/1046878116646693.
 [^7]: Gabi Kirilloff,  &laquo;&nbsp;Interactive Fiction in the Humanities Classroom: How to Create Interactive Text Games Using Twine&nbsp;&raquo;, _Programming Historian_ 10 (2021), https://doi.org/10.46430/phen0095, 2021.
-[^8]: &laquo;&nbsp;Timeline&nbsp;&raquo; BoardGameGeek, consulté le 21 février 2024, https://boardgamegeek.com/boardgame/128664/timeline.
-[^9]: David Leonhardt, &laquo;&nbsp;A New Times Quiz&nbsp;&raquo, _The New York Times_, 6 août 2023, https://www.nytimes.com/2023/08/06/briefing/a-new-times-quiz.html
+[^8]: &laquo;&nbsp;Timeline&nbsp;&raquo;, BoardGameGeek, consulté le 21 février 2024, https://boardgamegeek.com/boardgame/128664/timeline.
+[^9]: David Leonhardt, &laquo;&nbsp;A New Times Quiz&nbsp;&raquo;, _The New York Times_, 6 août 2023, https://www.nytimes.com/2023/08/06/briefing/a-new-times-quiz.html
 [^10]: Cass. 1re civ., 29 novembre 2005, n° 04-12.721, Légifrance.
-[^11]: Richard Malena-Webber, &laquo;&nbsp;Timeline & Stag Hunt&nbsp;&raquo, épisode 8, 2017, vidéo YouTube, https://www.youtube.com/watch?v=dZbkxMuBR_I.
-[^12]: Zygomatic, &laquo;&nbsp;Games—Dobble&nbsp;&raquo, consulté le 26 janvier 2024, https://www.dobblegame.com/en/games/.
-[^13]: R. A. Jones, &laquo;&nbsp;LibGuides: Free Images from Libraries, Museums, and Archives&nbsp;&raquo, consulté le 26 janvier 2024, https://libguides.lib.msu.edu/c.php?g=138076&p=7641602.
+[^11]: Richard Malena-Webber, &laquo;&nbsp;Timeline & Stag Hunt&nbsp;&raquo;, épisode 8, 2017, vidéo YouTube, https://www.youtube.com/watch?v=dZbkxMuBR_I.
+[^12]: Zygomatic, &laquo;&nbsp;Games—Dobble&nbsp;&raquo;, consulté le 26 janvier 2024, https://www.dobblegame.com/en/games/.
+[^13]: R. A. Jones, &laquo;&nbsp;LibGuides: Free Images from Libraries, Museums, and Archives&nbsp;&raquo;, consulté le 26 janvier 2024, https://libguides.lib.msu.edu/c.php?g=138076&p=7641602.
 [^14]: Code de la propriété intellectuelle, article L. 122-5, Légifrance.
-[^15]: _Ludology_, épisode 203, &laquo;&nbsp;Winging It&nbsp;&raquo, consulté le 8 octobre 2022, podcast audio, https://ludology.libsyn.com/ludology-episode-203-winging-it. 
-[^16]: Andrea &laquo;&nbsp;Nand&nbsp;&raquo Nini, manuel du logiciel NanDECK, version 1.28.3, 7 août 2025, https://www.nandeck.com/download/204/.
-[^17]: Charlie Hall, &laquo;&nbsp;Tabletop gaming in 2021 will be defined by these last 12 months of chaos&nbsp;&raquo, _Polygon_, 8 janvier 2021, https://www.polygon.com/2021/1/8/22178462/board-games-rpgs-2021-magic-dungeons-dragons-pandemic-black-lives-matter.
-[^18]: Brian Boyle, &laquo;&nbsp;How Board Gamers Embraced Tabletop Sims During Lockdown&nbsp;&raquo, _Vice_, 29 mai 2020, https://www.vice.com/en/article/pkybxv/board-games-tabletop-simulator-tabletopia-quarantine.
-[^19]: Berserk Games, &laquo;&nbsp;Developer & Publisher Information&nbsp;&raquo, Tabletop Simulator, 2023, https://tabletopsimulator.com/contact/publishers.
-[^20]: Jentery Sayers, &laquo;&nbsp;Paper Computers&nbsp;&raquo, programme de séminaire, 2018, https://jntry.work/archive/syllabi/508v4/.
+[^15]: _Ludology_, épisode 203, &laquo;&nbsp;Winging It&nbsp;&raquo;, consulté le 8 octobre 2022, podcast audio, https://ludology.libsyn.com/ludology-episode-203-winging-it. 
+[^16]: Andrea &laquo;&nbsp;Nand&nbsp;&raquo; Nini, manuel du logiciel NanDECK, version 1.28.3, 7 août 2025, https://www.nandeck.com/download/204/.
+[^17]: Charlie Hall, &laquo;&nbsp;Tabletop gaming in 2021 will be defined by these last 12 months of chaos&nbsp;&raquo;, _Polygon_, 8 janvier 2021, https://www.polygon.com/2021/1/8/22178462/board-games-rpgs-2021-magic-dungeons-dragons-pandemic-black-lives-matter.
+[^18]: Brian Boyle, &laquo;&nbsp;How Board Gamers Embraced Tabletop Sims During Lockdown&nbsp;&raquo;, _Vice_, 29 mai 2020, https://www.vice.com/en/article/pkybxv/board-games-tabletop-simulator-tabletopia-quarantine.
+[^19]: Berserk Games, &laquo;&nbsp;Developer & Publisher Information&nbsp;&raquo;, Tabletop Simulator, 2023, https://tabletopsimulator.com/contact/publishers.
+[^20]: Jentery Sayers, &laquo;&nbsp;Paper Computers&nbsp;&raquo;, programme de séminaire, 2018, https://jntry.work/archive/syllabi/508v4/.
 
 
 

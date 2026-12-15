@@ -53,13 +53,17 @@ Para compreender o funcionamento do Streamlit e explorar parte de suas possibili
 
 ## Como reproduzir a lição
 
-A versão do Python utilizada no desenvolvimento da aplicação foi a [Python 3.14.4](https://www.python.org/downloads/release/python-3144/), enquanto a versão mínima testada foi a [Python 3.11.9](https://www.python.org/downloads/release/python-3119/). Para verificar a compatibilidade dos procedimentos apresentados com a versão do Python instalada em seu ambiente local, avance até a sexta etapa e execute o seguinte comando:
+A aplicação foi desenvolvida utilizando a versão [Python 3.14.4](https://www.python.org/downloads/release/python-3144/), tendo como versão mínima testada a [Python 3.11.9](https://www.python.org/downloads/release/python-3119/). Em ambos os casos, foi utilizada a versão `1.56.0` do Streamlit.
+
+Para verificar a compatibilidade dos procedimentos apresentados com a versão do Python instalada em seu ambiente local, avance até a sexta etapa e execute o seguinte comando:
 
 ```bash
-py -python.versao -m pip install --dry-run -r requirements.txt
+py -VERSÃO -m pip install --dry-run -r requirements.txt # Windows
+
+pythonVERSÃO -m pip install --dry-run -r requirements.txt # Linux/macOS
 ```
 
-Lembre-se de substituir `python.versao` por uma versão válida do Python (por exemplo, `3.11`) e de adaptar o comando ao terminal utilizado.
+Lembre-se de substituir `VERSÃO` por uma versão válida do Python — como `py -3.11` (Windows) e `python3.11` (Linux/macOS) — e de adaptar o comando ao terminal utilizado.
 
 1) Baixe o arquivo [`licao.zip`](https://github.com/programminghistorian/ph-submissions/raw/gh-pages/assets/streamlit-para-analise-exploratoria-de-dados/licao.zip).
 
@@ -110,7 +114,7 @@ cd ~/Documents/licao
 ```bash
 python -m venv .venv # Windows
 
-python3 -m venv .venv # Linux/MacOS
+python3 -m venv .venv # Linux/macOS
 ```
 
 6) Ative o ambiente
@@ -118,7 +122,7 @@ python3 -m venv .venv # Linux/MacOS
 ```bash
 .\.venv\Scripts\Activate.ps1 # Windows (PowerShell)
 
-source .venv/bin/activate # Linux/MacOS
+source .venv/bin/activate # Linux/macOS
 ```
 
 Verifique se o indicador `(.venv)` aparece no início ou no final da linha do terminal, como no exemplo `(.venv) PS C:\Users\SeuUsuario\Documents\licao>` (PowerShell). Caso contrário, repita a quinta etapa ou verifique se alguma etapa anterior foi ignorada.
@@ -130,7 +134,7 @@ Verifique se o indicador `(.venv)` aparece no início ou no final da linha do te
 ```bash
 pip install -r .\requirements.txt # Windows (PowerShell)
 
-pip install -r requirements.txt # Linux
+pip install -r requirements.txt # Linux/macOS
 ```
 
 8) Execute a aplicação:
@@ -138,7 +142,7 @@ pip install -r requirements.txt # Linux
 ```bash
 streamlit run .\app.py # Windows (PowerShell)
 
-streamlit run app.py # Linux/MacOS
+streamlit run app.py # Linux/macOS
 ```
 
 Assim, o Streamlit iniciará um servidor local — geralmente disponível na porta [8501](http://localhost:8501) —, e a aplicação estará pronta para uso no navegador. Para interrompê-la, retorne ao terminal em que foi executado o comando da oitava etapa e pressione `Ctrl + C`.
@@ -215,9 +219,15 @@ def get_deputies(
     ids_legis: list[str | int] | None = None
 ) -> list[dict[str, Any]] | str:
     """
-    Retrieves deputies from one or more legislative terms, if specified.
+    *Retrieves deputies from one or more legislative terms, if specified.
     Otherwise, retrieves only those currently in office at the time the
-    request is made.
+    request is made.*
+
+    ---
+
+    :red[*Returns an error message if an HTTP error, invalid URL, connection failure, timeout, or invalid JSON response occurs.*]
+    
+    :blue[***See details at: `etl/extract.py`.***]
     """
 
     api = format_api(raw_api=api)
@@ -294,7 +304,13 @@ def get_deputies_expenses(
     ids_legis: list[str | int] | None = None
 ) -> dict[str, list[dict[str, Any]]] | str:
     """
-    Retrieves deputies' expenses for the specified years or legislative terms.
+    *Retrieves deputies' expenses for the specified years or legislative terms.*
+
+    ---
+
+    :red[*Returns an error message if an HTTP error, invalid URL, connection failure, timeout, or invalid JSON response occurs. If a deputy has no recorded expenses, an empty list is returned for that deputy, and the data collection process continues normally.*]
+    
+    :blue[***See details at: `etl/extract.py`.***]
     """
 
     if not ids:
@@ -367,9 +383,6 @@ def get_deputies_expenses(
             if not isinstance(data_json.get("dados"), list):
                 return 'JSON missing a valid list in the "dados" key!'
             
-            if not data_json["dados"]:
-                return 'The JSON response contains no data.'
-
             total_expenses.extend(data_json["dados"])
 
             if not any(link["rel"] == "next" for link in data_json["links"]):
@@ -392,13 +405,74 @@ Inicialmente, utilizamos `format_api()` para normalizar a URL fornecida, removen
 
 Com os parâmetros da requisição estabelecidos, são realizadas consultas sucessivas ao *endpoint* `/deputados`, incrementando-se o número da página a cada solicitação. As respostas são, então, convertidas de JSON para estruturas de dados do Python — desde que nenhum erro ocorra, é claro. Para isso, a função verifica se a resposta contém a chave `dados`, se seu conteúdo corresponde a uma lista válida e se existem registros disponíveis antes de dar continuidade ao processo.
 
-Em seguida, verificamos se existe um *link* para a próxima página (`next`), a fim de determinar se a extração deve continuar. Enquanto houver páginas adicionais, a execução aguarda um intervalo aleatório de um a três segundos (`time.sleep(randint(1, 3))`) antes de realizar a próxima requisição, reduzindo a frequência de acesso à API. Caso ocorra algum problema durante a comunicação — como erros *HTTP*, URLs inválidas, falhas de conexão, tempo limite excedido ou respostas JSON inválidas —, a função interrompe a execução e retorna uma mensagem descrevendo o erro identificado. Ao final, caso o processo seja concluído sem problemas, obtemos uma lista contendo os dados de todos os deputados consultados.
+Em seguida, verificamos se existe um *link* para a próxima página (`next`), a fim de determinar se a extração deve continuar. Enquanto houver páginas adicionais, a execução aguarda um intervalo aleatório de um a três segundos (`time.sleep(randint(1, 3))`) antes de realizar a próxima requisição, reduzindo a frequência de acesso à API. Caso ocorra algum problema durante a comunicação — como erros *HTTP*, URLs inválidas, falhas de conexão, tempo limite excedido ou respostas JSON inválidas —, a função interrompe a execução e retorna uma mensagem descrevendo o erro identificado. Ao final, caso o processo seja concluído sem problemas, obtemos uma lista contendo os dados de todos os deputados consultados:
+
+```json
+// Deputados em data/example/example_deputies.json
+[
+    {
+        "id": 204554,
+        "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/204554",
+        "nome": "Abílio Santana",
+        "siglaPartido": "PHS",
+        "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/36833",
+        "siglaUf": "BA",
+        "idLegislatura": 56,
+        "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/204554.jpg",
+        "email": null
+    },
+    // ...
+    {
+        "id": 160592,
+        "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/160592",
+        "nome": "Zeca Dirceu",
+        "siglaPartido": "PT",
+        "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/36844",
+        "siglaUf": "PR",
+        "idLegislatura": 56,
+        "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/160592.jpg",
+        "email": null
+    }
+]
+```
 
 A função `get_deputies_expenses()` segue o mesmo raciocínio geral, mas depende de dois conjuntos de parâmetros: (1) uma lista específica de deputados e (2) pelo menos um critério de filtragem temporal, representado por uma lista de anos ou legislaturas. Ou seja, a função exige que a lista de deputados não esteja vazia e que pelo menos um dos parâmetros de filtragem temporal — ano ou legislatura — seja informado.
 
 Antes de iniciar as consultas, os identificadores dos deputados são convertidos em *strings* e eventuais duplicatas são removidas, preservando-se a ordem original dos elementos. Em seguida, os identificadores (`ids`) são percorridos individualmente, construindo-se uma URL específica para cada deputado por meio do *endpoint* `/deputados/{id}/despesas`. As requisições seguem os mesmos parâmetros de paginação utilizados na função anterior, com um limite de 100 registros por página e a aplicação dos filtros de ano e legislatura, quando informados.
 
-Por fim, as despesas de cada deputado são armazenadas em um dicionário, utilizando o identificador do parlamentar como chave e a respectiva lista de despesas como valor. Dessa maneira, a função retorna um dicionário que reúne as despesas de todos os deputados consultados, organizadas individualmente por identificador.
+Por fim, as despesas de cada deputado são armazenadas em um dicionário, utilizando o identificador do parlamentar como chave e a respectiva lista de despesas como valor. Dessa maneira, a função retorna um dicionário que reúne as despesas de todos os deputados consultados, organizadas individualmente por identificador:
+
+```json
+// Deputados e suas despesas em data/example/example_deputies_expenses.json
+
+{
+    "204554": [],
+    "204521": [],
+    "204379": [
+        {
+            "ano": 2023,
+            "mes": 2,
+            "tipoDespesa": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.",
+            "codDocumento": "7504655",
+            "tipoDocumento": "Nota Fiscal",
+            "codTipoDocumento": 0,
+            "dataDocumento": "2023-03-02T00:00:00",
+            "numDocumento": "3",
+            "valorDocumento": 5000.0,
+            "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3308/2023/7504655.pdf",
+            "nomeFornecedor": "FABULO RAMOM NUNES",
+            "cnpjCpfFornecedor": "48462310000154",
+            "valorLiquido": -5000.0,
+            "valorGlosa": 0.0,
+            "numRessarcimento": "",
+            "codLote": 1912021,
+            "parcela": 0
+        },
+        // ...
+    ],
+    /// ...
+}
+```
 
 ### *Transform*
 
@@ -468,7 +542,10 @@ def filter_by_subject(
     data: pd.DataFrame,
     subject_name: str,
     subject_column: str = "nome"
-) -> pd.DataFrame:
+) -> pd.DataFrame | str:
+
+    if subject_column not in data.columns:
+        return f"Column '{subject_column}' not found in DataFrame."
 
     return data.loc[data[subject_column] == subject_name].copy()
 
@@ -646,6 +723,8 @@ A principal vantagem de utilizar essas funções é padronizar as operações de
 Para mais informações sobre os componentes disponibilizados pelo Streamlit, vale recorrer à [documentação oficial](https://docs.streamlit.io/). Além disso, os tutoriais oferecidos pela equipe do próprio *framework* ajudam a compreender a sintaxe e dinâmica de componentes básicos. Mas, de modo geral, há três formas principais de uso: `st.funcao(argumento)`, `with st.funcao(argumento)` e `if st.funcao(argumento)`. Por exemplo:
 
 ```python
+import streamlit as st # Forma convencional de importar a biblioteca
+
 # with st.funcao(argumento)
 with st.expander("Visualizar deputados", expanded=True, width="stretch"): # <-- Painel expansível
 
@@ -671,7 +750,7 @@ input_multiselect = st.multiselect(
 )
 
                    # Retorna uma string com o conteúdo inserido
-intput_text_area = st.text_area("Digite um texto")
+input_text_area = st.text_area("Digite um texto")
 
 st.write(
     f"""
@@ -679,7 +758,7 @@ Checkbox: {input_checkbox}
 
 Multiselection: {input_multiselect}
 
-Text Area: {intput_text_area}"""
+Text Area: {input_text_area}"""
 )
 ```
 
@@ -702,6 +781,7 @@ dep_selected_legis = st.multiselect( # <- Widget de seleção múltipla
     options=list(range(53, 58)),
     width="stretch",
     key="dep_selected_legis",
+    format_func=format_legislatures,
     disabled= not st.session_state["dep_legis_enabling"]
 )
 
@@ -726,7 +806,7 @@ st.set_page_config( # <- Função que configura aspectos gerais da página
 )
 
 # Sidebar
-with st.sidebar(): # <- Todos os elementos indentados nesta seção estarão incluídos na sidebar
+with st.sidebar: # <- Todos os elementos indentados nesta seção estarão incluídos na sidebar
 
     ## Seção de extração
 
@@ -789,7 +869,7 @@ st.write(teste)
 
 Nesse exemplo, temos uma variável cuja existência está condicionada à interação com o botão. `teste` só é criada quando ele é acionado e, consequentemente, deixa de existir nas execuções seguintes, provocadas, por exemplo, pela interação com `st.selectbox` — como vimos, a aplicação é reexecutada integralmente a cada interação.
 
-Poderíamos resolver esse problema inicializando a variável em um bloco `else`? Parcialmente. Evitaríamos que ela deixasse de estar definida, mas ainda perderíamos o valor anteriormente atribuído a ela (`"Texto de exemplo"`). Para contornar esse comportamento e preservar informações entre diferentes execuções da aplicação, o Streamlit disponibiliza um recurso próprio: as variáveis de sessão, acessadas por meio de `st.session_state`:
+Poderíamos resolver esse problema inicializando a variável em um bloco `else`? Parcialmente. Evitaríamos que ela deixasse de estar definida, mas ainda perderíamos o valor anteriormente atribuído a ela (`"Texto de exemplo"`). Para contornar esse comportamento e preservar informações entre diferentes execuções da aplicação, o Streamlit disponibiliza as variáveis de sessão, acessadas por meio de `st.session_state`:
 
 ```python
 import streamlit as st
@@ -845,6 +925,7 @@ defaults = {
     "confirm_deps_extraction": None,
     "confirm_deps_exp_extraction": None,
     "confirm_transformation": None,
+    "confirm_data_deletion": None,
 }
 
 for key, value in defaults.items():
@@ -877,11 +958,20 @@ A resposta para todas as perguntas é: depende. Quanto à primeira, os dois *wid
 
 #...
 
+def format_legislatures(x: int) -> str:
+    start_year = 2007 + (x - 53) * 4
+    end_year = start_year + 4
+
+    return f"{x}ª ({start_year} – {end_year})"
+
+#...
+
 dep_selected_legis = st.multiselect(
     "Select one or more Legislatures",
     options=list(range(53, 58)),
     width="stretch",
     key="dep_selected_legis", # <- O argumento key, presente na maioria dos widgets, inicializa a variável de sessão automaticamente; então, nós também criamos a variável st.session_state["dep_selected_legis"] nesse trecho
+    format_func=format_legislatures,
     disabled= not st.session_state["dep_legis_enabling"]
 )
 
@@ -918,7 +1008,7 @@ if st.session_state["dep_convert_legis_to_period"]:
             )
 ```
 
-O que acontece nesse bloco de código é o seguinte: disponibilizamos um campo de seleção múltipla (`st.multiselect`), permitindo que o usuário escolha uma ou mais legislaturas entre os valores de 53 a 57. Essa delimitação considera que os registros de despesas dos deputados começam em 2008, abrangendo, no máximo, a 53ª legislatura brasileira (2007–2011).
+O trecho disponibiliza um campo de seleção múltipla (`st.multiselect`), por meio do qual o usuário pode selecionar uma ou mais legislaturas, compreendidas entre a 53ª e a 57ª. Para facilitar a identificação dos períodos, os valores são apresentados acompanhados dos respectivos anos de vigência na interface, conforme a formatação definida pela função `format_legislatures()`. Essa delimitação temporal justifica-se pelo fato de que os registros de despesas dos deputados estão disponíveis a partir de 2008, o que restringe o recorte de análise, retrospectivamente, à 53ª Legislatura (2007–2011).
 
 Em seguida, a seleção é armazenada em duas variáveis com o mesmo nome, uma local e outra de sessão, cada qual com uma finalidade distinta: a primeira é utilizada em operações que não devem depender diretamente do gerenciamento de estado do *framework*, enquanto a segunda funciona como mecanismo de inicialização da primeira (ver `extract_section.py`, linhas 45–106). Essa abordagem permite contornar algumas das particularidades do modelo de reexecução do Streamlit, especialmente no que diz respeito à persistência e à inicialização de variáveis entre diferentes interações do usuário.
 
@@ -1015,86 +1105,104 @@ if st.session_state["select_deputies_enabling"] and names:
 
             deputy_df = filter_by_subject(df, name)
 
-            with cols[j]:
+            if not isinstance(deputy_df, pd.DataFrame):
+                st.warning(deputy_df)
+            
+            elif deputy_df.empty:
 
-                with st.container(
-                    border=True,
-                    vertical_alignment="top",
-                    height=350,
-                    gap="small"
-                ):
+                st.warning(
+                    f"No matching record was found for deputy {name} in the local database. Please verify the data integrity."
+                )
 
-                    political_party, image_link, uri = (
-                        deputy_df["siglaPartido"].iloc[0],
-                        deputy_df["urlFoto"].iloc[0],
-                        deputy_df["uri"].iloc[0]
-                    )
+            elif deputy_df[
+                ["siglaPartido", "urlFoto", "uri"]
+            ].isna().all().any():
 
-                    with st.container(horizontal_alignment="center"):
+                st.warning(
+                    f"An error occurred while retrieving information for deputy {name}. Please check the data integrity."
+                )
 
-                        st.image(
-                            image=image_link,
-                            caption=f"[{name} ({political_party})]({uri})",
-                            link=image_link,
-                            width=180
+            else:
+
+                with cols[j]:
+
+                    with st.container(
+                        border=True,
+                        vertical_alignment="top",
+                        height=350,
+                        gap="small"
+                    ):
+
+                        political_party, image_link, uri = (
+                            deputy_df["siglaPartido"].iloc[0],
+                            deputy_df["urlFoto"].iloc[0],
+                            deputy_df["uri"].iloc[0]
                         )
 
-                    if (
-                        deputy_df.empty
-                        or
-                        deputy_df[list(EXPENSES_COLUMNS.keys())].isna().all().any()
-                    ):
-                        st.info("No expense data")
-                        continue
+                        with st.container(horizontal_alignment="center"):
 
-                    with st.expander(
-                        label="Financial overview",
-                        expanded=st.session_state["expand_charts"],
-                        width="stretch"
-                    ):
+                            st.image(
+                                image=image_link,
+                                caption=f"[{name} ({political_party})]({uri})",
+                                link=image_link,
+                                width=180
+                            )
 
-                        metrics = calculate_total_expenses(data=deputy_df)
-                        
-                        for column, values in metrics.items():
+                        if (
+                            deputy_df[list(EXPENSES_COLUMNS.keys())].isna().all().any()
+                        ):
+                            st.info("No expense data!")
+                            continue
 
-                            with st.container(border=True, gap="xsmall"):
+                        with st.expander(
+                            label="Financial overview",
+                            expanded=st.session_state["expand_charts"],
+                            width="stretch"
+                        ):
 
-                                with st.container(
-                                    border=False,
-                                    horizontal=True,
-                                    gap="xxsmall"
-                                ):
-                                
-                                    st.write(f":blue[**{column}**]")
+                            metrics = calculate_total_expenses(data=deputy_df)
+                            
+                            for column, values in metrics.items():
 
-                                    st.text(
-                                        body="",
-                                        help=f"{EXPENSES_COLUMNS.get(column)} Source: {API_DOC}"
+                                with st.container(border=True, gap="xsmall"):
+
+                                    with st.container(
+                                        border=False,
+                                        horizontal=True,
+                                        gap="xxsmall"
+                                    ):
+                                    
+                                        st.write(f":blue[**{column}**]")
+
+                                        st.text(
+                                            body="",
+                                            help=f"{EXPENSES_COLUMNS.get(column)} Source: {API_DOC}."
+                                        )
+
+                                    col1, col2 = st.columns(2)
+
+                                    col1.metric(
+                                        ":violet[Positive]",
+                                        f":green[{values['Positive']}]"
                                     )
 
-                                col1, col2 = st.columns(2)
+                                    col2.metric(
+                                        ":violet[Negative]",
+                                        f":red[{values['Negative']}]"
+                                    )
 
-                                col1.metric(
-                                    ":violet[Positive]",
-                                    f":green[{values["Positive"]}]"
-                                )
+                                    col3, col4 = st.columns(2)
 
-                                col2.metric(
-                                    ":violet[Negative]",
-                                    f":red[{values["Negative"]}]"
-                                )
+                                    col3.metric(
+                                        ":violet[Balance]",
+                                        f":green[{values['Balance']}]" if "-" not in values['Balance'] else f":red[{values['Balance']}]"
+                                    )
+                                    
+                                    col4.metric(
+                                        ":violet[Absolute Total]",
+                                        f":green[{values['Absolute Total']}]" if "-" not in values['Absolute Total'] else f":red[{values['Absolute Total']}]"
+                                    )
 
-                                col3, col4 = st.columns(2)
-
-                                col3.metric(
-                                    ":violet[Balance]",
-                                    f":green[{values["Balance"]}]" if "-" not in values["Balance"] else f":red[{values["Balance"]}]"
-                                )
-                                
-                                col4.metric(
-                                    ":violet[Absolute Total]",
-                                    f":green[{values["Absolute Total"]}]" if "-" not in values["Absolute Total"] else f":red[{values["Absolute Total"]}]"
-                                )
 #...
 ```
 
@@ -1104,7 +1212,7 @@ O que temos é a construção dinâmica de uma interface destinada à apresenta�
 
 Em seguida, um segundo laço percorre as duas posições disponíveis em cada par, verificando se ainda existem nomes na lista, a fim de evitar acessos fora dos limites. Para cada deputado, a função `filter_by_subject()` recupera os respectivos registros no `DataFrame` principal, permitindo que as informações sejam processadas individualmente.
 
-Assim, cada deputado recebe um *card*, isto é, um contêiner próprio com bordas, altura fixa e alinhamento vertical, no qual são apresentados sua fotografia, seu nome, seu partido político atual e um *link* para seu registro na API da Câmara dos Deputados. 
+Desde que a coluna especificada em `subject_column` exista no dataframe, que a filtragem retorne ao menos um registro e que os campos `siglaPartido`, `urlFoto` e `uri` contenham dados válidos, o script prossegue com a construção do *card* individual do deputado. Para isso, utiliza um contêiner com bordas, altura fixa e alinhamento vertical, no qual são exibidos sua fotografia, seu nome, a sigla de seu partido político e um *link* para seu registro na API da Câmara dos Deputados.
 
 Quando há dados de despesas, disponibilizamos uma seção expansível com um panorama financeiro do parlamentar. Nessa seção, a função `calculate_total_expenses()` retorna os indicadores financeiros para cada categoria de despesa e os resultados são percorridos dinamicamente por meio de outro laço, que cria contêineres individuais para cada categoria, apresenta sua identificação e disponibiliza os indicadores em `st.metric`, organizados em duas colunas por linha. A formatação visual diferencia valores positivos e negativos por meio de cores (`f":green[variavel]"`, por exemplo), enquanto o saldo e o total absoluto recebem uma identificação cromática condicionada à presença de sinal negativo.
 
@@ -1186,6 +1294,12 @@ Na Figura 4, vemos a seção de extração expandida, que contém uma segunda se
 
 Na Figura 5, temos a opção *sample data* habilitada, o que faz com que as seções expansíveis de extração e transformação sejam ocultadas e os dados de todos os deputados presentes no conjunto de exemplo sejam carregados diretamente na área central da interface. Os gráficos disponíveis nessa seção têm como objetivo contabilizar as ocorrências, em valores absolutos e proporcionais, de quatro variáveis: *siglaPartido*, *siglaUf*, *tipoDespesa* e *nomeFornecedor*.
 
+- Para visualizar os gráficos de todos os deputados, expanda as respectivas seções.
+
+- Para visualizar as despesas individualmente, marque a opção `Select deputies?` e selecione os parlamentares desejados na caixa `Select some deputies`.
+
+*`Expand charts?` expande todas as seções que contêm gráficos, tornando seu conteúdo visível tanto na visualização geral quanto na individual.*
+
 {% include figure.html filename="pt-or-streamlit-para-analise-exploratoria-de-dados-06.png" alt='Interface da aplicação exibindo os deputados Hugo Motta, Carla Zambelli, Bia Kicis e Kim Kataguiri, além das visualizações expansíveis "panorama das finanças", "despesas por mês" e "principais fornecedores".' caption="Figura 6. Visualização das despesas dos deputados" %}
 
 Na Figura 6, observamos o resultado após habilitarmos o *checkbox* destinado à seleção de deputados e inserirmos os parlamentares desejados. A partir dessa seleção, a interface apresenta um panorama das finanças dos deputados, contemplando as variáveis *valorDocumento*, *valorGlosa* e *valorLiquido*, além da distribuição temporal dos gastos, dos principais fornecedores e dos respectivos tipos de despesa.
@@ -1208,7 +1322,7 @@ Por fim, deixo aqui uma das recomendações mais úteis (e simples) para quem de
 
 ### Uso de inteligência artificial
 
-Durante o desenvolvimento da lição, foi utilizada a ferramenta de inteligência artificial generativa (IAG) [**ChatGPT**](https://chatgpt.com/) para auxiliar na revisão e avaliação dos códigos apresentados, bem como na revisão textual do documento, incluindo correções ortográficas, gramaticais e de concordância.
+Durante o desenvolvimento da lição, foi utilizada a ferramenta de inteligência artificial generativa [**ChatGPT**](https://chatgpt.com/) (GPT-6) para auxiliar na revisão e avaliação dos códigos apresentados, bem como na revisão textual do documento, incluindo correções ortográficas, gramaticais e de concordância.
 
 A ferramenta não teve contato direto com os dados dos deputados, tampouco acesso aos arquivos locais ou autonomia para executar tarefas — não tendo sido empregada, portanto, de maneira *agêntica*. Por isso mesmo, seu papel restringiu-se ao de ferramenta auxiliar. A seleção, revisão, validação e implementação dos códigos, assim como a elaboração e aprovação da versão final do texto, permanecem sob responsabilidade do autor, que reconhece e assume a responsabilidade pelas fragilidades e lacunas presentes em ambas as dimensões da lição.
 

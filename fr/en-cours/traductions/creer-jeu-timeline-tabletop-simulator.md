@@ -589,7 +589,7 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 [^5]: Eric Zimmerman, &laquo;&nbsp;Manifesto for a Ludic Century&nbsp;&raquo;, dans _The Gameful World: Approaches, Issues, Applications_, sous la direction de Steffen P. Walz et Sebastian Deterding (Cambridge, Massachussets : The MIT Press, 2015, 19–22.
 [^6]: Jeremiah McCall, &laquo;&nbsp;Teaching History With Digital Historical Games: An Introduction to the Field and Best Practices&nbsp;&raquo;. _Simulation & Gaming_ 47, n°4 (2016): 517–542, https://doi.org/10.1177/1046878116646693.
 [^7]: Gabi Kirilloff,  &laquo;&nbsp;Interactive Fiction in the Humanities Classroom: How to Create Interactive Text Games Using Twine&nbsp;&raquo;, _Programming Historian_ 10 (2021), https://doi.org/10.46430/phen0095, 2021.
-[^8]: “Timeline.” BoardGameGeek. Accessed February 21, 2024. https://boardgamegeek.com/boardgame/128664/timeline.
+[^8]: &laquo;&nbsp;Timeline&nbsp;&raquo; BoardGameGeek, consulté le 21 février 2024, https://boardgamegeek.com/boardgame/128664/timeline.
 [^9]: Leonhardt, D. (2023, August 6). “A new Times quiz”. The New York Times. https://www.nytimes.com/2023/08/06/briefing/a-new-times-quiz.html
 [^10]: Cass. 1re civ., 29 nov. 2005, n° 04-12.721, Légifrance
 [^11]: Timeline & Stag Hunt. Directed by Richard Malena-Webber, vol. 8, 2017. YouTube, https://www.youtube.com/watch?v=dZbkxMuBR_I.

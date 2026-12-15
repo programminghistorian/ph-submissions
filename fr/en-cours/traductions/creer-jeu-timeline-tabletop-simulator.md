@@ -591,7 +591,7 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 [^7]: Gabi Kirilloff,  &laquo;&nbsp;Interactive Fiction in the Humanities Classroom: How to Create Interactive Text Games Using Twine&nbsp;&raquo;, _Programming Historian_ 10 (2021), https://doi.org/10.46430/phen0095, 2021.
 [^8]: &laquo;&nbsp;Timeline&nbsp;&raquo; BoardGameGeek, consulté le 21 février 2024, https://boardgamegeek.com/boardgame/128664/timeline.
 [^9]: David Leonhardt, &laquo;&nbsp;A New Times Quiz&nbsp;&raquo, _The New York Times_, 6 août 2023, https://www.nytimes.com/2023/08/06/briefing/a-new-times-quiz.html
-[^10]: Cass. 1re civ., 29 nov. 2005, n° 04-12.721, Légifrance
+[^10]: Cass. 1re civ., 29 novembre 2005, n° 04-12.721, Légifrance
 [^11]: Timeline & Stag Hunt. Directed by Richard Malena-Webber, vol. 8, 2017. YouTube, https://www.youtube.com/watch?v=dZbkxMuBR_I.
 [^12]: Zygomatic, (n.d.), “Games—Dobble”, Retrieved January 26, 2024, from https://www.dobblegame.com/en/games/.
 [^13]: Jones, R. A. (n.d.). “LibGuides: Free Images from Libraries, Museums, and Archives”. Retrieved January 26, 2024, from https://libguides.lib.msu.edu/c.php?g=138076&p=7641602.

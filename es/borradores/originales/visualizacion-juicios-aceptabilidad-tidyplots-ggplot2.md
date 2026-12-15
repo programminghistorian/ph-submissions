@@ -511,7 +511,7 @@ anova(modelo1.1, modelo1.2)
 summary(modelo1.1)
 summary(modelo1.2)
 ```
-Al comparar dos modelos, suele preferirse aquel con los valores más bajos de AIC y BIC. Sin embargo, si [el p-valor de la prueba de razón de verosimilitudes (Likelihood ratio test, LRT)](https://perma.cc/R3AT-Q5QR) obtenido mediante la función `anova` es significativo (p < .05), el modelo más complejo acaba ajustándose notablemente mejor a los datos y debería elegirse. En este ejemplo, los valores de AIC y BIC son más bajos para el modelo 1.2 y la prueba de razón de verosimilitud no resultó estadísticamente relevante, lo que significa que el modelo 1.2 ajusta los datos mejor que el modelo 1.1 [^3]
+Al comparar dos modelos, se prefiere aquel con los valores más bajos de AIC y BIC. Sin embargo, si [el p-valor de la prueba de razón de verosimilitudes (Likelihood ratio test, LRT)](https://perma.cc/R3AT-Q5QR) obtenido mediante la función `anova` es significativo (p < .05), se elige el modelo más complejo, ya que se ajusta notablemente mejor a los datos. En este ejemplo, los valores de AIC y BIC son más bajos para el modelo 1.2 y la prueba de razón de verosimilitud no resultó estadísticamente relevante, lo que significa que el modelo 1.2 ofrece un mejor equilibrio entre ajuste y complejidad que el modelo 1.1 [^3]
 Puedes reportar e interpretar el resultado del modelo 1.2 de la siguiente manera [^4]: 
 
 | Term | β | SE | z | p |
@@ -530,8 +530,8 @@ Puedes reportar e interpretar el resultado del modelo 1.2 de la siguiente manera
 
 
 El modelo 1.2 indica que, en la condición de referencia (PPC con anterioridad inmediata), los hablantes nativos muestran juicios significativamente más bajos que los aprendientes (β = −2.51, z = −7.48, p < 0.001). Asimismo, para los aprendientes, el PPS recibe juicios significativamente más bajos que el PPC en esta condición (β = −2.66, z = −12.66, p < 0.001), y tanto la anterioridad lejana (β = −2.36, z = −11.80, p < 0.001) como el momento no terminado (β = −1.46, z = −7.45, p < 0.001) reciben juicios significativamente más bajos entre los aprendientes que la anterioridad inmediata cuando se combinan con el PPC.
-Con respecto a las interacciones de dos vías, la diferencia entre PPC y PPS en la anterioridad inmediata mostró diferencias estadísticamente significativas entre nativos y aprendientes (β = 5.66, z = 13.29, p < 0.001). Mientras que los aprendientes valoran el PPC más alto que el PPS en la condición de anterioridad inmediata, este patrón se invierte en los nativos, quienes valoran el PPS más alto que el PPC en esta condición. De forma similar, la diferencia entre el momento no terminado y la anterioridad inmediata (dentro del PPC) varió significativamente entre grupos (β = 5.07, z = 12.33, p < 0.001). En cambio, la diferencia correspondiente para la anterioridad lejana no varió significativamente entre grupos (β = −0.12, z = −0.30, p = 0.76). Por otro lado, las interacciones entre tiempo verbal y tipo de modificador adverbial revelan que, para los aprendientes, tanto la anterioridad lejana (β = 3.72, z = 13.11, p < 0.001) como el momento no terminado (β = 2.23, z = 8.15, p < 0.001) reciben juicios relativamente más altos, respecto a la anterioridad inmediata, bajo el PPS que bajo el PPC.
-Por último, el modelo reveló una interacción triple significativa entre grupo, tiempo verbal y tipo de modificador adverbial para el momento no terminado (β = −9.97, z = −16.79, p < 0.001), lo que indica que el patrón de interacción entre tiempo verbal y modificador adverbial difiere significativamente entre nativos y aprendientes específicamente para este modificador. En cambio, la interacción triple correspondiente para la anterioridad lejana no alcanzó significancia (β = 0.02, z = 0.04, p = 0.97).
+Con respecto a las interacciones de dos vías, el contraste entre PPC y PPS en la anterioridad inmediata mostró diferencias estadísticamente significativas entre nativos y aprendientes (β = 5.66, z = 13.29, p < 0.001). Mientras que los aprendientes valoran el PPC más alto que el PPS en la condición de anterioridad inmediata, este patrón se invierte en los nativos, quienes valoran el PPS más alto que el PPC. De forma similar, la diferencia entre el momento no terminado y la anterioridad inmediata (dentro del PPC) varió significativamente entre grupos (β = 5.07, z = 12.33, p < 0.001). En cambio, la diferencia correspondiente para la anterioridad lejana no varió significativamente entre grupos (β = −0.12, z = −0.30, p = 0.76). Por otro lado, las interacciones entre tiempo verbal y tipo de modificador adverbial revelan que, para los aprendientes, tanto la anterioridad lejana (β = 3.72, z = 13.11, p < 0.001) como el momento no terminado (β = 2.23, z = 8.15, p < 0.001) reciben juicios relativamente más altos con el PPS que con el PPC, respecto a la anterioridad inmediata.
+Por último, el modelo reveló una interacción triple significativa entre grupo, tiempo verbal y tipo de modificador adverbial para el momento no terminado (β = −9.97, z = −16.79, p < 0.001), lo que indica que el patrón de interacción entre tiempo verbal y modificador adverbial difiere significativamente entre nativos y aprendientes específicamente para este modificador. En cambio, la interacción triple correspondiente para la anterioridad lejana no fue significativa (β = 0.02, z = 0.04, p = 0.97).
 
 Después de ajustar los modelos e interpretar sus coeficientes, puedes obtener medias marginales estimadas y comparaciones por pares con [corrección de Bonferroni](https://perma.cc/CC7K-EXQ7), utilizando el paquete `emmeans`. Para el modelo 1.2: 
 
@@ -580,7 +580,7 @@ modelo2.2 <- clmm(
 )
 summary(modelo2.2)
 ```
-Igual que en el caso anterior, la comparación de los dos modelos indica que el modelo 2.2 es suficiente para explicar los datos. 
+Igual que en el caso anterior, la comparación de los dos modelos favorece al modelo 2.2 para explicar los datos. 
 
 El resultado del modelo 2.2 está resumido en la siguiente tabla:
 
@@ -595,12 +595,12 @@ El resultado del modelo 2.2 está resumido en la siguiente tabla:
 | tense:adverb_type (anterioridad_lejana) | 3.68159 | 0.28551 | 12.895 | < 2e-16 |
 | tense:adverb_type (momento_no_terminado) | 2.22037 | 0.27412 | 8.100 | 5.49e-16 |
 
-El modelo 2.2 reveló que, en la condición de referencia (PPC con anterioridad inmediata), los aprendientes valoran el PPS como significativamente menos aceptable que el PPC (β = −2.64, z = −12.43, p < 0.001). Asimismo, tanto la anterioridad lejana (β = −2.34, z = −11.64, p < 0.001) como el momento no terminado (β = −1.46, z = −7.43, p < 0.001) reciben valoraciones significativamente más bajas que la anterioridad inmediata en combinación con el PPC.
-Las interacciones mostraron que la diferencia entre el PPS y el PPC varió según el tipo de modificador: tanto en la anterioridad lejana (β = 3.68, z = 12.89, p < 0.001) como en el momento no terminado (β = 2.22, z = 8.10, p < 0.001), el PPS fue valorado de forma relativamente más favorable en comparación con el PPC que en la anterioridad inmediata. En la anterioridad lejana, la dirección de la diferencia se invierte, mientras que en el momento no terminado el PPS sigue siendo menos aceptable que el PPC, aunque la diferencia se reduce (≈ −0.43). 
-Curiosamente, ninguna de las variables individuales resultó ser estadísticamente significativa. 
+El modelo 2.2 reveló que, en la condición de referencia (PPC con anterioridad inmediata), los aprendientes valoran al PPS significativamente por debajo del PPC (β = −2.64, z = −12.43, p < 0.001). Asimismo, tanto la anterioridad lejana (β = −2.34, z = −11.64, p < 0.001) como el momento no terminado (β = −1.46, z = −7.43, p < 0.001) reciben valoraciones significativamente más bajas que la anterioridad inmediata en combinación con el PPC.
+Las interacciones mostraron que la diferencia entre el PPS y el PPC varió según el tipo de modificador: tanto en la anterioridad lejana (β = 3.68, z = 12.89, p < 0.001) como en el momento no terminado (β = 2.22, z = 8.10, p < 0.001), el PPS recibió una valoración relativamente más favorable frente al PPC que en la anterioridad inmediata. En la anterioridad lejana, la dirección de la diferencia se invierte, mientras que en el momento no terminado el PPS sigue siendo menos aceptable que el PPC, aunque la diferencia se reduce (≈ −0.43). 
+Curiosamente, ninguna de las variables individuales resultó estadísticamente significativa. 
 
 ### Ampliación: codificación de contrastes
-Como se puede observar en los resúmenes de los modelos 1.2 y 2.2, los coeficientes expresan diferencias directas con respecto a una categoría de referencia concreta. En R, de forma predeterminada, esta categoría es el primer nivel del factor, que es el primero en orden alfabético (`learner`, `PPC`, `anterioridad_inmediata` en el modelo 1.2, y `PPC`, `anterioridad_inmediata`, `bilingual` en el modelo 2.2). Si queremos fijar otra categoría de referencia, podemos hacerlo con `relevel()` antes de ajustar el modelo. Por ejemplo, si queremos interpretar los coeficientes con respecto a los hablantes nativos, PPS y anterioridad lejana, fijamos las categorías de referencia de la siguiente manera: 
+Como se puede observar en los resúmenes de los modelos 1.2 y 2.2, los coeficientes expresan diferencias directas con respecto a una categoría de referencia concreta. En R, de forma predeterminada, esta categoría es el primer nivel del factor, que es el primero en orden alfabético (`learner`, `PPC`, `anterioridad_inmediata` en el modelo 1.2, y `PPC`, `anterioridad_inmediata`, `bilingual` en el modelo 2.2). Si quieres fijar otra categoría de referencia, puedes hacerlo con `relevel()` antes de ajustar el modelo. Por ejemplo, si quieres interpretar los coeficientes con respecto a los hablantes nativos, PPS y anterioridad lejana, fija las categorías de referencia de la siguiente manera: 
 
 ```r
 datos$group <- relevel(datos$group, ref = "native")
@@ -610,7 +610,7 @@ datos$adverb_type <- relevel(datos$adverb_type, ref = "anterioridad_lejana")
 
 La interpretación de los coeficientes respecto de una categoría de referencia es consecuencia de la codificación de tratamiento (*treatment coding* o *codificación dummy*) para los predictores categóricos (`group`, `tense`, `adverb_type`, `instruction`), que es la que R aplica de forma predeterminada a los predictores categóricos. En un modelo con interacciones, esta codificación hace que el coeficiente de cada predictor represente su efecto simple, es decir, su efecto en el nivel de referencia de los demás predictores, y no su efecto principal. En concreto, el coeficiente del grupo (nativos) cuantifica la diferencia en la escala de log-odds entre nativos y aprendientes únicamente en la condición de referencia (PPC con anterioridad inmediata), y los términos de interacción reflejan cómo varía esta diferencia en las demás condiciones de tiempo verbal y de tipo de modificador adverbial. 
 
-Sin embargo, si queremos describir los efectos principales, es decir, el efecto de cada predictor promediado entre los niveles de los demás, y no depender de una categoría de referencia concreta, conviene utilizar una codificación por desviación (*deviation coding*) antes de ajustar el modelo: 
+Sin embargo, si quieres describir los efectos principales —es decir, el efecto de cada predictor promediado entre los niveles de los demás— sin depender de una categoría de referencia concreta, conviene que utilices una codificación por desviación (*deviation coding*) antes de ajustar el modelo: 
 
 ```r
 contrasts(datos$group) <- c(-0.5, 0.5)
@@ -619,9 +619,9 @@ contrasts(datos$instruction) <- c(-0.5, 0.5)
 contrasts(datos$adverb_type) <- contr.sum(3)/2 
 ```
 
-Con esta codificación, el intercepto es la gran media en la escala de log-odds, y los coeficientes se interpretan en relación con ella: en los predictores de dos niveles (±0,5), el coeficiente expresa la diferencia entre ambos niveles (es decir, el doble de la desviación de cada nivel); `en adverb_type` (`contr.sum(3)/2`), cada coeficiente expresa el doble de la desviación de ese nivel respecto de la gran media.
+Con esta codificación, el intercepto es la gran media en la escala de log-odds, y los coeficientes se interpretan en relación con ella: en los predictores de dos niveles (±0,5), el coeficiente expresa la diferencia entre ambos niveles (es decir, el doble de la desviación de cada nivel); en `adverb_type` (`contr.sum(3)/2`), cada coeficiente expresa el doble de la desviación de ese nivel respecto de la gran media.
 
-Alternativamente, si queremos que los coeficientes sean directamente la desviación de cada nivel respecto de la gran media, usamos `contr.sum()` sin reescalar (+1 y −1 en los predictores de dos niveles): 
+Alternativamente, si quieres que los coeficientes sean directamente la desviación de cada nivel respecto de la gran media, usa `contr.sum()` sin reescalar (+1 y −1 en los predictores de dos niveles): 
 
 ```r
 contrasts(datos$group)       <- contr.sum(2)
@@ -629,7 +629,7 @@ contrasts(datos$tense)       <- contr.sum(2)
 contrasts(datos$adverb_type) <- contr.sum(3)
 contrasts(datos$instruction) <- contr.sum(2)
 ```
-Elegimos una de las dos opciones, no ambas. Después de aplicar la codificación deseada, verificamos que los contrastes se aplicaron correctamente: 
+Elige una de las dos opciones, no ambas. Después de aplicar la codificación deseada, verifica que los contrastes se aplicaron correctamente: 
 
 ```r
 contrasts(datos$group)
@@ -638,12 +638,12 @@ contrasts(datos$adverb_type)
 contrasts(datos$instruction)
 
 ```
-Finalmente, ajustamos el modelo como lo hemos visto en la sección *Ajuste y selección del modelo 1*.
+Finalmente, ajusta el modelo como has visto en la sección *Ajuste y selección del modelo 1*.
 Los coeficientes de los modelos y su interpretación dependen de la codificación de los predictores. Para aprender más sobre los tipos de codificación de las variables categóricas  mencionados en esta sección, te recomendamos leer el recurso [Coding schemes for categorical variables](https://perma.cc/5ZAS-XZ7U). Y, si quieres aprender cómo interpretar los coeficientes de los modelos con diferentes tipos de codificación, puedes consultar el artículo [Contrast coding choices in a decade of mixed models](https://perma.cc/2DC9-TWQY). 
 
 ## ¿Qué revelan los gráficos que las tablas no muestran?
 
-La tabla de coeficientes del modelo en el apartado anterior puede reportar, por ejemplo, que la diferencia entre los juicios del PPC con los adverbios de anterioridad inmediata entre los aprendientes y los hablantes nativos es de 2.51. Pero esa diferencia puede esconder distribuciones muy distintas, por ejemplo, en los puntos exactos de la escala en los que los aprendientes bilingües y los de ELE dispersan sus juicios. Los  gráficos de violín que hemos aprendido a hacer en esta lección (Figuras 2, 3 y 10) hacen estas diferencias inmediatamente visibles.
+La tabla de coeficientes del modelo en el apartado anterior puede reportar, por ejemplo, que la diferencia entre los juicios del PPC con los adverbios de anterioridad inmediata entre los aprendientes y los hablantes nativos es de 2.51. Pero esa diferencia puede esconder distribuciones muy distintas, por ejemplo, en los puntos exactos de la escala en los que los aprendientes bilingües y los de ELE dispersan sus juicios. Los  gráficos de violín que has aprendido a hacer en esta lección (Figuras 2, 3 y 10) hacen estas diferencias inmediatamente visibles.
 
 Del mismo modo, los diagramas de dispersión con líneas de tendencia (Figura 8) revelan si la relación entre los años de aprendizaje y los juicios es lineal o no, si hay valores atípicos que puedan estar influyendo en el modelo, y si la relación difiere cualitativamente entre los dos grupos de instrucción. Nada de eso aparece en una tabla de coeficientes.
 
@@ -678,9 +678,9 @@ Del mismo modo, los diagramas de dispersión con líneas de tendencia (Figura 8)
 *Esta lección fue desarrollada usando R 4.5.3, RStudio 2026.01.1+403, tidyverse 2.0.0, tidyplots 0.3.1 y ordinal 2023.12-4 bajo macOS Ventura 13.5.1. El conjunto de datos y el código completo están disponibles en el repositorio de la lección en GitHub.* 
 
 ## Notas
-[^1]: Los requisitos para usar tidyplots son: 1. una versión reciente de R (3.6.0 o superior), 2. una versión reciente de ggplot2 (≥ 3.5.0), 3. tener los datos estructurados en formato tidy, es decir, cada variable debe tener su propia columna, cada observación debe tener su propia fila y cada valor debe tener su propia celda. Si los datos están en un formato amplio o desordenado, será necesario reformatearlos primero (por ejemplo, usando tidyr).
-[^2]: Los esquemas de colores de tidyplots están disponibles en [la página oficial de tidyplots](https://jbengler.github.io/tidyplots/articles/Color-schemes.html)
-[^3]: Debido a que el modelo más complejo (modelo1.1) no mostró problemas de convergencia ni singularidad, también podrían reportarse los resultados de este modelo (los modelos 1.1 y 1.2 muestran que los mismos efectos e interacciones son estadísticamente significativas). La decisión de seleccionar el modelo con la estructura de los efectos aleatorios máxima, recomendada por [Barr et al. (2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3881361/) versus mediante la selección del modelo recomendado por [Matuschek et al. (2017)](https://www.sciencedirect.com/science/article/pii/S0749596X17300013) depende de varios factores: el tamaño de la muestra, la complejidad del diseño experimental, el objetivo del análisis, etc., sobre los cuales se puede leer detalladamente en los dos artículos.
+[^1]: Los requisitos para usar `tidyplots` son: 1. una versión reciente de R (3.6.0 o superior), 2. una versión reciente de `ggplot2` (≥ 3.5.0), 3. tener los datos estructurados en formato *tidy*, es decir, cada variable debe tener su propia columna, cada observación debe tener su propia fila y cada valor debe tener su propia celda. Si los datos están en un formato amplio o desordenado, será necesario reformatearlos primero (por ejemplo, usando `tidyr`).
+[^2]: Los esquemas de colores de `tidyplots` están disponibles en [la página oficial de tidyplots](https://jbengler.github.io/tidyplots/articles/Color-schemes.html)
+[^3]: Debido a que el modelo más complejo (`modelo1.1`) no mostró problemas de convergencia ni singularidad, también podrían reportarse los resultados de este modelo (los modelos 1.1 y 1.2 muestran que los mismos efectos e interacciones son estadísticamente significativos). La decisión de seleccionar el modelo con la estructura de los efectos aleatorios máxima, recomendada por [Barr et al. (2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3881361/) versus mediante la selección del modelo recomendado por [Matuschek et al. (2017)],(https://www.sciencedirect.com/science/article/pii/S0749596X17300013) depende de varios factores: el tamaño de la muestra, la complejidad del diseño experimental, el objetivo del análisis, etc., sobre los cuales puedes leer detalladamente en los dos artículos.
 [^4]: Los coeficientes del modelo se expresan en la escala de log-odds acumulados: un coeficiente positivo indica una mayor probabilidad de valoraciones más altas en la escala de aceptabilidad, y uno negativo, una mayor probabilidad de valoraciones más bajas. Por tanto, los coeficientes no representan diferencias en puntos de la escala de 1 a 7.
 [^5]: En un modelo de enlace acumulativo, las medias marginales estimadas se expresan en la escala latente (log-odds), y no en puntos de la escala de 1 a 7. Estas comparaciones no dependen de la codificación de los predictores.
 

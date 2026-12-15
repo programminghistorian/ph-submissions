@@ -601,7 +601,7 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 [^17]: Charlie Hall, &laquo;&nbsp;Tabletop gaming in 2021 will be defined by these last 12 months of chaos&nbsp;&raquo, _Polygon_, 8 janvier 2021, https://www.polygon.com/2021/1/8/22178462/board-games-rpgs-2021-magic-dungeons-dragons-pandemic-black-lives-matter.
 [^18]: Brian Boyle, &laquo;&nbsp;How Board Gamers Embraced Tabletop Sims During Lockdown&nbsp;&raquo, _Vice_, 29 mai 2020, https://www.vice.com/en/article/pkybxv/board-games-tabletop-simulator-tabletopia-quarantine.
 [^19]: Berserk Games, &laquo;&nbsp;Developer & Publisher Information&nbsp;&raquo, Tabletop Simulator, 2023, https://tabletopsimulator.com/contact/publishers.
-[^20]: Sayers, Jentery. Paper Computers. 2018, https://jntry.work/archive/syllabi/508v4/.
+[^20]: Jentery Sayers, &laquo;&nbsp;Paper Computers&nbsp;&raquo, programme de séminaire, 2018, https://jntry.work/archive/syllabi/508v4/.
 
 
 

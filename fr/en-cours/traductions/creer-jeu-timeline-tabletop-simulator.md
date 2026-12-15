@@ -40,7 +40,7 @@ Les solutions d’émulation et leurs alternatives étant susceptibles d’évol
 
 ## Introduction
 
-Les élèves ne sont plus systématiquement invité·es à mémoriser par cœur des tableaux d'événements historiques et leurs dates, comme cela pouvait être le cas aux États-Unis au milieu du XIXe siècle[^1]. Sans entrer dans les débats[^2] sur l’intérêt d’enseigner la chronologie en classe, cette leçon part du principe qu'il est utile « d'aider les élèves à développer de solides connaissances de base dans nos disciplines »[^3] et que les jeux peuvent constituer un outil intéressant pour y parvenir. 
+Les élèves ne sont plus systématiquement invité·es à mémoriser par cœur des tableaux d'événements historiques et leurs dates, comme cela pouvait être le cas aux États-Unis au milieu du XIXe siècle[^1]. Sans entrer dans les débats[^2] sur l’intérêt d’enseigner la chronologie en classe, cette leçon part du principe qu'il est utile &laquo;&nbsp;d'aider les élèves à développer de solides connaissances de base dans nos disciplines&nbsp;&raquo;[^3] et que les jeux peuvent constituer un outil intéressant pour y parvenir. 
 
 Inviter les élèves à créer un jeu — ou à modifier un jeu existant (un “mod”) — peut également leur permettre d'apprendre à manipuler et à transformer des objets numériques en objets physiques, lesquels sont ensuite réutilisables dans d'autres expériences pédagogiques. Ce tutoriel propose ainsi de créer un jeu, en version papier ou numérique, en s’appuyant sur la mécanique de construction chronologique popularisée par *Timeline*, le jeu de Frédéric Henry.
 
@@ -56,7 +56,7 @@ La leçon présente ensuite *Timeline*, un jeu éducatif sur le thème de l'hist
 
 ## Jouer durant le “Siècle ludique”
 
-En 2013, le concepteur de jeux Eric Zimmerman publie « Manifesto for a Ludic Century »[^5] (Manifeste pour un Siècle ludique). Il y défend l’idée que les jeux occupent une place de plus en plus importante dans notre culture et que cette évolution nous amène à développer de nouvelles compétences pour comprendre et créer des expériences ludiques. 
+En 2013, le concepteur de jeux Eric Zimmerman publie &laquo;&nbsp;Manifesto for a Ludic Century&nbsp;&raquo;[^5] (Manifeste pour un Siècle ludique). Il y défend l’idée que les jeux occupent une place de plus en plus importante dans notre culture et que cette évolution nous amène à développer de nouvelles compétences pour comprendre et créer des expériences ludiques. 
 
 Trois idées de son manifeste sont particulièrement utiles pour cette leçon :
 
@@ -68,7 +68,7 @@ Trois idées de son manifeste sont particulièrement utiles pour cette leçon :
 
 Ces principes clés soulignent l’intérêt d’utiliser les jeux en classe et d’impliquer les élèves dans leur conception, en leur donnant la possibilité de les modifier et d’en créer de nouveaux.
 
-Il n'est pas nécessaire, pour suivre cette leçon, d'être convaincu de l’importance que les jeux peuvent continuer à avoir dans l’enseignement et l’apprentissage de l’histoire[^6]. Néanmoins, les personnes qui s'interrogent sur la place des jeux dans l'éducation sont invitées à lire la partie « Why Games » de l'article « Interactive Fiction in the Humanities Classroom: How to Create Interactive Text Games Using Twine »[^7].
+Il n'est pas nécessaire, pour suivre cette leçon, d'être convaincu de l’importance que les jeux peuvent continuer à avoir dans l’enseignement et l’apprentissage de l’histoire[^6]. Néanmoins, les personnes qui s'interrogent sur la place des jeux dans l'éducation sont invitées à lire la partie &laquo;&nbsp;Why Games&nbsp;&raquo; de l'article &laquo;&nbsp;Interactive Fiction in the Humanities Classroom: How to Create Interactive Text Games Using Twine&nbsp;&raquo;[^7].
 
 ## Présentation de *Timeline*
 
@@ -76,9 +76,9 @@ Il n'est pas nécessaire, pour suivre cette leçon, d'être convaincu de l’imp
 
 > Dans **Timeline**, chaque carte représente un événement historique, une invention ou une découverte, mais une seule de ses faces indique l’année au cours de laquelle cet événement a eu lieu. À tour de rôle, les personnes participantes placent une carte de leur main dans la rangée de cartes sur la table. Une fois la carte posée, la personne qui l'a placée la retourne pour révéler la date au verso. Si la carte a été placée dans l'ordre chronologique par rapport à toutes les autres cartes sur la table, elle reste en place ; sinon, la carte est retirée du jeu et la personne qui l'a jouée prend une autre carte de la pioche. La première personne à avoir placé correctement toutes ses cartes remporte la partie[^8].
 
-La mécanique de jeu consistant à ajouter des cartes à une série chronologique n'est pas exclusive à Timeline. En 2020, Tom James Watson a lancé [Wikitrivia](https://perma.cc/9RPB-U9VP), un jeu en ligne à jouer seul, dans lequel les joueurs et joueuses cherchent à battre leur propre « série » de cartes correctement ajoutées à une frise chronologique d'événements historiques tirés de Wikidata et de Wikipedia. En août 2023, le New York Times a lancé une version bêta d'un quiz historique hebdomadaire appelé [Flashback](https://perma.cc/DDE5-9FFU), dans lequel les personnes participantes doivent classer huit événements historiques par ordre chronologique[^9].
+La mécanique de jeu consistant à ajouter des cartes à une série chronologique n'est pas exclusive à Timeline. En 2020, Tom James Watson a lancé [Wikitrivia](https://perma.cc/9RPB-U9VP), un jeu en ligne à jouer seul, dans lequel les joueurs et joueuses cherchent à battre leur propre &laquo;&nbsp;série&nbsp;&raquo; de cartes correctement ajoutées à une frise chronologique d'événements historiques tirés de Wikidata et de Wikipedia. En août 2023, le New York Times a lancé une version bêta d'un quiz historique hebdomadaire appelé [Flashback](https://perma.cc/DDE5-9FFU), dans lequel les personnes participantes doivent classer huit événements historiques par ordre chronologique[^9].
 
-Des jeux comme *Wikitrivia* et *Flashback*, qui reprennent cette mécanique de *Timeline*, sont compatibles avec le principe selon lequel le droit d’auteur français ne protège pas les règles d’un jeu. Dans un arrêt du 29 novembre 2005, n° 04-12.721, la Cour de cassation a expressément affirmé : « La propriété littéraire et artistique ne protège pas les idées ou concepts, mais seulement la forme originale sous laquelle ils se sont exprimés. » [^10]
+Des jeux comme *Wikitrivia* et *Flashback*, qui reprennent cette mécanique de *Timeline*, sont compatibles avec le principe selon lequel le droit d’auteur français ne protège pas les règles d’un jeu. Dans un arrêt du 29 novembre 2005, n° 04-12.721, la Cour de cassation a expressément affirmé : &laquo;&nbsp;La propriété littéraire et artistique ne protège pas les idées ou concepts, mais seulement la forme originale sous laquelle ils se sont exprimés.&nbsp;&raquo; [^10]
 
 ## Pourquoi jouer à *Timeline* en classe ?
 
@@ -94,11 +94,11 @@ Pour ce type de jeu occasionnel, les cartes faites à la main étaient tout à f
 
 Il existe de nombreuses raisons d'apprendre à concevoir, modifier et créer des cartes imprimées à l'aide d'outils numériques. Les modèles numériques peuvent être facilement modifiés ou ajustés, par exemple en cas de confusion ou de réactions inattendues de la part des personnes qui participent au jeu. L’enregistrement du modèle de conception d’un jeu de cartes sous forme numérique permet, si nécessaire, de le retrouver et de le reproduire rapidement.
 
-Un modèle numérique (template) peut également être partagé au sein d’un groupe de personnes, par exemple dans une classe, afin que chaque personne puisse créer ses propres cartes. Une fois terminées, ces cartes peuvent être rassemblées et imprimées en une seule fois pour former un seul et même jeu. Par exemple, chaque élève peut être invité à créer un petit ensemble de cartes *Timeline* portant sur les événements d'une période donnée de l'histoire, éventuellement limité à un certain sujet ou à une certaine zone géographique. Le paquet de cartes d’une classe peut ainsi combiner une variété de cartes portant sur l'histoire locale du sport, l'histoire de la médecine, les moments clés de l'architecture ou encore une sélection de peintures. C’est ce « mélange d'histoires » qui rend le jeu *Timeline* particulièrement amusant, et c'est un aspect que le jeu met particulièrement en avant :
+Un modèle numérique (template) peut également être partagé au sein d’un groupe de personnes, par exemple dans une classe, afin que chaque personne puisse créer ses propres cartes. Une fois terminées, ces cartes peuvent être rassemblées et imprimées en une seule fois pour former un seul et même jeu. Par exemple, chaque élève peut être invité à créer un petit ensemble de cartes *Timeline* portant sur les événements d'une période donnée de l'histoire, éventuellement limité à un certain sujet ou à une certaine zone géographique. Le paquet de cartes d’une classe peut ainsi combiner une variété de cartes portant sur l'histoire locale du sport, l'histoire de la médecine, les moments clés de l'architecture ou encore une sélection de peintures. C’est ce &laquo;&nbsp;mélange d'histoires&nbsp;&raquo; qui rend le jeu *Timeline* particulièrement amusant, et c'est un aspect que le jeu met particulièrement en avant :
 
 >Pouvait-on boire du champagne lorsque Darwin posa les bases de la théorie de l'évolution ? Le fer à repasser a-t-il été inventé avant ou après le premier voyage de l'homme dans l'espace ? Combinez votre intuition et vos connaissances historiques avec le jeu *Timeline*[^12].
 
-S'il est utilisé en classe, ce tutoriel peut être complété par les conseils d’un bibliothécaire pour trouver sur Internet des images historiques pertinentes[^13]. Cette occasion peut également être mise à profit pour apprendre aux élèves à reconnaître et à comprendre les mentions de droits d’auteur liées aux licences Creative Commons, afin de déterminer si les images trouvées peuvent être utilisées en dehors des « exceptions pédagogiques » prévues par le droit français.[^14]
+S'il est utilisé en classe, ce tutoriel peut être complété par les conseils d’un bibliothécaire pour trouver sur Internet des images historiques pertinentes[^13]. Cette occasion peut également être mise à profit pour apprendre aux élèves à reconnaître et à comprendre les mentions de droits d’auteur liées aux licences Creative Commons, afin de déterminer si les images trouvées peuvent être utilisées en dehors des &laquo;&nbsp;exceptions pédagogiques&nbsp;&raquo; prévues par le droit français.[^14]
 
 ## Comment créer votre propre version de *Timeline* à l'aide d'outils numériques ?
 Au moment de la publication de cet article, Microsoft met gratuitement à disposition les versions web de Word et d'Excel pour toute personne disposant d’une adresse e-mail et créant un compte sur sa plateforme. Il est possible de générer et d'imprimer des cartes à jouer grâce à la fonctionnalité de publipostage de Word, qui permet d'importer du texte et des images stockées localement à partir d'un fichier Excel dans des "étiquettes" (cartes) personnalisées dans Word. Des solutions libres et gratuites telles que LibreOffice et Apache OpenOffice proposent également des fonctionnalités de publipostage entre leur tableur et leur traitement de texte, permettant de générer des documents ou des étiquettes à partir de données structurées. Pour concevoir des cartes simples, cette solution, à la fois largement accessible et fonctionnelle, peut tout à fait répondre aux besoins.
@@ -193,7 +193,7 @@ La possibilité de générer un jeu de cartes *Timeline* à partir de seulement 
 La partie suivante détaille le script, ligne par ligne, afin de montrer comment les différents éléments sont combinés pour former les cartes. L'exemple utilisé est celui qui a servi à générer un jeu *Timeline* de 59 cartes représentant des événements historiques de l’île de La Réunion (France) :
 
 ### Ligne 1 : COMMENTAIRES
-Dans nanDECK, tout texte débutant par un point-virgule n’est pas pris en compte comme une commande, mais comme un « commentaire », c’est-à-dire une note explicative destinée à la personne utilisant le programme.
+Dans nanDECK, tout texte débutant par un point-virgule n’est pas pris en compte comme une commande, mais comme un &laquo;&nbsp;commentaire&nbsp;&raquo;, c’est-à-dire une note explicative destinée à la personne utilisant le programme.
 
 ```
 1. ; Ceci est le Timeline_Reunion d’Émeline Dandeu, un mod inspiré du jeu _Timeline_ de Frédéric Henry
@@ -248,7 +248,7 @@ Il est également possible de connecter nanDECK à un tableur Google Sheets en s
 
 >* Ouvrez le fichier dans Google Drive, depuis un navigateur web
 >* Cliquez sur l'icône Partager (en haut à droite)
->* Choisissez une option de partage par lien, par exemple « Tous les utilisateurs qui ont le lien »
+>* Choisissez une option de partage par lien, par exemple &laquo;&nbsp;Tous les utilisateurs qui ont le lien&nbsp;&raquo;
 >
 >Google vous affichera alors un lien du type : `https://docs.google.com/spreadsheets/d/SAMPLE_ID/edit?usp=sharing`
 >
@@ -288,7 +288,7 @@ Le tableau ci-dessous présente une version tronquée de la feuille de calcul, a
 | 4 | 1730 | Le pirate La Buse est exécuté | pirate-calaisien-olivier-levasseur-dit-la-buse.jpg |
 | 5 | 1811 | Révolte des esclaves de Saint-Leu | revolte-des-esclaves.jpg |
 | 6 | 1841 | Edmond Albius découvre le processus de fécondation de la vanille | edmond-albius-764e6.jpg |
-| 7 |  | Le géographe arabe Al Idrissi cartographie l'île sous le nom de « Dina Morgabin » | Dina-Morgabin.jpg |
+| 7 |  | Le géographe arabe Al Idrissi cartographie l'île sous le nom de « Dina Morgabin&nbsp;&raquo; | Dina-Morgabin.jpg |
 | 8 |  | Les français peuplent l’île pour la première fois | francais-peuplent-ile.jpg |
 | 9 |  | Le pirate La Buse est exécuté | pirate-calaisien-olivier-levasseur-dit-la-buse.jpg |
 | 10 |  | Révolte des esclaves de Saint-Leu | revolte-des-esclaves.jpg |
@@ -441,7 +441,7 @@ La ligne 4 indique à nanDECK que la taille de la page correspond à l'équivale
 
 La ligne 6 permet à nanDECK d’interpréter automatiquement le `LIEN` comme une URL vers une feuille de calcul Google. L’identifiant `1lP2mFRcxEsJeDniVy8byPMkwRe7JfkI78OR7NDe9zkU` est ainsi compris comme devant remplacer le paramètre `SAMPLE_ID`, dans ce format d'URL : `https://docs.google.com/spreadsheets/d/SAMPLE_ID/edit?usp=sharing`. nanDECK le traduira en https://docs.google.com/spreadsheets/d/1lP2mFRcxEsJeDniVy8byPMkwRe7JfkI78OR7NDe9zkU/edit?usp=sharing.
 
-La capacité de nanDECK à utiliser des ressources provenant d’un dossier externe permet de développer une version personnalisée de *Timeline* (ou d'une autre variante d'un jeu de cartes) sans que chacun ait à y travailler individuellement. Une classe entière peut ainsi rassembler des images et des événements dans un même dossier et un même tableur. L’inconvénient est que les « secrets » des cartes de chaque personne deviennent visibles, ce qui enlève l’effet de surprise lors des futures parties. C'est pourquoi cette leçon recommande que chaque personne crée son propre jeu avant de les réunir, afin de découvrir par le jeu ce que les autres ont conçu.
+La capacité de nanDECK à utiliser des ressources provenant d’un dossier externe permet de développer une version personnalisée de *Timeline* (ou d'une autre variante d'un jeu de cartes) sans que chacun ait à y travailler individuellement. Une classe entière peut ainsi rassembler des images et des événements dans un même dossier et un même tableur. L’inconvénient est que les &laquo;&nbsp;secrets&nbsp;&raquo; des cartes de chaque personne deviennent visibles, ce qui enlève l’effet de surprise lors des futures parties. C'est pourquoi cette leçon recommande que chaque personne crée son propre jeu avant de les réunir, afin de découvrir par le jeu ce que les autres ont conçu.
 
 La ligne 7 décrit la bordure : rectangulaire, noire, d'une épaisseur de 0,25 cm, avec des pointillés pour faciliter la découpe.
 
@@ -483,7 +483,7 @@ La partie suivante explique comment convertir le jeu  &laquo;&nbsp;Timeline Réu
 
 Contrairement à nanDECK, qui génère chaque carte séparément, Tabletop Simulator exige le téléversement de deux fichiers image (un pour chaque côté des cartes) dans un format standardisé, afin de pouvoir les diviser en plusieurs cartes. Un jeu de cartes classique comporte généralement une illustration au dos de la carte (par exemple un motif en mosaïque), tandis que les informations et les symboles apparaissent sur la face  (par exemple le 4 de Trèfle). En d'autres termes, TTS a besoin d'un fichier image représentant l’ensemble des faces des cartes et d'un autre représentant l’ensemble de leurs dos.
 
-Avant de pouvoir importer le jeu *Timeline* dans TTS, il est nécessaire de générer les cartes au format requis. Pour cela, la feuille de calcul initiale doit être divisée en deux. La première feuille de calcul servira à générer les faces des cartes ; elle contiendra donc les informations nécessaires pour afficher les événements, les illustrations et les années. Elle ne contiendra plus les lignes pour lesquelles la colonne « année » est vide. La deuxième feuille de calcul sera identique à la première, mais sans la colonne « année ».
+Avant de pouvoir importer le jeu *Timeline* dans TTS, il est nécessaire de générer les cartes au format requis. Pour cela, la feuille de calcul initiale doit être divisée en deux. La première feuille de calcul servira à générer les faces des cartes ; elle contiendra donc les informations nécessaires pour afficher les événements, les illustrations et les années. Elle ne contiendra plus les lignes pour lesquelles la colonne &laquo;&nbsp;année&nbsp;&raquo; est vide. La deuxième feuille de calcul sera identique à la première, mais sans la colonne &laquo;&nbsp;année&nbsp;&raquo;.
 
 Une fois les deux feuilles de calcul créées, il est nécessaire d'apporter quelques modifications au script dans l’interface de nanDECK avant d’exécuter les commandes.
 

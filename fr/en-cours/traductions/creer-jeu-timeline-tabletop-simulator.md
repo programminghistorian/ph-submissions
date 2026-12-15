@@ -578,7 +578,7 @@ Zimmerman n'est pas le seul à le penser. Les jeux de société ont déjà été
 
 Cette leçon a pour but d’aider les étudiants et étudiantes en histoire ainsi que les personnes qui débutent dans la conception de jeux à créer leurs propres variantes du jeu *Timeline*, en choisissant peut-être un thème ou un aspect spécifique de l'histoire, puis à partager leur travail avec d'autres personnes. Ces jeux de cartes peuvent être combinés pour mêler, par exemple, l'histoire locale et l'histoire internationale. Grâce à ce processus, les joueurs et joueuses découvriront des moments de simultanéité et de chevauchements entre différents événements historiques, à la fois surprenants et fascinants (saviez-vous que l'université d'Oxford est plus ancienne que l'empire aztèque ?)
 
-Cette expérience pourra encourager la création de variantes de jeux existants. Il serait ainsi possible de créer et d’ajouter ses propres cartes à des jeux comme &laquo;&nbspTrivial Pursuit&nbsp;&raquo;, &laquo;&nbspMagic : The Gathering&nbsp;&raquo; ou même &laquo;&nbspUno&nbsp;&raquo;. Ce processus pourrait également mener à la création de jeux entièrement nouveaux.
+Cette expérience pourra encourager la création de variantes de jeux existants. Il serait ainsi possible de créer et d’ajouter ses propres cartes à des jeux comme &laquo;&nbsp;Trivial Pursuit&nbsp;&raquo;, &laquo;&nbsp;Magic : The Gathering&nbsp;&raquo; ou même &laquo;&nbsp;Uno&nbsp;&raquo;. Ce processus pourrait également mener à la création de jeux entièrement nouveaux.
 
 ## Notes de fin
 

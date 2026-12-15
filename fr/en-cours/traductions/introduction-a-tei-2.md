@@ -140,7 +140,8 @@ Nous pouvons donc commencer avec la structure suivante :
           <ref target="https://patrimoine.dieppe.fr/notices-gallica/item/16072-carte-postale-de-frederic-mistral-a-camille-saint-saens-manuscrit-autographe"/>
         <note type="rights">
 <p>Mentions légales : Les documents de la bibliothèque numérique du réseau des bibliothèques-ludothèques de Dieppe sont des reproductions d’œuvres tombées dans le domaine public provenant des collections de la bibliothèque. Conformément à la loi n°78-753 du 17 juillet 1978 (version en vigueur au 16 juillet 2012 ) : La réutilisation non-commerciale est libre et gratuite dans le respect de la législation en vigueur et notamment du maintien de la mention de source : Réseau des bibliothèques-ludothèques de Dieppe.</p>
-</note></biblStruct>
+</note>
+</biblStruct>
       </sourceDesc>
     </fileDesc>
   </teiHeader>
@@ -346,7 +347,7 @@ La TEI nous offre l'élément [`<dateline>`](https://www.tei-c.org/release/doc/t
 
 Nous aurions également pu utiliser l'élément `<name>` (« nom »), mais `<placeName>` est plus précis d’un point de vue sémantique en indiquant explicitement qu'il s'agit d'un nom de lieu, ce qui pourrait être utile si nous souhaitions par la suite extraire automatiquement tous les lieux mentionnés dans la carte postale[^7].
 
-Par rapport à l'encodage de la date, l'élément `<date>` possède un attribut @when qui permet d'enregistrer la forme normalisée de la date, au format [`AAAA-MM-JJ`].  
+Par rapport à l'encodage de la date, l'élément `<date>` possède un attribut @when qui permet d'enregistrer la forme normalisée de la date, au format `AAAA-MM-JJ`.  
 
 ```xml
 <date when="1907-06-04">4 juin 1907</date>
@@ -616,7 +617,7 @@ Nous travaillerons sur un extrait de la 16<sup>e</sup> veillée, correspondant �
 
 ### Le `<teiHeader>`
 
-Dans notre cas, le  `<teiHeader>` de ce document sera le suivant : 
+Comme nous n'encodons qu'une seule page pour cet exercice, nous l'avons indiquée explicitement dans les métadonnées de notre document. Si nous voulions encoder l'intégralité du texte des _Maîtres sonneurs_, il ne serait pas nécessaire de préciser cette information. Par ailleurs, étant donné que notre texte est un manuscrit dont nous connaissons le lieu et la date de rédaction (Paris, 1857), nous les indiquons dans le `<sourceDesc>`. Dans notre cas, le  `<teiHeader>` de ce document sera le suivant : 
 
 ```xml
 <teiHeader>
@@ -643,7 +644,7 @@ Dans notre cas, le  `<teiHeader>` de ce document sera le suivant :
  <date when="1857">1857</date>
  </imprint>
  </monogr>
- <ref target="https://gallica.bnf.fr/ark:/12148/btv1b525107009/f23.item.r=george%20sand%20les%20maitres%20sonneurs/>
+ <ref target="https://gallica.bnf.fr/ark:/12148/btv1b525107009/f23.item.r=george%20sand%20les%20maitres%20sonneurs"/>
  <note>Conditions d'utilisation : Cette œuvre est tombée dans le domaine public et provient des collections de la BnF. Ces contenus sont considérés, en vertu du code des relations entre le public et l’administration, comme étant des informations publiques et leur réutilisation s'inscrit dans le cadre des dispositions prévues aux articles L. 321-1 à L. 327-1 de ce code.</note>
 </biblStruct>
  </sourceDesc>
@@ -651,14 +652,11 @@ Dans notre cas, le  `<teiHeader>` de ce document sera le suivant :
 </teiHeader>
 ```
 
-Comme nous n'encodons qu'une seule page pour cet exercice, nous l'avons indiquée explicitement dans les métadonnées de notre document. Si nous voulions encoder l'intégralité du texte des _Maîtres sonneurs_, il ne serait pas nécessaire de préciser cette information. Par ailleurs, étant donné que notre texte est un manuscrit dont nous connaissons le lieu et la date de rédaction (Paris, 1857), nous les indiquons dans le `<sourceDesc>`.
-
-
 ### Le `<text>`
 
 L'élément [`<text>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-text.html) contient tout le texte du document. Il est composé d'un élément [`<body>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-body.html) (corps), qui contient le corps principal du texte.
 
-Avant d’encoder le dialogue lui-même, nous plaçons le texte de la page dans un élément [`<div>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-div.html) (division), lui-même placé dans le [`<body>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-body.html), comme nous l'avons fait pour la carte postale de l'exemple précédent. Nous lui associons deux attributs : 
+Avant d’encoder le dialogue lui-même, nous plaçons le texte de la page dans un élément [`<div>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-div.html) (« division »), lui-même placé dans le [`<body>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-body.html), comme nous l'avons fait pour la carte postale de l'exemple précédent. Nous lui associons deux attributs : 
 
 1. Le premier, `@type`, prend la valeur `veillee`, pour indiquer qu'il s'agit d'une veillée du roman.
 2. Le second, `@n`, prend la valeur `16`, pour indiquer qu'il s'agit de la 16<sup>e</sup> veillée. Cela nous permet de situer le passage dans l'œuvre.
@@ -700,33 +698,44 @@ Dans le manuscrit de George Sand, il y a une seule forme de pagination. Nous tro
 
 En TEI, l'élément `<pb/>` (*page break*, saut de page) permet de marquer le passage d'une page à une autre. Cet élément, placé au début de la nouvelle page, c'est une borne (*milestone*), comme `<lb/>` (déjà mentionné dans notre exercice de la carte postale).
 
-Comme nous nous intéressons uniquement à ce qui a été écrit à la main dans cette page, nous choisissons de ne pas l’encoder. Mais si le numéro avait été manuscrit, nous aurions pu l'encoder de deux manières.
-
-La première consiste à utiliser `<pb/>` avec l'attribut `@n`. Dans ce cas, `<pb/>` marque le début de la page et `@n` précise son numéro. Cela donnerait :
+La première, c'est la manière la plus simple et la plus courante d'encoder une pagination et consiste à utiliser `<pb/>` avec l'attribut `@n`. Dans ce cas, `<pb/>` marque le début de la page et `@n` précise son numéro. Cela donnerait :
 
 ```xml
 <pb n="6"/>
 ```
 
-C'est la manière la plus simple et la plus courante d'encoder une pagination.
+La deuxième manière nous permet de montrer le fait que cette pagination n’ait pas été écrite par George Sand mais qu'elle vienne d’un archiviste. Nous pourrions utiliser l’élément [`<ab>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-ab.html) (« bloc anonyme ») avec l'attribut `@hand` (main). La TEI (Text Encoding Initiative) propose en effet [plusieurs façons](https://tei-c.org/release/doc/tei-p5-doc/fr/html/PH.html#PHDH) d’indiquer l’identité des personnes qui ont rédigé un document. En critique textuelle, on parle de « mains » lorsqu’il s’agit d’un texte manuscrit. L'attribut `@hand` peut-être utilisé dans de nombreux éléments TEI pour préciser cette responsabilité.
 
-La deuxième manière 
-Si nous souhaitions encoder le fait que cette pagination n’ait pas été écrite par George Sand mais vienne d’un archiviste, nous pourrions aussi utiliser l’élément `<ab>` (bloc anonyme) avec l'attribut `@hand` (main). La TEI (Text Encoding Initiative) propose en effet [plusieurs façons](https://tei-c.org/release/doc/tei-p5-doc/fr/html/PH.html#PHDH) d’indiquer l’identité des personnes qui ont rédigé un document. En critique textuelle, on parle de « mains » lorsqu’il s’agit d’un texte manuscrit. L'attribut `@hand` peut-être utilisé dans de nombreux éléments TEI pour préciser cette responsabilité.
-
-Pour l'utiliser, il faut d'abord définir à qui chaque « main » fait référence, dans un endroit du document prévu à cet effet. On peut utiliser pour cela l'élément `<standOff>`, placé entre le `<teiHeader>` et le `<text>`, suivi d'une liste de personnes (`<listPerson>`). Voici comment cela se présenterait :
+Pour l'utiliser, il faut d'abord définir à qui chaque « main » fait référence, dans un endroit du document prévu à cet effet. On peut utiliser pour cela l'élément [`<standOff>`](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ref-standOff.html) (_stand-off_, « à l'écart »), qui contient les informations qui ne font pas partie du texte lui-même mais qui sont nécessaires à son interprétation, comme la liste des personnes ayant contribué au document. Voici où il se situe et comment il se compose dans le schéma d'encodage :
 
 ```xml
-<standOff>
- <listPerson>
- <person xml:id="GS">
- <persName>George Sand</persName>
- </person>
- <person xml:id="LA">
- <name>L'archiviste</name>
- </person>
- </listPerson>
-</standOff>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <!-- Métadonnées : informations sur le document, l'œuvre, la source, etc. -->
+  </teiHeader>
+
+  <standOff>
+    <!-- Liste des personnes (mains) définies pour le document -->
+    <listPerson>
+      <person xml:id="GS">
+        <persName>George Sand</persName>
+      </person>
+      <person xml:id="LA">
+        <name>L'archiviste</name>
+      </person>
+    </listPerson>
+  </standOff>
+
+  <text>
+    <body>
+      <div type="veillee" n="16">
+<!-- Contenu du document  -->
+</body>
+  </text>
+</TEI>
 ```
+
+Comme nous pouvons observer, l'élément `<standOff>` se place entre le `<teiHeader>` et le `<text>`, et il est composé d'une liste de personnes ([`<listPerson>`](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ref-listPerson.html)).
 
 Cette liste permet de définir deux références auxquelles est attribué un identifiant unique avec l’attribut @xml:id ayant pour valeurs les initiales de chacun : 
 
@@ -735,31 +744,28 @@ Cette liste permet de définir deux références auxquelles est attribué un ide
 
 À noter que si nous souhaitions inclure des informations supplémentaires à leur sujet (années de naissance et de décès, profession, localisation géographique, etc.), nous pourrions le faire avec d’autres éléments[^11].
 
-Une fois ces définitions établies, on peut y faire référence ailleurs dans le document en utilisant leur valeur dans l'attribut, avec le signe `#` qui renvoie à un identifiant déjà défini. On écrira ainsi `@hand="#GS"` ou `@hand="#LA"`. Pour le texte écrit de la main de George Sand, cela donnerait donc :
+Une fois ces définitions établies, on peut y faire référence ailleurs dans le document en utilisant leur valeur dans l'attribut, avec le signe `#` qui renvoie à un identifiant déjà défini. On écrira ainsi `@hand="#GS"` ou `@hand="#LA"`. Cette seconde manière nous permet de distinguer précisément qui a écrit quoi[^12].
 
-```xml
-<ab hand="#GS">6</ab>
-```
+Pour cet exercice, nous utiliserons donc `<ab>` (bloc anonyme) plutôt que `<pb/>` car `<ab>` peut contenir du texte (ici le numéro « 6 ») et porter l'attribut @hand, ce qui permet d'attribuer explicitement ce numéro à l'archiviste, alors que <pb/> est un élément vide qui ne peut pas contenir de contenu textuel. Pour le numéro de page ajouté par l'archiviste, nous encodons :
 
-Pour le numéro de page ajouté par l'archiviste :
-
-```xml
+ ```xml
 <ab hand="#LA">6</ab>
 ```
 
-Cette seconde manière est plus complexe, mais elle permet de distinguer précisément qui a écrit quoi[^12].
-
-Comme annoncé plus haut, dans le cadre de notre encodage, nous avons choisi de nous concentrer uniquement sur le texte manuscrit et nous ne tiendrons donc pas compte du numéro de page tapé à la machine.
+Dans la partie suivante, nous pourrons utiliser ce que nous venons d'apprendre pour indiquer la main de George Sand dans le texte principal.
 
 #### 2. Le texte principal (vert clair)
 
-Le texte principal est constitué de l'ensemble des 28 lignes de la page 6 du manuscrit. Il forme une unité structurelle, encadrée en vert clair sur l'image de la présentation du document.
+Le texte principal est constitué de l'ensemble des 28 lignes de la page 6 du manuscrit. Il forme une unité structurelle, encadrée en vert clair sur l'image de la présentation du document. Cette écriture est celle de George Sand donc nous utiliserons l'attribut @hand avec la valeur #GS qui pointe vers l'identifiant déjà défini dans notre `<standOff>`. 
 
-Commençons par l'encoder avec les éléments que nous connaissons déjà : 
-- [`<p>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-p.html) (paragraphe),
-- [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-lb.html) (saut de ligne). Chaque ligne est numérotée avec l'attribut `@n`.
+Ensuite, nous continuons avec l'encodage des éléments que nous connaissons déjà : 
+- [`<p>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-p.html) (« paragraphe »),
+- [`<lb/>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-lb.html) (« saut de ligne »). Chaque ligne est numérotée avec l'attribut `@n`.
 
 ```xml
+<text>
+ <body>
+ <div type="veillee" n="16" @hand="#GS">
 <p>
   <lb n="1"/>—non, répondit <persName>Huriel</persName>, avec une grande assurance
   <lb n="2"/>à moins que Joseph ne soit mort si bien guéri
@@ -790,6 +796,9 @@ Commençons par l'encoder avec les éléments que nous connaissons déjà :
   <lb n="27"/>à moi, que je parte, car je répondrais trop mal
   <lb n="28"/>aux gens qui me demanderaient où a passé <persName>Malzac</persName>
 </p>
+</div>
+</body>
+</text>
 ```
 
 Plusieurs points méritent d'être soulignés concernant cette première version.
@@ -798,7 +807,22 @@ Premièrement, nous avons encodé le texte ligne par ligne avec [`<lb/>`](https:
 
 Deuxièmement, nous avons encodé les noms « Huriel », « Joseph », « Brulette » et « Malzac » avec l'élément [`<persName>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-persName.html) (_person name_, nom de personne), afin d'identifier les noms de personnes dans le texte.
 
-Enfin, si un mot est coupé en fin de ligne — ce qui n'est pas le cas dans notre page d'exemple, mais se produit sur d'autres pages de ce manuscrit —, on utilise l'attribut [`@break`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.global.html#tei_att.break) avec la valeur `no` pour indiquer que le mot continue sur la ligne suivante[^13]. 
+Enfin, si un mot est coupé en fin de ligne — ce qui n'est pas le cas dans notre page d'exemple, mais se produit sur d'autres pages de ce manuscrit —, on utilise l'attribut [`@break`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.global.html#tei_att.break) avec la valeur `no` pour indiquer que le mot continue sur la ligne suivante[^13]. Pour illustrer ceci, nous pouvons nous référér à la première page de la veillée seizième [disponible sur Gallica](https://gallica.bnf.fr/ark:/12148/btv1b525107009/f13.item) et et que nous pouvons voir dans l'image suivante.
+
+{% include figure.html filename="fr-tr-introduction-a-tei-2-14.png" alt="Visual description of figure image" caption="Figure 14. Extrait de la première page du manuscrit des Maîtres sonneurs (seizième veillée) uniquement utilisée comme exemple de l'élément line break égal no." %}
+
+Cet extrait est composé de cinq lignes, donc cinq éléments `<lb>`. Cependant, si nous regardons les mots en fin de ligne, nous remarquons que le mot « quelque » est divisé entre la quatrième et la cinquième ligne. Nous devons donc utiliser `<lb break="no"/>` pour l'indiquer à la machine.
+
+```xml
+<lb n="1"/>Huriel se signa en soupirant ; je fis comme lui, 
+<lb n="2"/>et, nous détournant de ce mauvais arbre, nous 
+<lb n="3"/>passâmes notre chemin.
+<lb n="4"/>J'aurais voulu lui dire, comme le carme, quel
+<lb n="5" break="no"/>que bonne parole pour le tranquilliser, car
+```
+
+Dans cet encodage, `<lb break="no"/>` de la cinquième ligne indique le saut de ligne qui ne marque pas une fin de mot car le mot « quelque » continue sur la ligne suivante. Sans cet attribut, le processeur XML comprendrait que « quel » et « que » sont deux mots distincts.
+
 
 #### 3. Les ratures avec mot visible (jaune)
 
@@ -833,21 +857,23 @@ Nous verrons dans la partie suivante comment encoder les ratures dont le contenu
 
 #### 4. Les ratures illisibles (rouge)
 
-Aux lignes 24 et 25, nous trouvons des ratures dont le contenu est impossible à déchiffrer. Ces ratures sont encadrées en rouge sur l'image.
+Aux lignes 24 et 25, nous trouvons une rature dont le contenu est impossible à déchiffrer. Cette rature commence au milieu de la ligne 24 et se termine au milieu de la ligne 25. Elle est encadrée en rouge sur l'image du manuscrit.
 
-La TEI nous offre l'élément [`<gap/>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-gap.html) (« lacune ») que nous avons utilisé dans l'exercice de la carte postale. Il sert à signaler qu'un passage du texte n'est pas lisible, ou n'a pas été transcrit. Cet élément n'a pas de contenu : on utilise donc sa forme auto-fermante. Il peut être imbriqué dans [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-del.html) pour indiquer qu'il s'agit d'un passage supprimé et illisible.
+La TEI nous offre l'élément [`<gap/>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-gap.html) (« lacune ») que nous avons utilisé dans l'exercice de la carte postale. Il sert à signaler qu'un passage du texte n'est pas lisible, ou n'a pas été transcrit. Cet élément n'a pas de contenu : on utilise donc sa forme auto-fermante. Il peut être imbriqué dans [`<del>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-del.html) (_deletion_, « suppression ») pour indiquer qu'il s'agit d'un passage supprimé.
+
+Nous pourrions également ajouter l'attribut [`@reason`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.global.html#tei_att.reason) (« raison ») est optionnel, mais il permet de documenter la raison de la lacune. Ici, il indique que la lacune est due à une rature illisible :
 
 ```xml
 <del><gap reason="rature illisible"/></del>
 ```
 
-L'attribut [`@reason`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-att.global.html#tei_att.reason) (raison) est optionnel, mais il permet de documenter la raison de la lacune. Ici, il indique que la lacune est due à une rature illisible.
+Comme la rature s'étend sur deux lignes, nous utilisons un seul `<del>` qui englobe les deux fragments, avec le `<lb n="25"/>` à l'intérieur. 
 
-Ces deux ratures s'intègrent dans le texte principal de la manière suivante :
+Dans l'exercice de la carte postale, nous avions déjà utilisé les attributs @unit et @quantity, mais avec des caractères (unit="chars") pour le cachet de Maillane. Ici, ils nous aideront à préciser que la rature couvre deux lignes avec la valeur « lignes » (unit="lines"), comme suit :
 
 ```xml
-<lb n="24"/>et, dans notre famille, personne n'est <del><gap reason="rature illisible"/></del>
-<lb n="25"/><del><gap reason="rature illisible"/></del> pressé de faire son
+<lb n="24"/>et, dans notre famille, personne n'est <del><gap reason="rature illisible" unit="lines" quantity="2"/>
+<lb n="25"/></del> pressé de faire son
 ```
 
 #### 5. Les substitutions (noir)
@@ -962,22 +988,36 @@ L'élément `<unclear>` peut prendre un attribut [`@cert`](https://tei-c.org/rel
 
 À la ligne 23, Huriel prononce une phrase qui est une citation biblique : « toutes choses sont en la main de Dieu ». Cette phrase est encadrée en marron sur l'image.
 
-La TEI nous offre l'élément [`<quote>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-quote.html) pour encoder une citation, c'est-à-dire un passage de texte attribué à quelqu'un d'autre que l'auteur du document.
+La TEI nous offre l'élément [`<quote>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-quote.html) (_quotation_, « citation ») pour encoder une citation, c'est-à-dire un passage de texte attribué à quelqu'un d'autre que l'auteur du document.
 
 ```xml
 <quote>toutes choses sont en la main de Dieu</quote>
 ```
 
-Dans le manuscrit, la citation n'est pas encadrée par des guillemets. Nous les ajoutons pour faciliter la lecture, et nous les encodons avec une balise que nous avons introduit tout à l'heure : [`<corr>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-corr.html). En effet, cet élément nous permet de signaler une intervention éditoriale de notre part :
+La TEI propose aussi l'élément [`<q>`](https://tei-c.org/release/doc/tei-p5-doc/fr/html/ref-q.html) (_quoted_), qui sert à encoder une citation en ligne (intégrée dans le fil du texte), contrairement à `<quote>` qui est généralement utilisé pour une citation en bloc. Dans notre cas, la citation est prononcée dans le dialogue, donc `<q>` serait également approprié. Cependant, nous analyserons le fonctionnement de `<quote>` car il permet d'associer la citation à sa source avec les éléments `<cit>` et `<bibl>`, ce qui enrichit notre documentation de l'encodage.
+
+La balise [`<cit>`](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ref-cit.html) (_cited quotation_, « citation ») regroupe la citation elle-même (`<quote>`) et sa référence bibliographique ([`<bibl>`](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ref-bibl.html)). Par exemple :
 
 ```xml
-<corr>« </corr><quote>toutes choses sont en la main de Dieu</quote><corr> »</corr>
+<cit>
+  <quote>toutes choses sont en la main de Dieu</quote>
+  <bibl>Citation biblique</bibl>
+</cit>
 ```
+
+Si la source de la citation se trouvait directement dans le manuscrit, par exemple en note de bas de page, nous pourrions l'encoder avec un élément [`<note>`](https://www.tei-c.org/release/doc/tei-p5-doc/fr/html/ref-note.html) (« note »). Avec l'attribut @place, nous pourrions préciser où se trouve cette note dans le manuscrit à l'aide des valeurs `foot` et `bottom` si elle était en bas de page. L'attribut @type permet quant à lui d'indiquer qu'il s'agit d'une note de type bibliographique. Voici l'exemple hypothétique :
+
+```xml
+<quote>toutes choses sont en la main de Dieu</quote><note place="foot" type="ref-bibliographique">Citation biblique</note>
+```
+
+Cependant, dans le manuscrit de George Sand, il n'y a aucune source indiquée. C'est pourquoi, nous restons simplement avec `<quote>` qui suffit largement pour encoder notre citation.
+
 
 Voici donc l'encodage de la ligne 23 :
 
 ```xml
-<lb n="23"/>rouge : <corr>« </corr><quote>toutes choses sont en la main de Dieu</quote><corr> »</corr> ;
+<lb n="23"/>rouge : <quote>toutes choses sont en la main de Dieu</quote> ;
 ```
 
 ☺ Nous avons fait le tour de tous les phénomènes énoncés !
@@ -989,37 +1029,47 @@ Voici [le code complet](https://github.com/programminghistorian/ph-submissions/t
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
- <teiHeader>
- <fileDesc>
- <titleStmt>
- <title>Les Maîtres sonneurs, 16e veillée, page 6 du manuscrit</title>
- <author>George Sand</author>
- </titleStmt>
- <publicationStmt>
-        <publisher>Y. Nataly Garzón Díaz</publisher>
-        <date when="2026">2026</date>
-<pubPlace>Mondeville, France</pubPlace>
-        <availability>
-          <p>Ce fichier d'encodage TEI peut être utilisé à des fins pédagogiques et non commerciales.</p>
-        </availability>
-      </publicationStmt>
- <sourceDesc>
- <biblStruct>
- <monogr>
- <author>George Sand</author>
- <title>Les Maîtres sonneurs</title>
- <imprint>
- <pubPlace>Paris</pubPlace>
- <date when="1857">1857</date>
- </imprint>
- </monogr>
- <ref target="https://gallica.bnf.fr/ark:/12148/btv1b525107009/f23.item.r=george%20sand%20les%20maitres%20sonneurs/>
- <note>Conditions d'utilisation : Cette œuvre est tombée dans le domaine public et provient des collections de la BnF. Ces contenus sont considérés, en vertu du code des relations entre le public et l’administration, comme étant des informations publiques et leur réutilisation s'inscrit dans le cadre des dispositions prévues aux articles L. 321-1 à L. 327-1 de ce code.</note>
-</biblStruct>
- </sourceDesc>
- </fileDesc>
-</teiHeader>
- <text>
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Les Maîtres sonneurs, 16e veillée, page 6 du manuscrit</title>
+                <author>George Sand</author>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>Yury Nataly GARZÓN DÍAZ</publisher>
+                <date when="2026">2026</date>
+                <pubPlace>Mondeville, France</pubPlace>
+                <availability>
+                    <p>Ce fichier d'encodage TEI peut être utilisé à des fins pédagogiques et non commerciales.</p>
+                </availability>
+            </publicationStmt>
+            <sourceDesc>
+                <biblStruct>
+                    <monogr>
+                        <author>George Sand</author>
+                        <title>Les Maîtres sonneurs</title>
+                        <imprint>
+                            <pubPlace>Paris</pubPlace>
+                            <date when="1857">1857</date>
+                        </imprint>
+                    </monogr>
+                    <ref target="https://gallica.bnf.fr/ark:/12148/btv1b525107009/f23.item.r=george%20sand%20les%20maitres%20sonneurs"/>
+                        <note>Conditions d'utilisation : Cette œuvre est tombée dans le domaine public et provient des collections de la BnF. Ces contenus sont considérés, en vertu du code des relations entre le public et l’administration, comme étant des informations publiques et leur réutilisation s'inscrit dans le cadre des dispositions prévues aux articles L. 321-1 à L. 327-1 de ce code.</note>
+                    </biblStruct>
+                </sourceDesc>
+            </fileDesc>
+        </teiHeader>
+ <standOff>
+        <listPerson>
+            <person xml:id="GS">
+                <persName>George Sand</persName>
+            </person>
+            <person xml:id="LA">
+                <name>L'archiviste</name>
+            </person>
+        </listPerson>
+    </standOff>
+<text>
  <body>
  <div type="veillee" n="16">
  <p>

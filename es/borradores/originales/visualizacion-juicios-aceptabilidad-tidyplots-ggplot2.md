@@ -44,10 +44,10 @@ Los juicios de aceptabilidad presentan varias características que condicionan s
 
 ### Objetivos de la lección
 Esta lección tiene los siguientes objetivos:   
-(1) demostrar cómo se pueden visualizar los datos lingüísticos (recogidos mediante una prueba de juicios de aceptabilidad) con el paquete `tidyplots` y en qué situaciones conviene complementar `tidyplots` con el paquete `ggplot2`;  
-(2) ilustrar cómo se pueden crear diagramas de dispersión, gráficos de barras y gráficos de violín con el paquete `tidyplots`; 
-(3) mostrar cómo personalizar colores, etiquetas y temas de los gráficos y cómo crear gráficos facetados; y  
-(4) ejemplificar cómo analizar dichos datos mediante modelos lineales mixtos de enlace acumulativo.  
+(1) Demostrar cómo se pueden visualizar los datos lingüísticos (recogidos mediante una prueba de juicios de aceptabilidad) con el paquete `tidyplots` y en qué situaciones conviene complementar `tidyplots` con el paquete `ggplot2`.  
+(2) Ilustrar cómo se pueden crear diagramas de dispersión, gráficos de barras y gráficos de violín con el paquete `tidyplots`. 
+(3) Mostrar cómo personalizar colores, etiquetas y temas de los gráficos y cómo crear gráficos facetados.  
+(4) Ejemplificar cómo analizar dichos datos mediante modelos lineales mixtos de enlace acumulativo.  
 
 ### Panorama de herramientas: `tidyplots` frente a `ggplot2` 
 
@@ -55,7 +55,7 @@ Esta lección utiliza dos herramientas complementarias:
 
 `tidyplots` es un paquete de R construido sobre `ggplot2` que proporciona una interfaz simplificada y encadenable mediante el operador `|>`. Está diseñado para generar rápidamente gráficos de alta calidad con poco código, lo que lo hace especialmente útil en la fase exploratoria del análisis. Sus funciones cubren los tipos de gráficos más habituales en ciencias sociales y lingüística experimental: gráficos de violín, gráficos de barras con barras de error, diagramas de caja y gráficos de dispersión.  
 
-`ggplot2` es el sistema de visualización de referencia en R, basado en la [gramática de gráficos](https://perma.cc/26U2-6WBQ). Ofrece un control total sobre cada elemento del gráfico, lo que lo hace indispensable para publicaciones, para tipos de gráficos no disponibles en `tidyplots` (como la matriz de gráficos de dispersión) y para personalizaciones avanzadas. Si quieres aprender más sobre las ventajas de utilizar `ggplot2`, puedes consultar la sección [Ventajas de ggplot2](https://perma.cc/Y8T6-PCXV) de la lección [Visualizando datos urbanos y demográficos en R con ggplot2](https://perma.cc/3T7Y-CUAZ) de *Programming Historian en español*. 
+`ggplot2` es el sistema de visualización de referencia en R, basado en la [gramática de gráficos](https://perma.cc/26U2-6WBQ). Ofrece un control total sobre cada elemento del gráfico, lo que lo hace indispensable para publicaciones, para tipos de gráficos no disponibles en `tidyplots` (como la matriz de gráficos de dispersión) y para personalizaciones avanzadas. Si quieres aprender más sobre las ventajas de utilizar `ggplot2`, puedes consultar la sección [Ventajas de ggplot2](/es/lecciones/datos-urbanos-demograficos-r-ggplot2#ventajas-de-ggplot2) traducción por de la lección [Visualizando datos urbanos y demográficos en R con ggplot2](/es/lecciones/datos-urbanos-demograficos-r-ggplot2) de Igor Sosa Mayor y Nabeel Siddiqui. 
 
 ### Más allá del caso de estudio: otros contextos de aplicación
 
@@ -75,7 +75,7 @@ En todos estos contextos, la pregunta de investigación es la misma: ¿cómo var
 
 ## Estudio de caso integrador: descripción del estudio y del conjunto de datos
 
-Para ilustrar la visualización y el análisis de datos, utilizarás un conjunto de datos del campo de ASL. Este conjunto de datos proviene de un estudio sobre la aceptabilidad de la alternancia aspectual pretérito perfecto simple (PPS) y pretérito perfecto compuesto (PPC) en interacción con modificadores adverbiales de distancia temporal en español como L2. Los participantes son 60 aprendientes eslovacos de español de nivel avanzado y 20 hablantes nativos de español peninsular. Todos evaluaron en una escala Likert de 7 puntos la aceptabilidad de 18 pares de oraciones que combinaban dos tiempos verbales: el PPS (*canté*) y el PPC (*he cantado*) con tres tipos de modificadores temporales: los modificadores temporales que aluden a anterioridad inmediata (por ejemplo, *hace un rato/hace dos horas/hace unas horas*), los modificadores temporales que aluden a anterioridad más lejana (por ejemplo, *hace dos meses/hace unos meses/hace tres semanas*) y los modificadores temporales que aluden al momento no terminado (por ejemplo, *hoy/esta mañana/esta semana*). El experimento se diseñó con la plataforma [L-rex](https://www.l-rex.de) y los datos se recogieron en línea. Los participantes accedieron a la tarea mediante un enlace y, tras leer y aceptar el consentimiento informado, leyeron en la pantalla 54 oraciones, de las cuales 18 eran experimentales y 36 distractores. Las oraciones se presentaron en orden aleatorio, de modo que solo una oración era visible en la pantalla a la vez. La tarea no fue temporizada y los participantes valoraron la aceptabilidad de cada oración en una escala Likert de siete puntos (1 = completamente inaceptable, 7 = completamente aceptable). Dentro del grupo de los aprendientes, las diferencias individuales de interés son:
+Para ilustrar la visualización y el análisis de datos, utilizarás un conjunto de datos del campo de ASL. Este conjunto de datos proviene de un estudio sobre la aceptabilidad de la alternancia aspectual pretérito perfecto simple (PPS) y pretérito perfecto compuesto (PPC) en interacción con modificadores adverbiales de distancia temporal en español como L2. Los participantes son 60 aprendientes eslovacos de español de nivel avanzado y 20 hablantes nativos de español peninsular. Todos evaluaron en una escala Likert de 7 puntos la aceptabilidad de 18 pares de oraciones que combinaban dos tiempos verbales: el PPS (*canté*) y el PPC (*he cantado*) con tres tipos de modificadores temporales: los modificadores temporales que aluden a anterioridad inmediata (por ejemplo, *hace un rato/hace dos horas/hace unas horas*), los modificadores temporales que aluden a anterioridad más lejana (por ejemplo, *hace dos meses/hace unos meses/hace tres semanas*) y los modificadores temporales que aluden al momento no terminado (por ejemplo, *hoy/esta mañana/esta semana*). El experimento se diseñó con la plataforma [L-rex](https://perma.cc/G5H4-7UYX) y los datos se recogieron en línea. Los participantes accedieron a la tarea mediante un enlace y, tras leer y aceptar el consentimiento informado, leyeron en la pantalla 54 oraciones, de las cuales 18 eran experimentales y 36 distractores. Las oraciones se presentaron en orden aleatorio, de modo que solo una oración era visible en la pantalla a la vez. La tarea no fue temporizada y los participantes valoraron la aceptabilidad de cada oración en una escala Likert de siete puntos (1 = completamente inaceptable, 7 = completamente aceptable). Dentro del grupo de los aprendientes, las diferencias individuales de interés son:
 - `instruction`: instrucción bilingüe versus clases de ELE (variable categórica nominal)
 - `aoa` (age of acquisition): edad de adquisición del español (variable continua)
 - `years_learning`: años de aprendizaje de español (variable continua)
@@ -110,7 +110,7 @@ A continuación, carga los paquetes:
 library(tidyverse)
 library(tidyplots)
 ```
-Para poder seguir esta lección, descarga el archivo [datos_aceptabilidad.csv](https://github.com/programminghistorian/ph-submissions/tree/gh-pages/assets/visualizacion-juicios-aceptabilidad-tidyplots-ggplot2/datos_aceptabilidad.csv), y guárdalo en tu ordenador. Después, establece el directorio de trabajo (indicándole a R en qué carpeta del ordenador está guardado el archivo) y guárdalo con el nombre `datos`:   
+Para poder seguir esta lección, descarga el archivo [datos_aceptabilidad.csv](/assets/visualizacion-juicios-aceptabilidad-tidyplots-ggplot2/datos_aceptabilidad.csv), y guárdalo en tu ordenador. Después, establece el directorio de trabajo (indicándole a R en qué carpeta del ordenador está guardado el archivo) y guárdalo con el nombre `datos`:   
 
 ```r
 setwd("/Users/zuzana/Documents") 
@@ -144,14 +144,14 @@ resumen <- datos |>
   )
   resumen
 ```
-Puedes encontrar más información sobre el paquete `dplyr` en la sección [¿Qué es dplyr?](https://programminghistorian.org/es/lecciones/administracion-de-datos-en-r#qu%C3%A9-es-dplyr) de la lección de *Programming Historian en español* titulada [Administración de datos en R](https://programminghistorian.org/es/lecciones/administracion-de-datos-en-r).
+Puedes encontrar más información sobre el paquete `dplyr` en la sección [¿Qué es dplyr?](/es/lecciones/administracion-de-datos-en-r#qué-es-dplyr) de la lección de Nabeel Siddiqui titulada [Administración de datos en R](/es/lecciones/administracion-de-datos-en-r).
 
 ## Gráficos rápidos con `tidyplots` 
 
 ### Filosofía de `tidyplots` 
 
 Aunque `ggplot2` es la opción estándar para la visualización de datos, el paquete `tidyplots`, desarrollado por Jan Broder Engler (2025), representa una excelente opción para visualizar los datos en ASL debido a su facilidad de uso y su estilo limpio y orientado a publicaciones científicas. `tidyplots` es especialmente apropiado tanto para los estudiantes como para los investigadores en ASL debido a su código más conciso, su gramática simplificada y su curva de aprendizaje más baja en comparación con `ggplot2`. 
-En [la página oficial de tidyplots](https://jbengler.github.io/tidyplots/articles/Visualizing-data.html) se encuentran tres artículos que resumen la guía completa para crear y personalizar gráficos con este paquete: [Visualizing data](https://perma.cc/3KYT-4GAC), [Advanced plotting](https://perma.cc/4Q7B-EDXR) y [Color schemes](https://perma.cc/9FTX-XXLP).[^1]  
+En [la página oficial de tidyplots](https://perma.cc/TJV7-DA3W) se encuentran tres artículos que resumen la guía completa para crear y personalizar gráficos con este paquete (solo disponible en inglés): [Visualizing data](https://perma.cc/3KYT-4GAC), [Advanced plotting](https://perma.cc/4Q7B-EDXR) y [Color schemes](https://perma.cc/9FTX-XXLP).[^1]  
 
 La estructura básica de `tidyplots` es:
 
@@ -321,7 +321,7 @@ ggplot(datos, aes(x = variable_x, y = variable_y, color = grupo)) +
   labs(x = "etiqueta x", y = "etiqueta y") +
   theme_classic()
 ```
-Para aprender a visualizar los gráficos que has visto en esta lección hasta ahora (gráficos de dispersión, diagramas de barras y diagramas de caja) con `ggplot2`, te recomendamos la lección de *Programming Historian* [Visualizing Urban and Demographic data in R with ggplot2](https://programminghistorian.org/en/lessons/urban-demographic-data-r-ggplot2). Si te gustaría aprender cómo organizar tus datos en el formato `tidy` y cómo utilizar el paquete `dplyr` para manipular tus datos, te recomendamos la lección [Data Wrangling and Management in R](https://programminghistorian.org/en/lessons/data-wrangling-and-management-in-r) de *Programming Historian*. 
+Para aprender a visualizar los gráficos que has visto en esta lección hasta ahora (gráficos de dispersión, diagramas de barras y diagramas de caja) con `ggplot2`, te recomendamos la lección de Igor Sosa Mayor y Nabeel Siddiqui [Visualizando datos urbanos y demográficos en R con ggplot2](/es/lecciones/datos-urbanos-demograficos-r-ggplot2). Si te gustaría aprender cómo organizar tus datos en el formato `tidy` y cómo utilizar el paquete `dplyr` para manipular tus datos, te recomendamos la lección [Administración de datos en R](/es/lecciones/administracion-de-datos-en-r) de Nabeel Siddiqui. 
 
 En la siguiente sección verás algunos gráficos para ejemplificar cómo puedes complementar `tidyplots` con `ggplot2` o recurrir a `ggplot2` para combinar múltiples tipos de geometrías o facetas en dos dimensiones (filas y columnas). 
  
@@ -366,7 +366,7 @@ El resultado de este código es el siguiente gráfico:
 
 ### Faceting con `facet_grid` para comparar dos factores
 
-En esta lección has visto que `tidyplots` te permite incorporar facetas para dividir el gráfico en paneles mediante la [función `split_plot()`](https://jbengler.github.io/tidyplots/articles/Advanced-plotting.html#multiplot-layouts), lo que facilita la comparación visual entre grupos. Sin embargo, si quieres crear un gráfico de violín parecido a la Figura 3, pero prefieres dividirlo en una cuadrícula de paneles según dos variables simultáneamente (una en filas y otra en columnas), necesitarás recurrir a la [función `facet_grid()` de `ggplot2`](https://perma.cc/ZV5M-K8RP). Esto es muy útil cuando se quiere visualizar la interacción entre el tiempo verbal (filas) y el tipo de instrucción (columnas) para los aprendientes en un solo gráfico:
+En esta lección has visto que `tidyplots` te permite incorporar facetas para dividir el gráfico en paneles mediante la [función `split_plot()`](https://perma.cc/8BSM-TE8T), lo que facilita la comparación visual entre grupos. Sin embargo, si quieres crear un gráfico de violín parecido a la Figura 3, pero prefieres dividirlo en una cuadrícula de paneles según dos variables simultáneamente (una en filas y otra en columnas), necesitarás recurrir a la [función `facet_grid()` de `ggplot2`](https://perma.cc/ZV5M-K8RP). Esto es muy útil cuando se quiere visualizar la interacción entre el tiempo verbal (filas) y el tipo de instrucción (columnas) para los aprendientes en un solo gráfico:
 
 ```r
 matrix <- datos |>
@@ -442,7 +442,7 @@ Los modelos mixtos son apropiados cuando se cumplen una o más de las siguientes
 - Trabajas con muestras de participantes e ítems que son representativas de poblaciones más amplias y quieres generalizar las conclusiones más allá de los participantes e ítems concretos del estudio.
 - La variabilidad entre unidades (participantes, ítems, grupos) es grande y podría enmascarar o inflar los efectos de interés.
 
-El artículo [Using Mixed Effects Models to Analyze Acceptability Ratings](https://perma.cc/62MF-7NPZ) ofrece un tutorial detallado en inglés sobre cómo utilizar los modelos de efectos mixtos para analizar juicios de aceptabilidad, mientras que en el artículo [Rating norms should be calculated from cumulative link mixed effects models](https://perma.cc/4J46-C26J) puedes encontrar una explicación detallada de por qué los datos de escalas Likert deberían analizarse utilizando modelos mixtos lineales acumulativos (CLMM).
+El artículo [Using Mixed Effects Models to Analyze Acceptability Ratings](https://perma.cc/62MF-7NPZ) (en inglés) ofrece un tutorial detallado en inglés sobre cómo utilizar los modelos de efectos mixtos para analizar juicios de aceptabilidad, mientras que en el artículo [Rating norms should be calculated from cumulative link mixed effects models](https://perma.cc/4J46-C26J) (en inglés) puedes encontrar una explicación detallada de por qué los datos de escalas Likert deberían analizarse utilizando modelos mixtos lineales acumulativos (CLMM).
 
 ### Efectos aleatorios: interceptos y pendientes
 
@@ -477,7 +477,7 @@ datos_aprendientes$years_learning_s <- as.numeric(scale(datos_aprendientes$years
 #### Ajuste y selección del modelo 1
 
 El primer modelo compara hablantes nativos y aprendientes, incluyendo como efectos fijos el grupo, y también el tiempo verbal y el tipo de modificador adverbial así como su interacción. 
-Con respecto a la especificación de los efectos aleatorios, te sugerimos seguir las recomendaciones de [Barr et al. (2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3881361/) sobre estructuras de efectos aleatorios máximas (especificar la estructura máxima justificada teóricamente para el diseño experimental). En un experimento con tu diseño (cada participante evaluó ítems en ambos tiempos verbales en combinación con los tres tipos de modificadores adverbiales), esto significa que incluirás un intercepto aleatorio y pendientes aleatorias para el tiempo verbal, el tipo de adverbio y su interacción, agrupados por el participante  `(1 + tense * adverb_type | participant_id)`. Para controlar la variabilidad asociada a los ítems lingüísticos, añadirás un intercepto aleatorio por ítem  `(1 | item_id)`. La variable `group` no se incluyó como pendiente aleatoria porque cada participante pertenece a un único grupo, por lo cual su efecto no varía dentro de cada participante:  
+Con respecto a la especificación de los efectos aleatorios, te sugerimos seguir las recomendaciones de [Barr et al. (2013)](https://doi.org/10.1016/j.jml.2012.11.001) (en inglés) sobre estructuras de efectos aleatorios máximas (especificar la estructura máxima justificada teóricamente para el diseño experimental). En un experimento con tu diseño (cada participante evaluó ítems en ambos tiempos verbales en combinación con los tres tipos de modificadores adverbiales), esto significa que incluirás un intercepto aleatorio y pendientes aleatorias para el tiempo verbal, el tipo de adverbio y su interacción, agrupados por el participante  `(1 + tense * adverb_type | participant_id)`. Para controlar la variabilidad asociada a los ítems lingüísticos, añadirás un intercepto aleatorio por ítem  `(1 | item_id)`. La variable `group` no se incluyó como pendiente aleatoria porque cada participante pertenece a un único grupo, por lo cual su efecto no varía dentro de cada participante:  
 
 ```r
 modelo1.1 <- clmm(
@@ -639,7 +639,7 @@ contrasts(datos$instruction)
 
 ```
 Finalmente, ajusta el modelo como has visto en la sección *Ajuste y selección del modelo 1*.
-Los coeficientes de los modelos y su interpretación dependen de la codificación de los predictores. Para aprender más sobre los tipos de codificación de las variables categóricas  mencionados en esta sección, te recomendamos leer el recurso [Coding schemes for categorical variables](https://perma.cc/5ZAS-XZ7U). Y, si quieres aprender cómo interpretar los coeficientes de los modelos con diferentes tipos de codificación, puedes consultar el artículo [Contrast coding choices in a decade of mixed models](https://perma.cc/2DC9-TWQY). 
+Los coeficientes de los modelos y su interpretación dependen de la codificación de los predictores. Para aprender más sobre los tipos de codificación de las variables categóricas  mencionados en esta sección, te recomendamos leer el recurso [Coding schemes for categorical variables](https://perma.cc/5ZAS-XZ7U). Y, si quieres aprender cómo interpretar los coeficientes de los modelos con diferentes tipos de codificación, puedes consultar el artículo [Contrast coding choices in a decade of mixed models](https://perma.cc/2DC9-TWQY) (en inglés). 
 
 ## ¿Qué revelan los gráficos que las tablas no muestran?
 
@@ -651,27 +651,27 @@ Del mismo modo, los diagramas de dispersión con líneas de tendencia (Figura 8)
 
 ## Referencias
 
-- Alkain Arizmendi, Maddi, María del Pilar García Mayo, and Leona Polyanskaya. "L3 Regressive Transfer: A Study of Null Objects in the Basque and Spanish Grammars of Advanced L3 English Speakers." *International Journal of Applied Linguistics* 36, no. 3 (2026): 2565–2578. https://doi.org/10.1111/ijal.70090.
-- Arechabaleta Regulez, Begoña, and Silvina Montrul. "Production, Acceptability, and Online Comprehension of Spanish Differential Object Marking by Heritage Speakers and L2 Learners." *Frontiers in Psychology* 14 (2023): 1106613. https://doi.org/10.3389/fpsyg.2023.1106613
-- Badiola, Lucia, Rodrigo Delgado, Ariane Sande, and Sara Stefanich. "Code-switching Attitudes and their Effects on Acceptability Judgment Tasks." *Linguistic Approaches to Bilingualism* 8, no. 1 (2018): 5-24. https://doi.org/10.1075/lab.16006.bad
-- Barr, Dale J., Roger Levy, Christoph Scheepers, and Harry J. Tily. "Random Effects Structure for Confirmatory Hypothesis Testing: Keep it Maximal." *Journal of Memory and Language* 68, no. 3 (2013): 255-278. https://doi.org/10.1016/j.jml.2012.11.001.
-- Brehm, Laurel, and Phillip M. Alday. "Contrast Coding Choices in a Decade of Mixed Models." *Journal of Memory and Language* 125 (2022): 104334. https://doi.org/10.1016/j.jml.2022.104334
-- Bross, Fabian. Acceptability Ratings in Linguistics: A Practical Guide to Grammaticality Judgments, Data Collection, and Statistical Analysis. Version 1.0. Mimeo, 2019. Online: www.fabianbross.de/acceptabilityratings.pdf
-- Dominiccini, Eduardo. "Las Intuiciones y la Aceptabilidad en la Interfaz Semántica-Pragmática." *Saga. Revista de Letras* 7 (2017): 148-184. https://doi.org/10.35305/sa.vi7.208
-- Engler, Jan Broder. "Tidyplots Empowers Life Scientists with Easy Code‐based Data Visualization." *Imeta* 4, no. 2 (2025): e70018. https://doi.org/10.1002/imt2.70018
-- Formoso, Jessica. "Modelos Mixtos de Enlace Acumulativo (CLMM): Un Tutorial Paso a Paso en R". Zenodo, (2026, April 7). https://doi.org/10.5281/zenodo.19445681
-- García Mayo, María del Pilar. "Age, Length of Exposure and Grammaticality Judgements in the Acquisition of English as a Foreign Language." In *Age and the Acquisition of English as a Foreign Language*, edited by María del Pilar García Mayo and María Luisa García Lecumberri, 94–115. Clevedon: Multilingual Matters, 2003
-- Gondra, Ager. "Null Direct Object Clitics in Basque Spanish: A Study Across Four Generations." *Studies in Hispanic and Lusophone Linguistics* 14, no. 2 (2021): 349-384. https://doi.org/10.1515/shll-2021-2048 
-- González Alonso, Jorge, Julian Villegas, and María del Pilar García Mayo. "English Compound and Non-compound Processing in Bilingual and Multilingual Speakers: Effects of Dominance and Sequential Multilingualism." *Second Language Research* 32, no. 4 (2016): 503-535. https://doi.org/10.1177/0267658316642819
-- Heisig, Jan Paul, and Merlin Schaeffer. "Why You Should Always Include a Random Slope for the Lower-level Variable Involved in a Cross-level Interaction." *European Sociological Review* 35, no. 2 (2019): 258-279. https://doi.org/10.1093/esr/jcy053
-- Langsford, Steven, Amy Perfors, Andrew T. Hendrickson, Lauren A. Kennedy, and Danielle J. Navarro. "Quantifying Sentence Acceptability Measures: Reliability, Bias, and Variability." *Glossa: A Journal of General Linguistics* 3, no. 1 (2018): 37. https://doi.org/10.5334/gjgl.396
-- Leimkuhler, Isabelle. "Directness in Peninsular Spanish Requests: Native Speaker and Language Learner Perceptions." Master's thesis, University of Georgia, 2025. https://openscholar.uga.edu/record/27336?v=pdf 
-- Matuschek, Hannes, Reinhold Kliegl, Shravan Vasishth, Harald Baayen, and Douglas Bates. "Balancing Type I Error and Power in Linear Mixed Models." *Journal of Memory and Language* 94 (2017): 305-315. https://doi.org/10.1016/j.jml.2017.01.001. 
+- Alkain Arizmendi, Maddi, María del Pilar García Mayo, and Leona Polyanskaya. "L3 Regressive Transfer: A Study of Null Objects in the Basque and Spanish Grammars of Advanced L3 English Speakers." *International Journal of Applied Linguistics* 36, no. 3 (2026): 2565–2578. [https://doi.org/10.1111/ijal.70090](https://doi.org/10.1111/ijal.70090).
+- Arechabaleta Regulez, Begoña, and Silvina Montrul. "Production, Acceptability, and Online Comprehension of Spanish Differential Object Marking by Heritage Speakers and L2 Learners." *Frontiers in Psychology* 14 (2023): 1106613. [https://doi.org/10.3389/fpsyg.2023.1106613](https://doi.org/10.3389/fpsyg.2023.1106613).
+- Badiola, Lucia, Rodrigo Delgado, Ariane Sande, and Sara Stefanich. "Code-switching Attitudes and their Effects on Acceptability Judgment Tasks." *Linguistic Approaches to Bilingualism* 8, no. 1 (2018): 5-24. [https://doi.org/10.1075/lab.16006.bad](https://doi.org/10.1075/lab.16006.bad).
+- Barr, Dale J., Roger Levy, Christoph Scheepers, and Harry J. Tily. "Random Effects Structure for Confirmatory Hypothesis Testing: Keep it Maximal." *Journal of Memory and Language* 68, no. 3 (2013): 255-278. [https://doi.org/10.1016/j.jml.2012.11.001](https://doi.org/10.1016/j.jml.2012.11.001).
+- Brehm, Laurel, and Phillip M. Alday. "Contrast Coding Choices in a Decade of Mixed Models." *Journal of Memory and Language* 125 (2022): 104334. [https://doi.org/10.1016/j.jml.2022.104334](https://doi.org/10.1016/j.jml.2022.104334).
+- Bross, Fabian. Acceptability Ratings in Linguistics: A Practical Guide to Grammaticality Judgments, Data Collection, and Statistical Analysis. Version 1.0. Mimeo, 2019. [www.fabianbross.de/acceptabilityratings.pdf](https://perma.cc/8YH4-CSEP)
+- Dominiccini, Eduardo. "Las Intuiciones y la Aceptabilidad en la Interfaz Semántica-Pragmática." *Saga. Revista de Letras* 7 (2017): 148-184. [https://doi.org/10.35305/sa.vi7.208](https://doi.org/10.35305/sa.vi7.208).
+- Engler, Jan Broder. "Tidyplots Empowers Life Scientists with Easy Code‐based Data Visualization." *Imeta* 4, no. 2 (2025): e70018. [https://doi.org/10.1002/imt2.70018](https://doi.org/10.1002/imt2.70018).
+- Formoso, Jesica. "Modelos Mixtos de Enlace Acumulativo (CLMM): Un Tutorial Paso a Paso en R". Zenodo, (2026, April 7). [https://doi.org/10.5281/zenodo.19445681](https://doi.org/10.5281/zenodo.19445681).
+- García Mayo, María del Pilar. "Age, Length of Exposure and Grammaticality Judgements in the Acquisition of English as a Foreign Language." In *Age and the Acquisition of English as a Foreign Language*, edited by María del Pilar García Mayo and María Luisa García Lecumberri, 94–115. Clevedon: Multilingual Matters, 2003.
+- Gondra, Ager. "Null Direct Object Clitics in Basque Spanish: A Study Across Four Generations." *Studies in Hispanic and Lusophone Linguistics* 14, no. 2 (2021): 349-384. [https://doi.org/10.1515/shll-2021-2048](https://doi.org/10.1515/shll-2021-2048).
+- González Alonso, Jorge, Julian Villegas, and María del Pilar García Mayo. "English Compound and Non-compound Processing in Bilingual and Multilingual Speakers: Effects of Dominance and Sequential Multilingualism." *Second Language Research* 32, no. 4 (2016): 503-535. [https://doi.org/10.1177/0267658316642819](https://doi.org/10.1177/0267658316642819).
+- Heisig, Jan Paul, and Merlin Schaeffer. "Why You Should Always Include a Random Slope for the Lower-level Variable Involved in a Cross-level Interaction." *European Sociological Review* 35, no. 2 (2019): 258-279. [https://doi.org/10.1093/esr/jcy053](https://doi.org/10.1093/esr/jcy053).
+- Langsford, Steven, Amy Perfors, Andrew T. Hendrickson, Lauren A. Kennedy, and Danielle J. Navarro. "Quantifying Sentence Acceptability Measures: Reliability, Bias, and Variability." *Glossa: A Journal of General Linguistics* 3, no. 1 (2018): 37. [https://doi.org/10.5334/gjgl.396](https://doi.org/10.5334/gjgl.396).
+- Leimkuhler, Isabelle. "Directness in Peninsular Spanish Requests: Native Speaker and Language Learner Perceptions." Master's thesis, University of Georgia, 2025. [https://openscholar.uga.edu/record/27336?v=pdf](https://perma.cc/4TG8-B39E).
+- Matuschek, Hannes, Reinhold Kliegl, Shravan Vasishth, Harald Baayen, and Douglas Bates. "Balancing Type I Error and Power in Linear Mixed Models." *Journal of Memory and Language* 94 (2017): 305-315. [https://doi.org/10.1016/j.jml.2017.01.001](https://doi.org/10.1016/j.jml.2017.01.001). 
 - Sprouse, Jon. "Acceptability Judgments and Grammaticality, Prospects and Challenges." *Syntactic Structures After 60* (2018): 195-224. 
 - Schütze, Carson T., and Jon Sprouse. "Judgment Data." In *Research Methods in Linguistics*, edited by Robert J. Podesva and Devyani Sharma, 27-50. Cambridge: Cambridge University Press, 2013.
-- Taylor, Jack E., Guillaume A. Rousselet, Christoph Scheepers, and Sara C. Sereno. "Rating Norms Should be Calculated from Cumulative Link Mixed Effects Models." *Behavior Research Methods* 55, no. 5 (2023): 2175-2196. https://doi.org/10.3758/s13428-022-01814-7
-- Toquero Unanue, Jasna, and María del Pilar García Mayo. "El Morfema–s en AICLE e ILE: La Estructura de la DP y las Tareas con/sin Límite de Tiempo." *Porta Linguarum. An International Journal of Foreign Language Teaching and Learning* 43 (2025): 183-198. https://doi.org/10.30827/portalin.vi43.30409  
-- Vyatkina, Nina, Hagen Hirschmann, and Felix Golcher. "Syntactic Modification at Early Stages of L2 German Writing Development: A Longitudinal Learner Corpus Study." *Journal of Second Language Writing* 29 (2015): 28-50. https://doi.org/10.1016/j.jslw.2015.06.006 
+- Taylor, Jack E., Guillaume A. Rousselet, Christoph Scheepers, and Sara C. Sereno. "Rating Norms Should be Calculated from Cumulative Link Mixed Effects Models." *Behavior Research Methods* 55, no. 5 (2023): 2175-2196. [https://doi.org/10.3758/s13428-022-01814-7](https://doi.org/10.3758/s13428-022-01814-7).
+- Toquero Unanue, Jasna, and María del Pilar García Mayo. "El Morfema–s en AICLE e ILE: La Estructura de la DP y las Tareas con/sin Límite de Tiempo." *Porta Linguarum. An International Journal of Foreign Language Teaching and Learning* 43 (2025): 183-198. [https://doi.org/10.30827/portalin.vi43.30409](https://doi.org/10.30827/portalin.vi43.30409).  
+- Vyatkina, Nina, Hagen Hirschmann, and Felix Golcher. "Syntactic Modification at Early Stages of L2 German Writing Development: A Longitudinal Learner Corpus Study." *Journal of Second Language Writing* 29 (2015): 28-50. [https://doi.org/10.1016/j.jslw.2015.06.006](https://doi.org/10.1016/j.jslw.2015.06.006). 
 
 ---
 
@@ -679,9 +679,7 @@ Del mismo modo, los diagramas de dispersión con líneas de tendencia (Figura 8)
 
 ## Notas
 [^1]: Los requisitos para usar `tidyplots` son: 1. una versión reciente de R (3.6.0 o superior), 2. una versión reciente de `ggplot2` (≥ 3.5.0), 3. tener los datos estructurados en formato *tidy*, es decir, cada variable debe tener su propia columna, cada observación debe tener su propia fila y cada valor debe tener su propia celda. Si los datos están en un formato amplio o desordenado, será necesario reformatearlos primero (por ejemplo, usando `tidyr`).
-[^2]: Los esquemas de colores de `tidyplots` están disponibles en [la página oficial de tidyplots](https://jbengler.github.io/tidyplots/articles/Color-schemes.html)
-[^3]: Debido a que el modelo más complejo (`modelo1.1`) no mostró problemas de convergencia ni singularidad, también podrían reportarse los resultados de este modelo (los modelos 1.1 y 1.2 muestran que los mismos efectos e interacciones son estadísticamente significativos). La decisión de seleccionar el modelo con la estructura de los efectos aleatorios máxima, recomendada por [Barr et al. (2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3881361/) versus mediante la selección del modelo recomendado por [Matuschek et al. (2017)],(https://www.sciencedirect.com/science/article/pii/S0749596X17300013) depende de varios factores: el tamaño de la muestra, la complejidad del diseño experimental, el objetivo del análisis, etc., sobre los cuales puedes leer detalladamente en los dos artículos.
+[^2]: Los esquemas de colores de `tidyplots` están disponibles en [la página oficial de tidyplots](https://perma.cc/9FTX-XXLP)
+[^3]: Debido a que el modelo más complejo (`modelo1.1`) no mostró problemas de convergencia ni singularidad, también podrían reportarse los resultados de este modelo (los modelos 1.1 y 1.2 muestran que los mismos efectos e interacciones son estadísticamente significativos). La decisión de seleccionar el modelo con la estructura de los efectos aleatorios máxima, recomendada por [Barr et al. (2013)](https://doi.org/10.1016/j.jml.2012.11.001) versus mediante la selección del modelo recomendado por [Matuschek et al. (2017)](https://doi.org/10.1016/j.jml.2017.01.001) depende de varios factores: el tamaño de la muestra, la complejidad del diseño experimental, el objetivo del análisis, etc., sobre los cuales puedes leer detalladamente en los dos artículos.
 [^4]: Los coeficientes del modelo se expresan en la escala de log-odds acumulados: un coeficiente positivo indica una mayor probabilidad de valoraciones más altas en la escala de aceptabilidad, y uno negativo, una mayor probabilidad de valoraciones más bajas. Por tanto, los coeficientes no representan diferencias en puntos de la escala de 1 a 7.
 [^5]: En un modelo de enlace acumulativo, las medias marginales estimadas se expresan en la escala latente (log-odds), y no en puntos de la escala de 1 a 7. Estas comparaciones no dependen de la codificación de los predictores.
-
-

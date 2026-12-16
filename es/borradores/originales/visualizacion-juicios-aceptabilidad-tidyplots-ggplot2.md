@@ -12,13 +12,34 @@ reviewers:
 editors:
 - Jennifer Isasi
 review-ticket: https://github.com/programminghistorian/ph-submissions/issues/711
-difficulty: 
-activity: 
-topics: 
-abstract: Short abstract of this lesson
+difficulty: 2
+activity: presenting
+topics: [r, data-visualization]
+abstract: Esta lección muestra cómo utilizar los paquetes `tidyplots` y `ggplot2` de R para visualizar de forma clara y reproducible datos lingüísticos recogidos mediante tareas de juicios de aceptabilidad, habituales en la investigación sobre la adquisición de segundas lenguas. La lección muestra a los lectores, paso a paso, cómo crear diagramas de dispersión, gráficos de barras, diagramas de caja, gráficos de violín y gráficos facetados con `tidyplots`, ejemplifica casos de visualización de datos en los que conviene complementar `tidyplots` con `ggplot2` y ofrece un ejemplo de análisis de juicios de aceptabilidad mediante modelos mixtos de enlace acumulativo.
 avatar_alt: Visual description of lesson image
 doi: XX.XXXXX/phen0000
 ---
+
+<div class="alert alert-info">
+  <h3>Contexto técnico de esta lección</h3>
+  <p><em>Este recuadro ofrece una visión general del contexto técnico de esta lección: el software y los datos que utiliza, el hardware y los servicios que requiere, así como los sistemas operativos en los que se ha probado.</em></p>
+  <dl>
+    <dt><b>Entornos informáticos compatibles:</b></dt>
+    <dd>Mac.</dd>
+    <dt><b>Compatibilidad probada:</b></dt>
+    <dd>macOS Ventura (versión 13).</dd>
+    <dt><b>Requisitos de hardware o recursos:</b></dt>
+    <dd>4–8 GB de RAM, ~300 de MB libres en disco.</dd>
+    <dd markdown="span">Software y dependencias:</b></dt>
+    <dd>R 4.5.3, RStudio 2026.01.1+403, tidyverse 2.0.0, tidyplots 0.3.1[^software1], ggplot2 versión 4.0.1[^software2], ordinal 2023.12-4.</dd>
+    <dd markdown="span">Datos:</b></dt>
+    <dd>CSV recogidos por la autora[^data], disponible en GitHub.</dd>
+    <dt><b>Servicios externos:</b></dt>
+    <dd>Ninguno.</dd>
+    <dt><b>Última prueba:</b></dt>
+    <dd>Durante la revisión por pares, en noviembre de 2026.</dd>
+  </dl>
+</div>
 
 {% include toc.html %}
 
@@ -675,11 +696,12 @@ Del mismo modo, los diagramas de dispersión con líneas de tendencia (Figura 8)
 
 ---
 
-*Esta lección fue desarrollada usando R 4.5.3, RStudio 2026.01.1+403, tidyverse 2.0.0, tidyplots 0.3.1 y ordinal 2023.12-4 bajo macOS Ventura 13.5.1. El conjunto de datos y el código completo están disponibles en el repositorio de la lección en GitHub.* 
-
 ## Notas
+[^software1]: Engler, Jan Broder. tidyplots: Tidy Plots for Scientific Papers. Versión 0.3.1. Paquete de R, 2025. SWHID: [swh:1:dir:dae0a3c6add088bc0e6ff706068520dfa184304a...](swh:1:dir:dae0a3c6add088bc0e6ff706068520dfa184304a;origin=https://github.com/jbengler/tidyplots;anchor=swh:1:rev:d09543b0025dc777f09e0baaa173dc9e6dfb31d1).
+[^software2]: Wickham, Hadley, Winston Chang, Lionel Henry, et al. ggplot2: Create Elegant Data Visualisations Using the Grammar of Graphics. Versión 4.0.1. Paquete de R, 2025. SWHID: [swh:1:dir:f1fb1f5cb6fbea20f5eba09a337d65b686e943ad...](swh:1:dir:f1fb1f5cb6fbea20f5eba09a337d65b686e943ad;origin=https://github.com/tidyverse/ggplot2;anchor=swh:1:rev:826de7cad6f6a640a74b4e10e3a1327b07c11824).
+[^data]: Nadova, Zuzana. 2025. datos_aceptabilidad.csv. Datos recogidos por la autora en un experimento de juicios de aceptabilidad (2020). SWHID: [https://archive.softwareheritage.org/swh:1:cnt:5b7348f10def5c49ceb3d3807645f27ae5284c6e](https://archive.softwareheritage.org/swh:1:cnt:5b7348f10def5c49ceb3d3807645f27ae5284c6e).
 [^1]: Los requisitos para usar `tidyplots` son: 1. una versión reciente de R (3.6.0 o superior), 2. una versión reciente de `ggplot2` (≥ 3.5.0), 3. tener los datos estructurados en formato *tidy*, es decir, cada variable debe tener su propia columna, cada observación debe tener su propia fila y cada valor debe tener su propia celda. Si los datos están en un formato amplio o desordenado, será necesario reformatearlos primero (por ejemplo, usando `tidyr`).
-[^2]: Los esquemas de colores de `tidyplots` están disponibles en [la página oficial de tidyplots](https://perma.cc/9FTX-XXLP)
+[^2]: Los esquemas de colores de `tidyplots` están disponibles en [la página oficial de tidyplots](https://perma.cc/9FTX-XXLP).
 [^3]: Debido a que el modelo más complejo (`modelo1.1`) no mostró problemas de convergencia ni singularidad, también podrían reportarse los resultados de este modelo (los modelos 1.1 y 1.2 muestran que los mismos efectos e interacciones son estadísticamente significativos). La decisión de seleccionar el modelo con la estructura de los efectos aleatorios máxima, recomendada por [Barr et al. (2013)](https://doi.org/10.1016/j.jml.2012.11.001) versus mediante la selección del modelo recomendado por [Matuschek et al. (2017)](https://doi.org/10.1016/j.jml.2017.01.001) depende de varios factores: el tamaño de la muestra, la complejidad del diseño experimental, el objetivo del análisis, etc., sobre los cuales puedes leer detalladamente en los dos artículos.
 [^4]: Los coeficientes del modelo se expresan en la escala de log-odds acumulados: un coeficiente positivo indica una mayor probabilidad de valoraciones más altas en la escala de aceptabilidad, y uno negativo, una mayor probabilidad de valoraciones más bajas. Por tanto, los coeficientes no representan diferencias en puntos de la escala de 1 a 7.
 [^5]: En un modelo de enlace acumulativo, las medias marginales estimadas se expresan en la escala latente (log-odds), y no en puntos de la escala de 1 a 7. Estas comparaciones no dependen de la codificación de los predictores.

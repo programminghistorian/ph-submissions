@@ -7,10 +7,10 @@ date: YYYY-MM-DD
 authors:
 - Zuzana Nadova
 reviewers:
-- Forename Surname
-- Forename Surname
+- Ignacio Rodríguez Sánchez
+- Romi Román
 editors:
-- Forename Surname
+- Jennifer Isasi
 review-ticket: https://github.com/programminghistorian/ph-submissions/issues/711
 difficulty: 
 activity: 

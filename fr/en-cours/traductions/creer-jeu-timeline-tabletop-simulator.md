@@ -248,7 +248,7 @@ Il est également possible de connecter nanDECK à un tableur Google Sheets en s
 
 
 >Vous pouvez également connecter un document Google Sheets en utilisant l'identifiant (ID) du fichier à la place du paramètre "filename” (nom de fichier), mais vous devez d’abord le partager en suivant les étapes suivantes :
-
+>
 >* Ouvrez le fichier dans Google Drive, depuis un navigateur web
 >* Cliquez sur l'icône Partager (en haut à droite)
 >* Choisissez une option de partage par lien, par exemple « Tous les utilisateurs qui ont le lien »

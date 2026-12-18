@@ -26,7 +26,7 @@ doi: XX.XXXXX/phen0000
 
 ## Introduction
 
-Cette leçon présente TowSty, un générateur de sites Web qui s’appuie sur Stylo. Aucune connaissance préalable n’est requise, à l’exception de l’utilisation du terminal (cf. la leçon « [Introduction à l'interface en ligne de commande Bash et Zsh]([Introduction à l'interface en ligne de commande Bash et Zsh](https://programminghistorian.org/fr/lecons/intro-a-bash-et-zsh)) »). Vous serez ainsi guidé étape par étape, depuis l’installation jusqu’au déploiement de votre premier site Web.
+Cette leçon présente TowSty, un générateur de sites Web qui s’appuie sur l'éditeur de texte sémantique Stylo. Aucune connaissance préalable n’est requise, à l’exception de l’utilisation du terminal (cf. la leçon « [Introduction à l'interface en ligne de commande Bash et Zsh]([Introduction à l'interface en ligne de commande Bash et Zsh](https://programminghistorian.org/fr/lecons/intro-a-bash-et-zsh)) »). Vous serez ainsi guidé étape par étape, depuis l’installation jusqu’au déploiement de votre premier site Web.
 
 Lorsque l’on souhaite aujourd’hui publier des textes en ligne, l’offre est importante. WordPress, par exemple, utilisé par plus de 40 % des sites web[^1], s’est imposé comme une solution auprès d’un public qui n’est pas composé que de spécialistes en informatique. Une partie de ce succès nous semble ainsi venir de l’interface d’écriture qu’il propose. Cette interface a subi de nombreuses évolutions, plus ou moins appréciées par la communauté. Elle permet de structurer facilement du contenu pour le web sans avoir besoin de connaître au préalable le HTML ou le CSS, et cela dans une logique qui se révèle relativement proche de celle de l’interface d’un traitement de texte[^2]. Cette interface propose également un moyen simple pour prévisualiser et publier ce contenu structuré.
 
@@ -53,7 +53,7 @@ Cette leçon présente donc comment générer un site web depuis Stylo avec TowS
 
 ## Stylo : un éditeur de texte sémantique et connectable
 
-[Stylo](https://stylo.huma-num.fr/) est un éditeur de texte sémantique conçu pour l’écriture et l’édition de textes – comme des articles et des monographies. Cet outil est pensé pour permettre une reprise en main de la rédaction et de la publication scientifique. Proposé à la communauté universitaire, il repose sur des principes clairs, des standards ouverts et une communauté active de chercheuses et de chercheurs. Enfin, Stylo est à la fois un outil, une preuve de concept, une expérimentation scientifique et un terrain de recherche.
+[Stylo](https://stylo.huma-num.fr/) est un éditeur de texte sémantique conçu pour l’écriture et l’édition de textes – comme des articles et des monographies. Cet outil est pensé pour permettre une reprise en main de la rédaction et de la publication scientifique, là où les outils classiques comme les traitements de texte entretiennent une confusion entre contenu, structure et mise en forme, et ne favorise pas une bonne compréhension des dimensions sémantiques du texte. Proposé à la communauté universitaire, Stylo repose sur des principes clairs, des standards ouverts et une communauté active de chercheuses et de chercheurs. Enfin, cet éditeur de texte est à la fois un outil, une preuve de concept, une expérimentation scientifique et un terrain de recherche.
 
 
 ### _Stylosophie_
@@ -289,7 +289,10 @@ Et le rattacher à votre corpus : cliquez de nouveau sur le bouton « corpus 
 
 {% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-05.gif" alt="rattachement au corpus" caption="Figure 5. Rattacher un article à un corpus" %}
 
-Depuis l'espace « corpus » il est possible de réorganiser l’ordre des articles, ou d’accéder directement à l'un d'entre eux.
+Depuis l'espace « corpus » il est possible de réorganiser l’ordre des articles, ou d’accéder directement à l'un d'entre eux. Un espace de travail permet de regrouper des articles, chaque personne qui a accès à un espace de travail peut voir et modifier les articles de cet espace de travail. Les corpus sont un niveau d'organisation supplémentaire : chaque article d'un espace de travail peut être rangé dans un corpus, les corpus dépendent forcément d'un espace de travail, mais les articles d'un espace de travail ne sont pas forcément associés à un corpus comme on peut le voir ci-dessous dans le schéma.
+
+{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-06.png" alt="Schéma représentant des articles rattachés à un espace de travail ou à des corpus" caption="Figure 6. Schéma d'organisation des articles dans les espaces de travail et dans les corpus" %}
+
 
 Les articles Stylo sont rédigés en Markdown. Il s’agit d’un langage de balisage léger, conçu d’abord pour produire des documents HTML sans avoir besoin d’écrire des balises verbeuses.
 À partir de signes typographiques non ambigus et relativement discrets, il est possible de rédiger un texte de façon sémantique : différents niveaux de titre, des paragraphes, des listes, des citations longues, de l’emphase, etc.
@@ -308,15 +311,15 @@ Les trois tirets `---` délimitent le début et la fin des métadonnées.
 
 Stylo propose également un _masque de saisie_ afin de simplifier la rédaction et éviter les erreurs de syntaxe. L’ajout d’une espace avant les deux points ou l’oubli de guillemets peuvent rendre impossible la lecture des métadonnées. 
 
-{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-06.png" alt="Masque de saisie" caption="Figure 6. Un premier entête avec le titre de notre article" %}
+{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-07.png" alt="Masque de saisie" caption="Figure 7. Un premier entête avec le titre de notre article" %}
 
 Pour TowSty, l’entête doit contenir au moins la métadonnée `title`. La valeur de cette clé est alors utilisée par TowSty pour générer le titre de l’article sur le site. Il n’est donc pas nécessaire de le préciser dans le corps du texte.
 
-{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-07.png" alt="rendu de l’entête YAML dans stylo" caption="Figure 7. Un premier entête avec le titre de notre article" %}
+{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-08.png" alt="rendu de l’entête YAML dans stylo" caption="Figure 8. Un premier entête avec le titre de notre article" %}
 
 Vous pouvez bien évidemment ajouter autant de paragraphes et de niveaux hiérarchiques que vous le souhaitez.
 
-{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-08.png" alt="article avec des niveaux hiérarchiques" caption="Figure 8. Ajouter en Markdown autant de texte et de paragraphes que vous le souhaitez" %}
+{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-09.png" alt="article avec des niveaux hiérarchiques" caption="Figure 9. Ajouter en Markdown autant de texte et de paragraphes que vous le souhaitez" %}
 
 L’un des avantages majeurs de cette démarche est de permettre une gestion native de la bibliographie avec l’implémentation par Stylo du format [BibTeX](https://fr.wikipedia.org/wiki/BibTeX) et de [Zotero](https://fr.wikipedia.org/wiki/Zotero). Le format BibTeX est un langage de description de références bibliographiques, qui est également fondé sur un principe de clé-valeur, par exemple :
 
@@ -336,11 +339,11 @@ L’un des avantages majeurs de cette démarche est de permettre une gestion nat
 
 Si vous utilisez Zotero pour organiser votre bibliographie, vous pouvez également connecter directement votre compte à Stylo afin d’ajouter un corpus bibliographique :
 
-{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-09.gif" alt="bouton bibliographie" caption="Figure 9. Cliquez sur le panneau latéral de Stylo puis sur le menu bibliographie" %}
+{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-10.gif" alt="bouton bibliographie" caption="Figure 10. Cliquez sur le panneau latéral de Stylo puis sur le menu bibliographie" %}
 
-{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-10.png" alt="contenu du menu bibliographie" caption="Figure 10. C’est ici que vous pouvez lier votre texte à sa bibliographie Zotero" %}
+{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-11.png" alt="contenu du menu bibliographie" caption="Figure 11. C’est ici que vous pouvez lier votre texte à sa bibliographie Zotero" %}
 
-{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-11.png" alt="champ d’ajout de bibliographie" caption="Figure 11. Les références bibliographiques apparaissent alors sur le côté" %}
+{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-12.png" alt="champ d’ajout de bibliographie" caption="Figure 12. Les références bibliographiques apparaissent alors sur le côté" %}
 
 Pour aller au plus vite depuis la page jusqu’à sa publication, vous pouvez citer l’intégralité des références présentes dans votre collection. Il suffit alors d’ajouter la mention `nocite` à votre entête YAML qui devient :
 
@@ -350,11 +353,11 @@ nocite: |
  @*
 ```
 
-{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-12.png" alt="vu sur l’entête YAML avec la référence pour les citations" caption="Figure 12. Ajoutez simplement cette référence et cette valeur" %}
+{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-13.png" alt="vu sur l’entête YAML avec la référence pour les citations" caption="Figure 13. Ajoutez simplement cette référence et cette valeur" %}
 
 La bibliographie apparaît alors à la fin de votre document lorsque vous prévisualisez votre page :
 
-{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-13.png" alt="vu sur la bibliographie" caption="Figure 13. La bibliographie est générée automatiquement" %}
+{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-14.png" alt="vu sur la bibliographie" caption="Figure 14. La bibliographie est générée automatiquement" %}
 
 Maintenant, vous devriez avoir rempli tous les prérequis pour pouvoir
 utiliser TowSty.
@@ -422,7 +425,7 @@ julia> getworkspace("workspace_id", "clé_apistylo")
 
 Remplacez ces deux valeurs par les vôtres. TowSty va alors récupérer tous les articles et tous les corpus de cet espace de travail.
 
-{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-14.gif" alt="Récupération des données d’un espace de travail" caption="Figure 14. Récupération des données d’un espace de travail" %}
+{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-15.gif" alt="Récupération des données d’un espace de travail" caption="Figure 15. Récupération des données d’un espace de travail" %}
 
 ### Génération du site hybride
 

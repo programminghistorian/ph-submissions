@@ -26,21 +26,21 @@ doi: XX.XXXXX/phen0000
 
 ## Introduction
 
-Cette leçon présente TowSty, un générateur de sites Web qui s’appuie sur l'éditeur de texte sémantique Stylo. Aucune connaissance préalable n’est requise, à l’exception de l’utilisation du terminal (cf. la leçon « [Introduction à l'interface en ligne de commande Bash et Zsh]([Introduction à l'interface en ligne de commande Bash et Zsh](https://programminghistorian.org/fr/lecons/intro-a-bash-et-zsh)) »). Vous serez ainsi guidé étape par étape, depuis l’installation jusqu’au déploiement de votre premier site Web.
+Cette leçon présente TowSty, un générateur de sites Web qui s’appuie sur l'éditeur de texte sémantique Stylo. Aucune connaissance préalable n’est requise, à l’exception de l’utilisation du terminal (voir la leçon « [Introduction à l'interface en ligne de commande Bash et Zsh]([Introduction à l'interface en ligne de commande Bash et Zsh](https://programminghistorian.org/fr/lecons/intro-a-bash-et-zsh)) »). Vous serez ainsi guidé étape par étape, depuis l’installation jusqu’au déploiement de votre premier site Web.
 
 Lorsque l’on souhaite aujourd’hui publier des textes en ligne, l’offre est importante. WordPress, par exemple, utilisé par plus de 40 % des sites web[^1], s’est imposé comme une solution auprès d’un public qui n’est pas composé que de spécialistes en informatique. Une partie de ce succès nous semble ainsi venir de l’interface d’écriture qu’il propose. Cette interface a subi de nombreuses évolutions, plus ou moins appréciées par la communauté. Elle permet de structurer facilement du contenu pour le web sans avoir besoin de connaître au préalable le HTML ou le CSS, et cela dans une logique qui se révèle relativement proche de celle de l’interface d’un traitement de texte[^2]. Cette interface propose également un moyen simple pour prévisualiser et publier ce contenu structuré.
 
-L’infrastructure du côté du serveur reste cependant assez lourde, avec notamment MySQL et PHP qui demandent un suivi constant et des mises à jour régulières. Si l’on prend en plus en compte les différents *plugins* produits par l’écosystème profitable de cette plateforme, la surface d’attaque se révèle alors importante. Déployer seul une instance de WordPress n’est pas toujours simple, et ce n’est certainement pas commode à maintenir dans le temps.
+L’infrastructure du côté du serveur reste cependant assez lourde, avec notamment MySQL et PHP qui demandent un suivi constant et des mises à jour régulières. Si l’on prend en plus en compte les différents *plugins* produits par l’écosystème profitable de cette plateforme, la surface d’attaque se révèle alors importante. Déployer seul une instance de WordPress n’est pas toujours simple et ce n’est certainement pas commode à maintenir dans le temps.
 
 Il reste toujours la possibilité de créer un site *ex nihilo*, ce qui induit de produire le HTML pour chaque page, une feuille de styles CSS, et de mettre tout cela en ligne avec SSH ou FTP. Cette approche, pourtant garante d’une certaine indépendance technique, d’une très faible maintenance et d’une grande légèreté pour le serveur, apparaît contraignante au quotidien. Il faut baliser -- préalablement à la publication -- chacun des paragraphes et des titres. Si de surcroit on prend en compte le style avec les différentes résolutions des écrans et tout ce qui permet un accès au contenu, par exemple les liens entre les articles ou un index, le développement complet d’un site web prend du temps. Au contraire de WordPress, qui permet de se concentrer sur le contenu[^3].
 
 Une autre solution consiste à utiliser un [générateur de site statique](https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9rateur_de_site_statique). Cette approche permet de simplifier l’écriture de contenus grâce au langage Markdown[^4] et de permettre la structuration d’un site sans avoir besoin de gérer manuellement le HTML, le CSS ou même le SQL. En général, une commande permet de construire le site, c’est-à-dire de convertir le Markdown en HTML et d’en générer la structure, dont les index. Lorsque l’on est prêt à publier un texte et donc à le copier sur un serveur, ces générateurs de site doivent être exécutés localement et préalablement afin de produire la nouvelle page ainsi que toutes ses relations aux autres[^5].
 
-Toutes ces approches ont évidemment un intérêt, et de nombreux universitaires s’en sont emparés afin de produire un site _ad hoc_ pour leur recherche, que ce soit un simple carnet ou même des sites plus complexes[^6]. En ce qui concerne les carnets, le monde universitaire francophone connaît bien Hypothèses, service proposé par l’infrastructure française Open Edition et fondée sur WordPress. Le succès de cette solution n’est pas à démontrer. Mais la possibilité de créer de nouveaux carnets a été temporairement suspendue en 2025, ce qui pourrait rendre l’issue de cette démarche plus incertaine à l’avenir[^7]. Et cela représente toujours un système très complexe et coûteux pour afficher bien souvent des pages de texte simples[^8].
+Toutes ces approches ont évidemment un intérêt et de nombreux universitaires s’en sont emparés afin de produire un site _ad hoc_ pour leur recherche, que ce soit un simple carnet ou même des sites plus complexes[^6]. En ce qui concerne les carnets, le monde universitaire francophone connaît bien Hypothèses, service proposé par l’infrastructure française OpenEdition et fondée sur WordPress. Le succès de cette solution n’est pas à démontrer. Mais la possibilité de créer de nouveaux carnets a été temporairement suspendue en 2025, ce qui pourrait rendre l’issue de cette démarche plus incertaine à l’avenir[^7]. Et cela représente toujours un système très complexe et coûteux pour afficher bien souvent des pages de texte simples[^8].
 
 Ces solutions peuvent également induire une certaine dette technique pour les utilisateurs. Si leur grande diversité permet de trouver un système qui s’appuie sur des éléments de syntaxe d’un langage que l’on connaît déjà, par exemple Python, il devient parfois difficile de maîtriser tous les éléments de la chaîne éditoriale. Par exemple, le gestionnaire de paquets de Node.js, [NPM](https://fr.wikipedia.org/wiki/Npm), permet d’installer et de gérer les dépendances d’un projet Javascript. Il montre bien pédagogiquement toutes les dépendances obsolètes qui devraient être mises à jour, mais sans moyen pour l’utilisateur de résoudre ce problème facilement, et sans que soit exercé en amont un contrôle sur ces programmes qui peuvent contenir toutes sortes de surprises[^9]. L’installation sur son ordinateur de la structure à même de produire du contenu peut se révéler ainsi difficile à maintenir, mais aussi relativement complexe à évaluer en regard des conséquences pour son propre ordinateur.
 
-De plus, ces générateurs de sites statiques se reposent sur l’éditeur de code du client qui ne propose pas, par défaut, la capacité d’écrire des articles à plusieurs, de versionner simplement, ni même de pouvoir éventuellement exporter le contenu de son document sous la forme de PDF. Et surtout, pour le monde universitaire, de gérer nativement une bibliographie. Cela contrairement à l’éditeur de texte [Stylo](https://stylo.huma-num.fr).
+De plus, ces générateurs de sites statiques se reposent sur l’éditeur de code du client qui ne propose pas, par défaut, la capacité d’écrire des articles à plusieurs, de versionner simplement, ou même de pouvoir éventuellement exporter le contenu de son document sous la forme de PDF. Et surtout, pour le monde universitaire, de gérer nativement une bibliographie. Cela contrairement à l’éditeur de texte [Stylo](https://stylo.huma-num.fr).
 
 ### Intérêt de l’approche TowSty
 
@@ -61,9 +61,9 @@ Cette leçon présente donc comment générer un site web depuis Stylo avec TowS
 Stylo a été créé et développé par le Laboratoire de recherche sur les écritures numériques ([https://www.ecrituresnumeriques.ca/](https://www.ecrituresnumeriques.ca/fr)) -- anciennement Chaire de recherche du Canada sur les écritures numériques -- et soutenu par l’infrastructure de recherche française [Huma-Num](https://www.huma-num.fr). Il s’agit d’un logiciel libre dont les sources sont disponibles sous licence libre GPL-3 ([https://github.com/EcrituresNumeriques/stylo/](https://github.com/EcrituresNumeriques/stylo/)). Huma-Num propose une instance en ligne, dont l’accès est ouvert à toute personne (la création d’un compte HumanID est recommandée) : [https://stylo.huma-num.fr](https://stylo.huma-num.fr).
 
 <div class="alert alert-warning">
-Une connexion Internet est nécessaire pour utiliser cette application web. Néanmoins, les articles sont rédigés au format Markdown, et peuvent être facilement téléchargés pour une utilisation locale avec d'autres logiciels (notamment libres).
+Une connexion Internet est nécessaire pour utiliser cette application web. Néanmoins, les articles sont rédigés au format Markdown et peuvent être facilement téléchargés pour une utilisation locale avec d’autres logiciels (notamment libres).
 
-Depuis la page d’accueil de Stylo, vous avez deux options pour la création d’un compte : un compte en local sur Stylo, ou un compte via le service d’authentification d’Huma-num. Nous vous suggérons de créer un compte avec Huma-Num, vous aurez notamment la possibilité de récupérer votre mot de passe si vous l’oubliez, ce qui n’est pas possible avec un compte <em>en local</em>. En créant un compte, vous aurez accès à un espace personnel pour gérer vos articles, mais aussi les partager et travailler à plusieurs sur un document.
+Depuis la page d’accueil de Stylo, vous avez deux options pour la création d’un compte : un compte en local sur Stylo ou un compte via le service d’authentification d’Huma-num. Nous vous suggérons de créer un compte avec Huma-Num, vous aurez notamment la possibilité de récupérer votre mot de passe si vous l’oubliez, ce qui n’est pas possible avec un compte <em>en local</em>. En créant un compte, vous aurez accès à un espace personnel pour gérer vos articles, mais aussi les partager et travailler à plusieurs sur un document.
 
 Les données stockées par Stylo (et donc par Huma-Num) font l’objet de sauvegardes via des opérations de redondance.
 </div>
@@ -93,10 +93,10 @@ Stylo comporte bien d'autres fonctionnalités, la documentation les décrit en d
 
 ### Une interface web et une API
 
-Stylo est d’abord accessible via une interface web, mais il est aussi possible de récupérer les différents contenus via une API GraphQL. Cette API, [documentée](https://stylo-doc.ecrituresnumeriques.ca/fr/tutoriels/api-graphql/), offre plusieurs fonctionnalités, et notamment le fait de pouvoir transférer tous les documents d’un espace de travail, ou tous les documents de tous les corpus d’un espace de travail par exemple. Il est ainsi possible de connecter des logiciels ou programmes à cette API pour télécharger les contenus souhaités, sans passer par l’interface web. C’est précisément cette API qu’utilise TowSty pour générer un site web à partir de Stylo.
+Stylo est d’abord accessible via une interface web, mais il est aussi possible de récupérer les différents contenus via une API GraphQL. Cette API, [documentée](https://stylo-doc.ecrituresnumeriques.ca/fr/tutoriels/api-graphql/), offre plusieurs fonctionnalités et notamment le fait de pouvoir transférer tous les documents d’un espace de travail ou tous les documents de tous les corpus d’un espace de travail par exemple. Il est ainsi possible de connecter des logiciels ou programmes à cette API pour télécharger les contenus souhaités, sans passer par l’interface web. C’est précisément cette API qu’utilise TowSty pour générer un site web à partir de Stylo.
 
 <div class="alert alert-warning">
-L’utilisation sécurisée de l’API de Stylo nécessite l'utilisation d’une clé qui autorise les applications tierces à récupérer/modifier des contenus. Cette clé est disponible sur la page de profil de Stylo (dans le menu supérieur, cliquer sur votre nom/pseudonyme), sous « Clé d'accès à l'API ».
+L’utilisation sécurisée de l’API de Stylo nécessite l’utilisation d’une clé qui autorise les applications tierces à récupérer ou modifier des contenus. Cette clé est disponible sur la page de profil de Stylo (dans le menu supérieur, cliquer sur votre nom/pseudonyme), sous « Clé d’accès à l'API ».
 
 <b>Attention</b> : cette clé doit rester secrète et ne doit pas être partagée avec quelqu’un d’autre ou sur un espace public en ligne.
 </div>
@@ -110,7 +110,7 @@ Nous avons fait le choix de développer TowSty avec le langage [Julia](https://j
 
 > Nous voulons un langage *open source*, avec une licence libre. Nous voulons la vitesse de C avec le dynamisme de Ruby. Nous voulons un langage [homoiconique](https://fr.wikipedia.org/wiki/Homoiconicit%C3%A9), avec de véritables macros comme Lisp, mais avec une notation mathématique évidente et familière comme Matlab. Nous voulons quelque chose d’aussi généraliste que Python pour la programmation, aussi facile que R pour les statistiques, aussi naturel que Perl pour le traitement des chaînes de caractères, aussi puissant que Matlab pour l’algèbre linéaire, aussi efficace que le shell pour assembler des programmes. Quelque chose qui soit extrêmement simple à apprendre, tout en satisfaisant les hackers les plus sérieux. Nous voulons qu’il soit interactif et compilé.  
 > (Avons-nous mentionné qu’il devrait être aussi rapide que C ?)  
-> [Jeff Bezanson, Stefan Karpinski, Viral B. Shah, Alan Edelman, Why We Created Julia](https://julialang.org/blog/2012/02/why-we-created-julia/)
+> Jeff Bezanson, Stefan Karpinski, Viral B. Shah, Alan Edelman, [Why We Created Julia](https://julialang.org/blog/2012/02/why-we-created-julia/), 14 février 2012
 
 Julia est un langage facile d’accès. La syntaxe claire tire pleinement partie d’[Unicode](https://fr.wikipedia.org/wiki/Unicode) tout en étant assez proche des notations mathématiques. Il est également aisé de déployer des environnements et de partager des projets. La gestion des [types](https://fr.wikipedia.org/wiki/Type_(informatique)) est également plus aboutie que ce que propose Python. La communauté est certes plus réduite mais très dynamique et accueillante, et l’organisation de certains *packages* autour de grandes thématiques (l’analyse de réseaux ou les images par exemple) favorise les réflexions et les discussions sur les approches possibles. Enfin, c’est un langage qui permet des passerelles, puisqu’il est possible de faire des appels Python ou R directement depuis Julia : on n’est donc jamais bloqué si d’aventure il manquait une brique à notre projet.
 
@@ -134,9 +134,9 @@ winget install --name Julia --id 9NJNWW8PVKMN -e -s msstore
 À la fin de l’installation, veillez à accepter l’ajout de Julia dans votre <a href='https://perma.cc/HWL8-UMEC'>variable d’environnement</a> (PATH).
 </div>
 
-Il est également possible de télécharger directement les exécutables et/ou installeurs, selon votre système, depuis la page des [téléchargements manuels](https://julialang.org/downloads/manual-downloads/).
+Il est également possible de télécharger directement les exécutables ou les installeurs, selon votre système, depuis la page des [téléchargements manuels](https://julialang.org/downloads/manual-downloads/).
 
-Pour cette leçon, nous exécuterons Julia directement dans un terminal ; des modules existent afin d’améliorer l’expérience dans les principaux IDE notamment VSCode/VSCodium, Zed, Vim/Neovim.
+Pour cette leçon, nous exécuterons Julia directement dans un terminal mais des modules existent afin d’améliorer l’expérience dans les principaux IDE notamment VSCode/VSCodium, Zed, Vim/Neovim.
 
 ### Hello, Julia!
 
@@ -193,7 +193,7 @@ Pour quitter le mode *Help*, on peut, au choix, utiliser la touche d’effacemen
 
 ### Utiliser des paquets
 
-Lorsque les fonctions incluses dans la bibliothèque standard de Julia ne suffisent plus, il est nécessaire d’installer des paquets afin d’accéder à de nouvelles fonctionnalités. Le REPL de Julia dispose d’un mode *Package* accessible avec la touche `]` depuis l’invite de commandes `julia>`.
+Lorsque les fonctions incluses dans la bibliothèque standard de Julia ne suffisent pas, il est possible d’installer des paquets afin d’accéder à de nouvelles fonctionnalités. Le REPL de Julia dispose d’un mode *Package* accessible avec la touche `]` depuis l’invite de commandes `julia>`.
 
 Les instructions `add` et `remove` permettent respectivement d’installer ou de supprimer un paquet, alors que `status` permet de lister les paquets disponibles. Pour installer le paquet [`Example.jl`](https://github.com/JuliaLang/Example.jl) :
 
@@ -267,9 +267,9 @@ TowSty rapproche Stylo de la fonction de [CMS](https://fr.wikipedia.org/wiki/Sys
 La logique de Stylo est de rattacher des articles à des corpus qui peuvent appartenir à différents espaces de travail. TowSty s’appuie profondément sur ces principes d’organisation et structure le site à partir de cette hiérarchie. Dans une première approche, vous pouvez donc créer un espace de travail spécifique qui accueillera votre site.
 
 Par défaut vous disposez d’un seul espace de travail : « Mon espace ». Pour créer un nouvel espace de travail, il faut se rendre sur la page « [Gérer mes espaces](https://stylo.huma-num.fr/workspaces) », puis cliquer sur « Créer un espace de travail ».
-Il faut alors renseigner un nom, et facultativement une description et une couleur pour faciliter le repérage visuel.
+Il faut alors renseigner un nom et, facultativement, une description et une couleur pour faciliter le repérage visuel.
 
-{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-01.png" alt="vue de l’espace de travail de Stylo" caption="Figure 1. L’interface pour créer un nouvel espace de travail (workspace en anglais)" %}
+{% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-01.png" alt="vue de l’espace de travail de Stylo" caption="Figure 1. L’interface pour créer un nouvel espace de travail (*workspace* en anglais)" %}
 
 Vous pouvez désormais sélectionner votre nouvel espace de travail dans la barre de menu supérieure.
 
@@ -289,7 +289,7 @@ Et le rattacher à votre corpus : cliquez de nouveau sur le bouton « corpus 
 
 {% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-05.gif" alt="rattachement au corpus" caption="Figure 5. Rattacher un article à un corpus" %}
 
-Depuis l'espace « corpus » il est possible de réorganiser l’ordre des articles, ou d’accéder directement à l'un d'entre eux. Un espace de travail permet de regrouper des articles, chaque personne qui a accès à un espace de travail peut voir et modifier les articles de cet espace de travail. Les corpus sont un niveau d'organisation supplémentaire : chaque article d'un espace de travail peut être rangé dans un corpus, les corpus dépendent forcément d'un espace de travail, mais les articles d'un espace de travail ne sont pas forcément associés à un corpus comme on peut le voir ci-dessous dans le schéma.
+Depuis l'espace « corpus » il est possible de réorganiser l’ordre des articles ou d’accéder directement à l'un d'entre eux. Un espace de travail permet de regrouper des articles. Chaque personne qui a accès à un espace de travail peut voir et modifier les articles de cet espace de travail. Les corpus sont un niveau d'organisation supplémentaire : chaque article d'un espace de travail peut être rangé dans un corpus et les corpus dépendent forcément d'un espace de travail, mais les articles d'un espace de travail ne sont pas forcément associés à un corpus, comme on peut le voir ci-dessous dans le schéma.
 
 {% include figure.html filename="fr-or-concevoir-web-avec-stylo-julia-06.png" alt="Schéma représentant des articles rattachés à un espace de travail ou à des corpus" caption="Figure 6. Schéma d'organisation des articles dans les espaces de travail et dans les corpus" %}
 
@@ -364,10 +364,10 @@ utiliser TowSty.
 
 Un premier déploiement se déroule typiquement en quatre grandes étapes :
 
-1. l’installation des paquets nécessaires à TowSty dans Julia ;
-2. l’initialisation du projet ;
-3. la récupération des données de Stylo ;
-4. la génération du site.
+1. L’installation des paquets nécessaires à TowSty dans Julia ;
+2. L’initialisation du projet ;
+3. La récupération des données de Stylo ;
+4. La génération du site.
 
 ### Installation de TowSty
 

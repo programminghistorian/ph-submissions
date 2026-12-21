@@ -40,7 +40,7 @@ Pour suivre ce tutoriel, il est recommandé de disposer d’une carte graphique 
 
 ---
 
-## 1 Création du modèle de classification
+## Création du modèle de classification
 
 L’objectif est de développer un modèle capable de classifier automatiquement les images. Pour cela, nous avons choisi de nous appuyer sur un modèle de classification de la famille **YOLO**, proposé par **Ultralytics**, plutôt que de construire et d’entraîner un réseau de neurones à partir de zéro. Ces modèles de classification sont pré-entraînés sur le corpus [ImageNet]( https://www.image-net.org/index.php )  corpus d'images annotées destiné à la recherche en vision par ordinateur.
 
@@ -55,7 +55,7 @@ Pour chaque image, le modèle fine-tuné attribuera une probabilité d’apparte
 
 Ainsi ce nouveau modèle permettra d’identifier rapidement les cartes géographiques dans un grand volume d’images.
 
-### 1.1 Installation du framework Yolo
+### Installation du framework Yolo
 
 Pour entraîner et déployer notre modèle, nous utiliserons la bibliothèque Ultralytics YOLO26, un framework d’intelligence artificielle modulaire et performant, spécialisé dans les tâches de vision par ordinateur. La bibliothèque **Ultralytics** fournit l'environnement nécessaire pour charger ce modèle, configurer son entraînement, effectuer le fine-tuning sur notre jeu de données et évaluer ses performances.
 
@@ -84,7 +84,7 @@ pip install ultralytics==8.4.6 split-folders==0.6.1
 ```
 La bibliothèque ultralytics est nécessaire à la création du modèle et la bibliothèque splitfolders à la création des jeux de données.
 
-### 1.2 Validation de l'installation et test du modèle par défaut
+### Validation de l'installation et test du modèle par défaut
 
 Pour vérifier que l'installation s'est déroulée correctement, nous allons utiliser le modèle de classification par défaut. Ce modèle peut reconnaître une large variété de catégories d'images pour un usage généraliste (voitures, chats, aliments, etc).
 
@@ -110,7 +110,7 @@ Ces scores indiquent la confiance du modèle dans sa prédiction. Plus le score 
 
 ---
 
-## 2 Constitution des données d'apprentissage
+## Constitution des données d'apprentissage
 
 Pour entraîner notre modèle de classification pour notre usage sur des données patrimoniales, la deuxième étape consiste à construire un corpus d’images représentatif et équilibré destiné à trois usages : le jeu de données d’apprentissage permettant la spécialisation du modèle, le jeu de données de validation permettant de tester les performances du modèle et enfin le jeu de données de test permettant d'évaluer le modèle final.
 
@@ -124,13 +124,13 @@ De la qualité des données d'apprentissage va dépendre la qualité du modèle 
 Pour ce tutoriel, nous choisirons quatre catégories (Dessin, Tableau, Photo, Carte). Ces quatre catégories sont présentes dans les livres patrimoniaux que nous explorons et possèdent des caractéristiques facilement identifiables et la catégorie Carte répond au besoin initial.
 
 
-### 2.1 Introduction à Wikidata
+### Introduction à Wikidata
 
 Wikidata est une base de connaissances libre et collaborative qui permet d'interroger des données structurées grâce au langage SPARQL. À l'aide de différentes requêtes, nous allons utiliser Wikidata pour récupérer des listes d’images correspondant à nos quatre catégories.
 
 Ces images sont hébergées sur Wikimedia Commons et librement accessibles.
 
-### 2.2 Exécution de requêtes SPARQL et téléchargement des résultats
+### Exécution de requêtes SPARQL et téléchargement des résultats
 
 À partir des requêtes SPARQL, nous obtenons des fichiers CSV contenant des liens vers les images dans lesquels nous sélectionnons 500 éléments pour chaque catégorie.
 
@@ -146,7 +146,7 @@ Les requêtes SPARQL sont décrites dans la leçon [Introduction aux principes d
 
 Il est possible d'interroger la base Wikidata à travers une interface SPARQL.
 
-#### 2.2.1 Constitution des données d'apprentissage pour la catégorie Tableau
+#### Constitution des données d'apprentissage pour la catégorie Tableau
 
 Pour constituer cette catégorie, nous nous appuierons sur la [base de données Joconde](https://www.culture.gouv.fr/espace-documentation/bases-de-donnees/Fiches-bases-de-donnees/Joconde-catalogue-collectif-des-collections-des-musees-de-France), gérée par le ministère de la Culture français.
 Joconde est un catalogue collectif qui référence les collections des musées français, notamment des peintures. Cependant, ce choix introduit un biais dans le modèle, puisque les données proviennent majoritairement d'œuvres françaises.
@@ -168,7 +168,7 @@ Exemple d'exécution de la requête :
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-02.png" alt="Requête en SPARQL exécutée sur l'interface Web de Wikidata permettant d'interroger les données de la base Joconde présente sur Wikidata" caption="Figure 3. Requête Wikidata sur la base de données Joconde" %}
 
-#### 2.2.2 Constitution des données d’apprentissage pour la catégorie Dessin
+#### Constitution des données d’apprentissage pour la catégorie Dessin
 
 Pour constituer cette catégorie, nous avons choisi de réutiliser les numérisations des œuvres de plusieurs artistes. La sélection porte sur les artistes dont les œuvres sont disponibles sur la plateforme Wikimedia et référencées dans Wikidata sous la catégorie « Dessin ». Ces critères restreignent le nombre d’images disponibles et diminuent la diversité des données sur lesquelles le modèle sera entraîné.
 
@@ -190,7 +190,7 @@ LIMIT 10000
 ```
 
 
-#### 2.2.3 Constitution des données d'apprentissage pour la catégorie Photo
+#### Constitution des données d'apprentissage pour la catégorie Photo
 
 Pour constituer cette catégorie, nous utiliserons la [base de données Mérimée](https://www.culture.gouv.fr/espace-documentation/bases-de-donnees/Fiches-bases-de-donnees/merimee-une-base-de-donnees-du-patrimoine-monumental-francais-de-la-prehistoire-a-nos-jours), dédiée au patrimoine monumental et architectural français, de la Préhistoire à nos jours.
 
@@ -210,7 +210,7 @@ LIMIT 1000
 ```
 
 
-#### 2.2.4 Constitution des données d’apprentissage pour la catégorie Carte géographique
+#### Constitution des données d’apprentissage pour la catégorie Carte géographique
 
 Pour constituer cette catégorie, nous utiliserons l’ensemble des cartes géographiques référencées dans Wikidata.
 
@@ -227,7 +227,7 @@ SELECT ?image WHERE {
 LIMIT 10000
 ```
 
-### 2.3 Téléchargement des images depuis Wikimedia Commons
+### Téléchargement des images depuis Wikimedia Commons
 
 À l’issue de l’exécution des différentes requêtes SPARQL, nous avons téléchargé les résultats. Nous obtenons ainsi quatre fichiers au format CSV contenant les liens vers les images correspondant à chacune des catégories. Afin de faciliter leur identification, nous adopterons la nomenclature suivante :
 
@@ -239,7 +239,7 @@ LIMIT 10000
 
 - query_carte.csv (Cartes géographiques)
 
-#### 2.3.1 Sélection aléatoire et préparation des fichiers
+#### Sélection aléatoire et préparation des fichiers
 
 Pour chaque catégorie, nous sélectionnons aléatoirement 500 images parmi les résultats issus des requêtes SPARQL grâce à la commande shuf.
 
@@ -251,7 +251,7 @@ tail -n +2 query_carte.csv | shuf -n 500 > carte_final.csv
 
 ```
 
-#### 2.3.2 Téléchargement respectueux des règles de Wikimedia
+#### Téléchargement respectueux des règles de Wikimedia
 
 Pour télécharger les images, nous devons respecter la politique d’utilisation des robots de Wikimedia (Robot Policy), qui impose :
 
@@ -296,7 +296,7 @@ Un exemple des cartes géographiques téléchargées
 {% include figure.html filename="fr-or-creer-modele-classification-images-06.png" alt="Une capture d'écran de quelques miniatures des cartes téléchargées présentes dans le dossier" caption="Figure 7. Un exemple des cartes téléchargées" %}
 
 
-#### 2.3.3 Organisation des données
+#### Organisation des données
 
 À la fin de cette étape, vous obtiendrez une structure de dossiers claire :
 
@@ -319,11 +319,11 @@ Data/
 
 ---
 
-## 3 Création de notre modèle à partir des images issues de Wikimedia Commons
+## Création de notre modèle à partir des images issues de Wikimedia Commons
 
 Dans cette partie, nous répartissons les images en trois jeux (entraînement, validation, test), nous lançons le fine-tuning du modèle, puis nous l'évaluons sur des images inédites.
 
-### 3.1 Préparation et organisation du dataset
+### Préparation et organisation du dataset
 
 Pour entraîner efficacement notre modèle de classification, il est essentiel d’organiser les données selon une structure séparant les images destinées à l’entraînement de celles réservées à la validation et au test.
 
@@ -348,7 +348,7 @@ Yolo/
 
 Le dossier **train** et ses sous-dossiers regroupent les images utilisées pour l’entraînement du modèle. Le dossier **val** contient les images destinées à comparer les performances du modèle à chaque époque et à sélectionner la version la plus performante. Enfin, le dossier **test** et ses sous-dossiers contiennent les images utilisées pour évaluer le modèle final sur des données inédites. Ces trois dossiers correspondent aux trois ensembles de données utilisés lors du fine-tuning d’un modèle : l’entraînement (train), la validation (val) et le test (test).
 
-### 3.2 Construction du dataset :
+### Construction du dataset :
 
 Pour automatiser la répartition aléatoire des images entre les dossiers d'entraînement (train/), de validation (val/) et de test (test/), nous allons utiliser la commande suivante :
 
@@ -357,7 +357,7 @@ splitfolders --output Yolo --seed 42 --ratio .8 .1 .1 -- Data
 ```
 
 
-### 3.3 Entraînement du modèle YOLO26
+### Entraînement du modèle YOLO26
 
 Nous lançons en ligne de commande la spécialisation (fine-tuning) du modèle de classification `yolo26n-cls.pt`. Il s’agit de partir du modèle de base fourni par la société Ultralytics, puis de le spécialiser sur nos données d’apprentissage.
 
@@ -397,7 +397,7 @@ Il existe de nombreux autres [paramètres](https://docs.ultralytics.com/fr/usage
 ---
 
 
-### 3.4 Suivi de l'entraînement et évaluation du modèle
+### Suivi de l'entraînement et évaluation du modèle
 
 L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 108 époques et 1,2 heure de calcul.
 
@@ -416,7 +416,7 @@ Les champs train/loss et val/loss permettent de suivre l’évolution de l’err
 
 Une loss qui diminue indique que le modèle s’améliore, et une accuracy Top-1 qui monte vers 1 indique qu’il classe de mieux en mieux les images du jeu de validation.
 
-### 3.5 Évaluation finale du modèle
+### Évaluation finale du modèle
 
 L’évaluation finale est réalisée sur le jeu de test. 
 
@@ -436,7 +436,7 @@ La matrice de confusion normalisée (confusion_matrix_normalized.png) permet de 
 
 Dans notre cas, les résultats montrent une faible confusion entre les catégories « Tableaux » et « Cartes géographiques ». En effet, certaines images de tableaux sont incorrectement classées comme des cartes géographiques.
 
-### 3.6 Application du modèle sur une nouvelle image
+### Application du modèle sur une nouvelle image
 
 Une fois l’entraînement terminé, nous testons les performances du modèle sur une carte géographique : une [carte de l'Europe](https://magrit.cnrs.fr/example_map_europe_1.png).
 
@@ -462,11 +462,11 @@ Tableau 0.00, Photo 0.00, Dessin 0.00 : Aucune probabilité n’est attribuée a
 
 ---
 
-## 4 Application du modèle à des EPUB téléchargés
+## Application du modèle à des EPUB téléchargés
 
 Nous procédons à l’application du modèle créé sur les fichiers EPUB téléchargés à l'aide d'un script Python. Ce script nous permettra de classer chaque image et d'enregistrer sa catégorie prédite ainsi que son score de confiance.
 
-### 4.1 Le projet Gutenberg
+### Le projet Gutenberg
 
 Dans le cadre de ce tutoriel, nous examinerons le contenu de deux livres d'histoire disponibles au format EPUB au sein du projet Gutenberg.
 
@@ -478,7 +478,7 @@ Ces deux volumes retracent l’histoire de l’Angleterre, de l’invasion romai
 
 Le [projet Gutenberg](https://www.gutenberg.org) est une bibliothèque virtuelle qui propose des milliers de livres électroniques, disponibles dans divers formats (EPUB, TXT, HTML). Ces ouvrages sont numérisés à partir de livres physiques, appartenant principalement au domaine public.
 
-### 4.2 Le format EPUB : structure et intérêt
+### Le format EPUB : structure et intérêt
 
 Un fichier EPUB est en réalité un fichier ZIP contenant :
 
@@ -506,7 +506,7 @@ unzip 50710.epub3.images -d Epub/50710.epub3
 Après extraction, les répertoires OEBPS associés à chaque fichier EPUB contiendront un total de 1 862 images sur lequelles nous appliquerons le modèle de classification.
 
 
-### 4.3 Le script Python pour le traitement
+### Le script Python pour le traitement
 
 Le script final permet :
 
@@ -568,7 +568,7 @@ Le fichier JSON généré contient pour chaque image :
     },
 ```
 
-### 4.4 Limites et biais liés au jeu de données d’apprentissage
+### Limites et biais liés au jeu de données d’apprentissage
 
 Les images utilisées pour l’entraînement proviennent majoritairement de Wikimedia Commons et sont sélectionnées à partir de bases patrimoniales (Joconde, Mérimée, œuvres d’art documentées).
 
@@ -584,7 +584,7 @@ Ce choix introduit plusieurs biais :
 
 Le modèle apprend donc des éléments visuels propres aux sources utilisées, et non une définition abstraite et universelle des catégories. Un score de confiance élevé indique que l’image ressemble fortement aux exemples appris, mais ne garantit pas l’exactitude de la classification.
 
-## 5 Conclusion
+## Conclusion
 
 Pour améliorer les performances de notre modèle, il est nécessaire d’enrichir le jeu de données :
 

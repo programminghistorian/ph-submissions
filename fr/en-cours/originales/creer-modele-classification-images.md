@@ -45,9 +45,9 @@ Dans ce tutoriel, nous constituerons donc un corpus d’images à partir de la b
 
 ## Création du modèle de classification
 
-L’objectif est de développer un modèle capable de classifier automatiquement les images. Pour cela, nous avons choisi de nous appuyer sur un modèle de classification de la famille **YOLO**, proposé par **Ultralytics**, plutôt que de construire et d’entraîner un réseau de neurones à partir de zéro. Ces modèles de classification sont pré-entraînés sur le corpus [ImageNet]( https://www.image-net.org/index.php )  corpus d'images annotées destiné à la recherche en vision par ordinateur.
+L’objectif est de développer un modèle capable de classifier automatiquement les images. Pour cela, nous avons choisi de nous appuyer sur un modèle de classification de la famille **YOLO**, proposé par **Ultralytics**, plutôt que de construire et d’entraîner un réseau de neurones à partir de zéro. Ces modèles de classification sont pré-entraînés sur le corpus [ImageNet]( https://www.image-net.org/index.php)  corpus d'images annotées destiné à la recherche en vision par ordinateur.
 
-Le modèle utilisé, `yolo26n-cls.pt`, est un modèle pré-entraîné à **poids ouverts (*open weights*)** destiné à la classification d’images pour un usage généraliste ( voitures, chats, aliments )
+Le modèle utilisé, `yolo26n-cls.pt`, est un modèle pré-entraîné à **poids ouverts (*open weights*)** destiné à la classification d’images pour un usage généraliste (voitures, chats, aliments).
 
 Pour chaque image, le modèle fine-tuné attribuera une probabilité d’appartenance à quatre nouvelles catégories :
 
@@ -265,10 +265,10 @@ Nous utiliserons la commande wget avec des paramètres adaptés pour respecter c
 
 ```bash
 mkdir -p Data/Dessin; mkdir -p Data/Tableau; mkdir -p Data/Photo; mkdir -p Data/Carte
-wget -i dessin_final.csv -P Data/Dessin/ -nc --limit-rate=1M --user-agent="Tutorial Création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
-wget -i tableau_final.csv -P Data/Tableau/ -nc --limit-rate=1M --user-agent="Tutorial Création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
-wget -i photo_final.csv -P Data/Photo/ -nc --limit-rate=1M --user-agent="Tutorial Création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
-wget -i carte_final.csv -P Data/Carte/ -nc --limit-rate=1M --user-agent="Tutorial Création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
+wget -i dessin_final.csv -P Data/Dessin/ -nc --limit-rate=1M --user-agent="tutorial création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
+wget -i tableau_final.csv -P Data/Tableau/ -nc --limit-rate=1M --user-agent="tutorial création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
+wget -i photo_final.csv -P Data/Photo/ -nc --limit-rate=1M --user-agent="tutorial création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
+wget -i carte_final.csv -P Data/Carte/ -nc --limit-rate=1M --user-agent="tutorial création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
 ```
 
 Explications des options :
@@ -277,7 +277,7 @@ Explications des options :
 - -P Dossier/ : Enregistre les images dans un dossier dédié (ex : Dessin/, Tableau/).
 - -nc : Évite de retélécharger les fichiers déjà présents (no-clobber).
 - --limit-rate=1M : Limite la bande passante à 1 Mo/s.
-- -w 1 : Attend 1 secondes entre chaque téléchargement.
+- -w 1 : Attend 1 seconde entre chaque téléchargement.
 - --user-agent : Champ permettant de s'identifier auprès des serveurs de la Fondation Wikimedia.
 
 
@@ -402,7 +402,7 @@ Il existe de nombreux autres [paramètres](https://docs.ultralytics.com/fr/usage
 
 ### Suivi de l'entraînement et évaluation du modèle
 
-L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 108 époques et 1,2 heure de calcul.
+L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 108 epoques et 1,2 heure de calcul.
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-07.png" alt="Capture d'écran de la sortie console de la fin de l'entraînement du modèle" caption="Figure 8. Fin de l'entraînement du modèle" %}
 
@@ -506,7 +506,7 @@ wget https://www.gutenberg.org/ebooks/50710.epub3.images
 unzip 50710.epub3.images -d Epub/50710.epub3
 ```
 
-Après extraction, les répertoires OEBPS associés à chaque fichier EPUB contiendront un total de 1 862 images sur lequelles nous appliquerons le modèle de classification.
+Après extraction, les répertoires OEBPS associés à chaque fichier EPUB contiendront un total de 1 862 images sur lesquelles nous appliquerons le modèle de classification.
 
 
 ### Le script Python pour le traitement

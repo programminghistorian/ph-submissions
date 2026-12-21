@@ -36,9 +36,9 @@ A lição dialoga com “[Gestionar fuentes primarias digitales con Tropy](https
 
 O Tropy é um software livre, gratuito e de código aberto voltado à organização, descrição e gestão de fontes primárias digitalizadas. Desenvolvido inicialmente no Roy Rosenzweig Center for History and New Media, da George Mason University, e posteriormente apoiado por outras instituições dedicadas à pesquisa digital, o programa foi concebido para atender às necessidades de pesquisadores que trabalham com fotografias de documentos, imagens de objetos, materiais de arquivo e coleções digitais. Sua principal proposta é oferecer um ambiente de trabalho capaz de reunir procedimentos de organização documental, descrição, classificação, anotação e recuperação de informações em um único projeto.
 
-{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-01.jpg" alt="Visual description of figure image" caption="Figura 1. Imagem da tela inicial do Tropy" %}
+{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-01.jpg" alt="ela inicial do Tropy, com a interface do aplicativo aberta." caption="Figura 1. Imagem da tela inicial do Tropy" %}
 
-O software tem sido amplamente utilizado por pesquisadores das Humanidades, especialmente em investigações que envolvem grandes conjuntos de fontes visuais. Entre seus recursos estão a criação de metadados personalizados, o agrupamento de imagens, o registro de notas de pesquisa e a exportação estruturada dos dados produzidos. Além da aplicação, o projeto disponibiliza documentação técnica, materiais de formação, fórum de usuários e acesso público ao código-fonte. Mais informações podem ser encontradas no [site oficial do Tropy](https://tropy.org/).
+O software tem sido amplamente utilizado por pesquisadores das Humanidades, especialmente em investigações que envolvem grandes conjuntos de fontes visuais. Entre seus recursos estão a criação de metadados personalizados, o agrupamento de imagens, o registro de notas de pesquisa e a exportação estruturada dos dados produzidos. Além da aplicação, o projeto disponibiliza documentação técnica, materiais de formação, fórum de usuários e acesso público ao código-fonte. Mais informações podem ser encontradas no [sítio oficial do Tropy](https://tropy.org/).
 
 ## Conjunto de dados
 
@@ -50,7 +50,7 @@ Para acompanhar esta lição, não é necessário possuir conhecimentos de progr
 
 ### Instalação
 
-Tropy é um aplicativo para desktop. Para instalá-lo, basta acessar o sítio principal [https://tropy.org/](https://tropy.org/) e clicar no botão "Baixar Tropy para \[nome do sistema detectado automaticamente]”. Em seguida, localize o instalador no seu disco rígido e siga as instruções para o seu sistema operacional (Mac, Windows ou Linux). Você sempre encontrará a versão mais recente, juntamente com versões anteriores e beta, no repositório do [GitHub](https://github.com/tropy) (procure pela tag "Latest").
+Tropy é um aplicativo para desktop. Para instalá-lo, basta acessar o sítio principal [https://tropy.org/](https://tropy.org/) e clicar no botão "Baixar Tropy para [nome do sistema detectado automaticamente]". Em seguida, localize o instalador no seu disco rígido e siga as instruções para o seu sistema operacional (Mac, Windows ou Linux). Você sempre encontrará a versão mais recente, juntamente com versões anteriores e beta, no repositório do [GitHub](https://github.com/tropy) (procure pela tag "Latest").
 
 ### Tipo de projeto
 
@@ -58,7 +58,7 @@ Um projeto no Tropy é o ficheiro onde os elementos de bancos de imagens são ar
 
 Ao abrir o Tropy pela primeira vez, você precisará nomear e escolher o tipo de projeto. Recomenda-se abordar os projetos da maneira mais abrangente possível: como um manuscrito de livro, uma tese de doutorado ou um tema geral que possa englobar múltiplas possibilidades. Por exemplo, para este projeto, em vez de nomeá-lo com o nome do ficheiro ou repositório, você poderia escolher um nome que reflita um tema geral, como “Cartazes da Democracia”. Você poderá alterar o nome posteriormente dentro do projeto.
 
-{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-02.jpg" alt="Visual description of figure image" caption="Figura 2. Tela inicial do projeto novo do Tropy." %}
+{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-02.jpg" alt="Tela de criação de um novo projeto no Tropy, com opções de configuração." caption="Figura 2. Tela inicial do projeto novo do Tropy." %}
 
 Você também precisará escolher entre um projeto padrão (.tropy) ou avançado (.tpy).
 
@@ -74,13 +74,13 @@ A localização do projeto dependerá do seu tamanho previsto. Se você escolheu
 
 ### Idioma
 
-O Tropy oferece diversas opções de idioma. Você pode escolher seu idioma clicando nos três pontos no topo esquerdo, ao lado da logo do Tropy, indo em Editar > Preferências (ou Ctrl+shift+S no Windows) > Definições > Idioma; em Arquivo > Preferências (no Mac OS) selecionando sua preferência no menu.
+O Tropy oferece diversas opções de idioma. Você pode escolher seu idioma clicando nos três pontos no topo esquerdo, ao lado do logotipo do Tropy, indo em Editar > Preferências (ou Ctrl+shift+S no Windows) > Definições > Idioma; em Arquivo > Preferências (no Mac OS) selecionando sua preferência no menu.
 
 ## Importando imagens
 
 O processo de importação é como o Tropy estabelece caminhos entre as imagens e o projeto para facilitar a descoberta ou localização das fontes. As imagens podem ser importadas nos seguintes formatos: JPG/JPEG, PNG, SVG, TIFF, GIF, PDF, JP2000, WEBP, HEIC e AVIF.
 
-É possível importar catálogos inteiros em formato PDF. Antes de importar PDFs, é importante verificar a resolução em pixels (ppi) no menu Tropy > Editar > Preferências > Parâmetros. O valor padrão é 72 ppi, o que facilita a importação rápida de PDFs; no entanto, pode reduzir a qualidade da exibição. Se isso for insuficiente, recomenda-se aumentar o valor para 144–288 ppi.
+É possível importar catálogos inteiros em formato PDF. Antes de importar o ficheiro, é importante verificar a resolução de renderização do PDF, expressa em pixels por polegada (ppi) no menu Tropy > Editar > Preferências > Parâmetros. O valor padrão é 72 ppi, o que facilita a importação rápida de PDFs; no entanto, pode reduzir a qualidade da exibição. Se isso for insuficiente, recomenda-se aumentar o valor para 144–288 ppi.
 
 ### Importando da rede
 
@@ -100,7 +100,7 @@ Também é possível importar uma pasta de imagens por meio do menu Arquivo > Im
 
 Crie, em seu computador, uma pasta contendo as imagens originais do projeto. Dessa forma, será possível importá-las para o Tropy e, ao mesmo tempo, manter essa pasta como fonte dos ficheiros. Ao configurar uma pasta monitorada, qualquer ficheiro compatível adicionado a ela será automaticamente importado para o projeto. Diferentemente da importação manual, na qual o usuário precisa selecionar as imagens que deseja acrescentar ao projeto, a pasta monitorada permite que novas imagens sejam incorporadas automaticamente, sem a necessidade de repetir o procedimento de importação. Esse recurso é especialmente útil em pesquisas nas quais novos documentos são digitalizados ou fotografados ao longo do tempo, permitindo atualizar continuamente o conjunto documental. Para realizar essa configuração, utilize o botão “Buscar” (figura 3) e selecione a pasta desejada.
 
-{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-03.jpg" alt="Visual description of figure image" caption="Figura 3. Na seção Projeto, dentro de Preferências, é possível designar uma pasta monitorada para facilitar a importação." %}
+{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-03.jpg" alt="Preferências do projeto no Tropy, com a opção para selecionar uma pasta monitorada." caption="Figura 3. Na seção Projeto, dentro de Preferências, é possível designar uma pasta monitorada para facilitar a importação." %}
 
 ## Ações em massa
 
@@ -114,7 +114,7 @@ Assim como em muitos aplicativos de edição de imagens, você pode alterar a or
 
 ### Editando múltiplos campos de metadados
 
-Metadados são, de forma simples, dados sobre outros dados: informações que descrevem, identificam, organizam e contextualizam um documento. No caso de fotografias utilizadas em pesquisa histórica, os metadados ajudam o pesquisador a saber o que a imagem mostra, quando foi produzida, quem a produziu, onde está preservada, em que fundo ou coleção se encontra, qual é sua referência de arquivo e quais temas ela mobiliza. Uma fotografia de uma manifestação política, por exemplo, pode ter como metadados o título atribuído pelo pesquisador, a data aproximada, o local do registro, o nome do fotógrafo ou da instituição responsável, a coleção de origem, a cota arquivística, palavras-chave como “protesto”, “movimento estudantil” ou “ditadura”, e ainda notas sobre elementos visíveis na cena, como faixas, cartazes ou personagens identificáveis. Em pesquisas históricas, esses dados são fundamentais porque permitem localizar a imagem com precisão, recuperar conjuntos documentais semelhantes, cruzar informações entre fontes e transformar um ficheiro de fotografias soltas em um corpus organizado e analiticamente utilizável. Resumindo: trata-se de uma ficha catalográfica digital universal da fonte histórica. Na lateral direita da visualização do projeto se encontra o modelo de metadados.
+Metadados são, de forma simples, dados sobre outros dados: informações que descrevem, identificam, organizam e contextualizam um documento. No caso de fotografias utilizadas em pesquisa histórica, os metadados ajudam o pesquisador a saber o que a imagem mostra, quando foi produzida, quem a produziu, onde está preservada, em que fundo ou coleção se encontra, qual é sua referência de arquivo e quais temas ela mobiliza. Uma fotografia de uma manifestação política, por exemplo, pode ter como metadados o título atribuído pelo pesquisador, a data aproximada, o local do registro, o nome do fotógrafo ou da instituição responsável, a coleção de origem, a cota arquivística, palavras-chave como “protesto”, “movimento estudantil” ou “ditadura”, e ainda notas sobre elementos visíveis na cena, como faixas, cartazes ou personagens identificáveis. Em pesquisas históricas, esses dados são fundamentais porque permitem localizar a imagem com precisão, recuperar conjuntos documentais semelhantes, cruzar informações entre fontes e transformar um ficheiro de fotografias soltas em um corpus organizado e analiticamente utilizável. Resumindo: trata-se de uma ficha catalográfica digital da fonte histórica. Na lateral direita da visualização do projeto se encontra o modelo de metadados.
 
 O modelo pré-configurado Tropy Generic contém um conjunto de propriedades padrão para descrever um objeto de arquivo — outros modelos incluídos no Tropy podem ser selecionados na caixa com o título "item", do lado superior direito da interface do aplicativo. Por exemplo, o modelo para documentos de correspondência — cartas, telegramas e similares — foi desenvolvido especificamente para esse fim. O Tropy também inclui um modelo baseado nos quinze elementos do [Dublin Core](https://pt.wikipedia.org/wiki/Dublin_Core) e outro destinado ao registro de metadados de ficheiros de imagens.
 
@@ -126,7 +126,7 @@ Os cartazes da democracia não compartilham muitos campos de metadados comuns, m
 
 O Tropy permite mesclar imagens individuais em objetos com várias imagens. Mesclar imagens significa reunir dois ou mais registros visuais em um único item do projeto, permitindo que sejam consultados em conjunto e associados à mesma descrição documental. Esse procedimento é especialmente útil quando um documento possui diferentes páginas ou quando o pesquisador dispõe de fotografias da frente, do verso e de detalhes de uma mesma fonte histórica. Por exemplo, as diferentes páginas de uma carta ou de um manuscrito, fotografadas separadamente, podem ser reunidas em um único item, preservando sua sequência documental. Para mesclar, selecione as imagens no projeto, abra o menu de contexto (clique com o botão direito no Windows ou Ctrl+clique no Mac) e escolha “Combinar itens selecionados” — a primeira imagem selecionada se tornará a capa do novo objeto mesclado. Como alternativa, se você arrastar uma imagem sobre a outra, elas serão mescladas (com a segunda imagem se tornando a capa). Você pode reorganizar a ordem das imagens no painel abaixo do modelo de metadados, no lado direito da interface.
 
-{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-04.png" alt="Visual description of figure image" caption="Figura 4. Resultado da mesclagem de imagens." %}
+{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-04.png" alt="Interface do Tropy mostrando imagens combinadas em um único item." caption="Figura 4. Resultado da mesclagem de imagens." %}
 
 No caso de um ficheiro PDF com várias páginas, as imagens serão importadas como um objeto mesclado. Em alguns casos, será necessário desconstruir esse objeto, o que pode ser feito selecionando-o e escolhendo “Expandir Item” no menu de contexto. O resultado será a separação das imagens individuais, preservando quaisquer metadados e anotações adicionados anteriormente.
 
@@ -148,7 +148,7 @@ Essa visualização facilita a análise da imagem e a adição de metadados indi
 
 O Tropy inclui um editor para facilitar a criação de modelos de metadados personalizados. Em Editar > Preferências > Modelos (ou Ctrl+shift+S > Modelos), você pode revisar todos os modelos incluídos na instalação, bem como criar um modelo de metadados do zero, conforme ilustrado na Figura 5.
 
-{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-05.jpg" alt="Visual description of figure image" caption="Figura 5. Construindo metadados personalizados." %}
+{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-05.jpg" alt="Editor de modelos de metadados personalizados do Tropy." caption="Figura 5. Construindo metadados personalizados." %}
 
 Para criar um novo modelo do zero, certifique-se de que "Novo Modelo" apareça no menu suspenso e insira os metadados necessários para identificar o modelo: Nome, Tipo, Criador e Descrição (não é recomendável modificar o URI gerado pelo editor). Em seguida, clique em "Criar". Usando os botões ( + ) e ( - ), você pode adicionar ou remover propriedades do novo modelo. Essas propriedades podem fazer parte de qualquer vocabulário instalado no Tropy: elementos e termos do [Dublin Core](https://pt.wikipedia.org/wiki/Dublin_Core), [vocabulários RDF](https://pt.wikipedia.org/wiki/Resource_Description_Framework), [Modelo de Dados Europeu](https://pt.wikipedia.org/wiki/Europeana) e vocabulários relacionados. O Tropy oferece a flexibilidade de combinar diferentes vocabulários, bem como usar elementos exclusivos do Tropy.
 
@@ -162,17 +162,18 @@ Escolha um modelo no menu suspenso e clique nos dois retângulos que aparecem à
 
 Na pesquisa com os cartazes da democracia, o uso de metadados personalizados constituiu um dos pontos cruciais da metodologia. Na primeira fase do trabalho, realizei uma análise detalhada de cada cartaz, levando em conta aspectos materiais e documentais como dimensões, tipo e gramatura do papel, tipo de impressão, instituição responsável por sua produção — neste caso, em grande medida, movimentos sociais de luta popular — e, quando foi possível identificar, também o artista ou fotógrafo responsável pela imagem. Além disso, registrei marcas físicas relevantes, como fitas adesivas, furos, sinais de fixação, dobras e indícios de envio pelo correio. Esse nível de organização tornou possível extrair informações que ultrapassavam o conteúdo visual mais imediato dos cartazes. A observação sistemática desses elementos permitiu levantar hipóteses sobre as condições de produção e circulação dos cartazes, inclusive sobre condições materiais dos grupos e formas de financiamento, a partir da qualidade material empregada, e sobre seus usos concretos, distinguindo, por exemplo, cartazes efetivamente expostos daqueles que permaneceram guardados. Em alguns casos, a presença de carimbos dos Correios confirmou que o envio postal também integrava o universo de circulação dos cartazes políticos, ampliando a compreensão de suas formas de difusão. A Figura 6 apresenta um exemplo dos metadados personalizados utilizados na pesquisa, demonstrando como essas informações foram organizadas no Tropy.
 
-{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-06.jpg" alt="Visual description of figure image" caption="Figura 6. Um exemplo de metadados personalizados." %}
+{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-06.jpg" alt="Exemplo de item no Tropy com campos de metadados personalizados preenchidos.
+" caption="Figura 6. Um exemplo de metadados personalizados." %}
 
 ### Campos obrigatórios e campos somente leitura
 
-Em modelos pré-configurados, você sempre verá um ícone de sinalização ao lado do campo "Direitos”. Esse ícone serve como um lembrete para preencher o campo. Essa preferência aparece no editor de modelos. Você também pode definir um campo em um modelo personalizado como obrigatório ou somente leitura.
+Em modelos pré-configurados, você sempre verá um ícone de sinalização ao lado do campo “Direitos”. Esse ícone serve como um lembrete para preencher o campo. Essa preferência aparece no editor de modelos. Você também pode definir um campo em um modelo personalizado como obrigatório ou somente leitura.
 
 Todos esses parâmetros, juntamente com as dicas, podem ajudar a padronizar os metadados, lembrando quais elementos são mais importantes e como inseri-los para manter a consistência. Eles também podem ser úteis para outros usuários, caso decidam importar um modelo para seus próprios projetos.
 
 ### Vocabulários controlados
 
-Na janela Preferências (Ctrl+shift+S), você pode revisar os vocabulários que acompanham o Tropy na opção “vocabulários”. Clique em qualquer esquema para visualizar seus elementos. Você pode adicionar outros vocabulários clicando com o botão esquerdo no botão + na parte inferior da janela. Os esquemas devem estar nos formatos `.n3` ou `.ttl`. Você pode visualizar uma lista extensa de esquemas de vocabulário controlado que podem ser facilmente importados para o Tropy no repositório de [Vocabulários Abertos Vinculados](https://vocabularyserver.com/vocabularies/) (LOV)[^1].
+Na janela Preferências (Ctrl+shift+S), você pode revisar os vocabulários que acompanham o Tropy na opção “vocabulários”. Clique em qualquer esquema para visualizar seus elementos. Você pode adicionar outros vocabulários clicando no botão + na parte inferior da janela. Os esquemas devem estar nos formatos `.n3` ou `.ttl`. Você pode visualizar uma lista extensa de esquemas de vocabulário controlado que podem ser facilmente importados para o Tropy no repositório de [Vocabulários Abertos Vinculados](https://vocabularyserver.com/vocabularies/) (LOV)[^1].
 
 ## Editar e anotar imagens
 
@@ -180,11 +181,11 @@ Na visualização de objetos, existem várias ferramentas para alterar a aparên
 
 ### Edições para facilitar a leitura
 
-Na parte superior da visualização do objeto, encontram-se diversas ferramentas para ajustar e rotacionar a imagem atual. No canto superior direito, está o botão "Editar Foto”, onde, utilizando controles deslizantes, é possível ajustar o brilho, o contraste, a tonalidade, a saturação e a nitidez — tudo com o objetivo de melhorar a legibilidade de documentos desfocados, seja devido ao seu estado ou à qualidade da imagem original. A Figura 7 apresenta as ferramentas de edição de imagens disponíveis no Tropy, permitindo visualizar os recursos mencionados.
+Na parte superior da visualização do objeto, encontram-se diversas ferramentas para ajustar e rotacionar a imagem atual. No canto superior direito, está o botão “Editar Foto”, onde, utilizando controles deslizantes, é possível ajustar o brilho, o contraste, a tonalidade, a saturação e a nitidez — tudo com o objetivo de melhorar a legibilidade de documentos desfocados, seja devido ao seu estado ou à qualidade da imagem original. A Figura 7 apresenta as ferramentas de edição de imagens disponíveis no Tropy, permitindo visualizar os recursos mencionados.
 
 Há também uma opção para inverter as cores, um recurso que facilita a leitura de microfilmes ou permite visualizar o negativo de uma fonte visual. 
 
-{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-07.jpg" alt="Visual description of figure image" caption="Figura 7. Opções de edição da imagem." %}
+{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-07.jpg" alt="Ferramentas de edição de imagem do Tropy, incluindo controles de ajuste da aparência." caption="Figura 7. Opções de edição da imagem." %}
 
 ### Seleções
 
@@ -202,13 +203,13 @@ Dependendo da sua preferência, você pode alterar o modo de exibição do campo
 
 Além dos metadados e das notas, o Tropy permite organizar as fontes por meio de listas e etiquetas. Essas ferramentas possibilitam agrupar documentos de acordo com diferentes critérios, como temas de investigação, características compartilhadas ou etapas do trabalho de pesquisa. A Figura 8 apresenta as funcionalidades de organização por listas e etiquetas disponíveis no Tropy.
 
-{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-08.jpg" alt="Visual description of figure image" caption="Figura 8. Criando listas e etiquetas de organização." %}
+{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-08.jpg" alt="Interface do Tropy com recursos para organizar itens em listas e aplicar etiquetas." caption="Figura 8. Criando listas e etiquetas de organização." %}
 
 ### Listas
 
-As listas funcionam com uma lógica parecida de um diretório de ficheiros com subníveis e objetos. Sempre que você clicar em cima de uma lista específica, ela mostrará todos os seus elementos internos na tela do projeto. Para criar uma lista, clique com o botão direito do mouse (ou Ctrl+clique no Mac) na barra lateral esquerda. Selecione "Nova Lista" no menu de contexto e nomeie a pasta resultante (por exemplo, "Constituinte"). Em seguida, pressione Enter ou clique com o botão esquerdo do mouse. A Figura 8 apresenta um exemplo da organização de documentos por meio de listas no Tropy, permitindo visualizar a disposição dos itens na interface do programa.
+As listas funcionam com uma lógica parecida com a de um diretório de ficheiros com subníveis e objetos. Sempre que você clicar em cima de uma lista específica, ela mostrará todos os seus elementos internos na tela do projeto. Para criar uma lista, clique com o botão direito do mouse (ou Ctrl+clique no Mac) na barra lateral esquerda. Selecione "Nova Lista" no menu de contexto e nomeie a pasta resultante (por exemplo, "Constituinte"). Em seguida, pressione Enter ou clique com o botão esquerdo do mouse. A Figura 8 apresenta um exemplo da organização de documentos por meio de listas no Tropy, permitindo visualizar a disposição dos itens na interface do programa.
 
-Agora, você pode arrastar suas fontes da visualização do Projeto para a nova lista. Você pode adicionar uma fonte a várias listas, incluindo sublistas da lista principal. Para remover um item de uma lista, selecione esta opção no menu de contexto. Se você escolher "Excluir Item", o item será movido para a pasta "Itens Excluídos”. Para criar uma sublista dentro de uma lista, clique com o botão direito do mouse (ou Ctrl+clique no Mac) na lista e selecione "Nova Lista”. Você pode alterar a ordem de uma lista simplesmente arrastando-a para um local diferente dentro das listas; no entanto, seus nomes aparecem em ordem alfabética.
+Agora, você pode arrastar suas fontes da visualização do Projeto para a nova lista. Você pode adicionar uma fonte a várias listas, incluindo sublistas da lista principal. Para remover um item de uma lista, selecione esta opção no menu de contexto. Se você escolher “Excluir Item", o item será movido para a pasta “Itens Excluídos”. Para criar uma sublista dentro de uma lista, clique com o botão direito do mouse (ou Ctrl+clique no Mac) na lista e selecione “Nova Lista”. Você pode alterar a ordem de uma lista simplesmente arrastando-a para um local diferente dentro das listas; no entanto, seus nomes aparecem em ordem alfabética.
 
 ### Etiquetas e rótulos
 
@@ -230,13 +231,13 @@ Você pode exportar imagens individuais, objetos (com ou sem metadados e anotaç
 
 A exportação por este método é semelhante à impressão (Arquivo > Imprimir) em formato PDF. Os parâmetros para imagens exportadas para PDF se encontram em Editar > Preferências > Definições. É possível escolher entre incluir ou não imagens, metadados e notas, bem como ajustar a formatação: otimizar o tamanho e a qualidade das imagens, incluir apenas imagens com notas e permitir que o conteúdo ocupe mais de uma página. A Figura 9 apresenta a tela de preferências do Tropy, na qual é possível configurar os parâmetros de exportação de imagens e documentos em formato PDF.
 
-{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-09.jpg" alt="Visual description of figure image" caption="Figura 9. Tela de preferências do Tropy." %}
+{% include figure.html filename="pt-or-organizar-fontes-visuais-digitais-com-tropy-09.jpg" alt="Preferências de exportação em PDF do Tropy, com opções para incluir imagens, metadados e notas." caption="Figura 9. Tela de preferências do Tropy." %}
 
 Para exportar uma seleção, encontre o nome da seleção no painel "Fotos", abaixo do modelo de metadados. Clique com o botão direito do mouse (ou Control-clique no Mac) sobre o nome na lista e escolha Exportar Foto no menu de contexto. Você terá duas opções: exportar para um ficheiro ou para a área de transferência. A seleção será exportada em formato .jpg, sem metadados.
 
 ## Instalando programas adicionais (plugins)
 
-Plugins, ou programas complementares, são extensões que você pode instalar para facilitar a importação e exportação de imagens e metadados. Os plugins oficiais estão localizados no repositório [GitHub](https://github.com/tropy) do Tropy. Você também pode acessá-los no site do Tropy, na parte inferior da página inicial. Para instalar um, navegue até o repositório e baixe o plugin desejado. Em seguida, na janela de Preferências da sua instalação do Tropy, você deve ativá-lo (veja os passos abaixo). Existem plugins disponíveis para integração com uma instalação do Omeka S, exportação de objetos para o [Zotero](https://www.zotero.org/) (CSL) e exportação em formatos como `.zip` e `.csv`. Além disso, é possível importar ficheiros [IIIF](https://pt.wikipedia.org/wiki/Estrutura_Internacional_para_Interoperabilidade_de_Imagens) e manifestos.
+Plugins, ou programas complementares, são extensões que você pode instalar para facilitar a importação e exportação de imagens e metadados. Os plugins oficiais estão localizados no repositório [GitHub](https://github.com/tropy) do Tropy. Você também pode acessá-los no sítio do Tropy, na parte inferior da página inicial. Para instalar um, navegue até o repositório e baixe o plugin desejado. Em seguida, na janela de Preferências da sua instalação do Tropy, você deve ativá-lo (veja os passos abaixo). Existem plugins disponíveis para integração com uma instalação do Omeka S, exportação de objetos para o [Zotero](https://www.zotero.org/) (CSL) e exportação em formatos como `.zip` e `.csv`. Além disso, é possível importar ficheiros [IIIF](https://pt.wikipedia.org/wiki/Estrutura_Internacional_para_Interoperabilidade_de_Imagens) e manifestos.
 
 ## Integração com o Zotero
 
@@ -258,7 +259,6 @@ Antes de começar, vale a pena se perguntar se você realmente precisa importar 
 2. No item de exemplo que você criou no Zotero, preencha com valores fictícios (por exemplo, "x") os campos que deseja importar posteriormente do Tropy para o Zotero. Essas propriedades devem ser as mais importantes para a construção de suas referências (Título, Data, Volume, etc.).
 3. Clique com o botão direito do mouse no item de exemplo, selecione "Exportar item…" no menu de contexto e escolha o formato CSL JSON (.json) para realizar a exportação.
 4. Abra o ficheiro `.json` exportado no seu navegador ou em outro aplicativo de sua preferência e identifique os termos CSL utilizados (em inglês) para cada campo preenchido no Zotero. Anote esses termos, pois serão utilizados na criação do modelo personalizado no Tropy, conforme explicado na próxima seção. Somente os campos preenchidos aparecerão no ficheiro exportado.
- exportado .json (ele será aberto no seu navegador ou outro aplicativo padrão) e anote os termos CSL usados (em inglês) para cada campo que você preencheu anteriormente. Você usará esses termos na etapa 4 da próxima seção. Somente as propriedades com valores em seus respectivos campos aparecerão no ficheiro .json.
 
 ### Criando um modelo personalizado no Tropy para importar objetos para o Zotero
 
@@ -270,15 +270,17 @@ Antes de começar, vale a pena se perguntar se você realmente precisa importar 
 * Nem todos os metadados do Tropy serão importados para o Zotero no mesmo formato: por exemplo, valores de data ou a separação de sobrenomes e nomes. Para importar uma data, recomenda-se usar o termo CSL "issued".
 * Se você alterar o idioma local no Tropy, precisará renomear seu modelo de importação do Zotero, substituindo as tags predefinidas pelas tags CSL (inglês).
 * NOTA: Atualmente, não há como transferir o texto do campo "Notas" do Tropy para o Zotero. Como alternativa, você pode adicionar uma propriedade de metadados ao seu modelo de exportação com o identificador CSL "note" e, em seguida, copiar e colar manualmente as notas nesse campo. As notas aparecerão no Zotero no campo "Extras" incluído em todos os itens.
-5. Aplique o novo modelo aos objetos que deseja importar para o Zotero. \* Pouca coisa deve mudar em termos de valores, pois você está mapeando novas tags em propriedades de metadados preexistentes.
-EXPORTANDO OBJETOS TROPY COMO UM FICHEIRO JSON CSL (Para posterior importação no Zotero)
-6. Em Editar > Preferências (Ctrl + shift + S), na seção Plugins, selecione CSL e, em seguida, Parâmetros.
-7. Adicione uma nova instância do plugin e você poderá dar um nome a ela para diferenciá-la no menu de contexto.
-8. Selecione o modelo que você acabou de criar.
-9. Lembre-se de que você pode criar vários modelos e opções de exportação para diferentes elementos do Zotero.
-10. Retorne à visualização do projeto e clique com o botão direito do mouse no objeto — ou em vários objetos — que você deseja exportar como um ficheiro .json.
-11. Selecione Exportar objeto > \[nome da instância do plugin]
-12. Dê um nome ao ficheiro .json e salve-o. Se você pretende criar uma nova coleção no Zotero, pode usar esse nome, ao importar, o Zotero gerará uma coleção com o nome do ficheiro.
+5. Aplique o novo modelo aos objetos que deseja importar para o Zotero. Pouca coisa deve mudar em termos de valores, pois você está mapeando novas tags em propriedades de metadados preexistentes.
+
+#### Exportando objetos Tropy como um ficheiro json csl (Para posterior importação no Zotero)
+
+1. Em Editar > Preferências (Ctrl + shift + S), na seção Plugins, selecione CSL e, em seguida, Parâmetros.
+2. Adicione uma nova instância do plugin e você poderá dar um nome a ela para diferenciá-la no menu de contexto.
+3. Selecione o modelo que você acabou de criar.
+4. Lembre-se de que você pode criar vários modelos e opções de exportação para diferentes elementos do Zotero.
+5. Retorne à visualização do projeto e clique com o botão direito do mouse no objeto — ou em vários objetos — que você deseja exportar como um ficheiro .json.
+6. Selecione Exportar objeto > \[nome da instância do plugin]
+7. Dê um nome ao ficheiro .json e salve-o. Se você pretende criar uma nova coleção no Zotero, pode usar esse nome. Ao importar, o Zotero gerará uma coleção com o nome do ficheiro.
 
 ### Importar para o Zotero
 
@@ -292,8 +294,6 @@ EXPORTANDO OBJETOS TROPY COMO UM FICHEIRO JSON CSL (Para posterior importação 
 No desenvolvimento da pesquisa sobre os Cartazes da democracia, o uso do Tropy produziu ganhos metodológicos importantes para a organização do corpus e para o tratamento documental das fontes. Ao reunir, ordenar e descrever sistematicamente os cartazes em um mesmo ambiente, o software permitiu transformar um conjunto extenso e heterogêneo de imagens em uma série documental comparável. A criação de metadados personalizados, o registro de notas analíticas, a classificação temática e a associação de múltiplas imagens a uma mesma entrada favoreceram uma leitura mais rigorosa dos documentos, especialmente no que se refere à sua materialidade, circulação e usos políticos.
 
 Esse processo mostrou que o Tropy não serviu apenas para ordenar e recuperar documentos com mais eficiência. A estruturação dos dados tornou visíveis relações, recorrências, contrastes e ausências que dificilmente emergiriam de uma organização improvisada ou exclusivamente física. Desse modo, o tratamento digital das fontes visuais passou a integrar o próprio processo de interpretação histórica, contribuindo para a formulação de categorias analíticas mais precisas e para o amadurecimento das perguntas de pesquisa.
-
-## Conclusão
 
 ## Conclusão
 

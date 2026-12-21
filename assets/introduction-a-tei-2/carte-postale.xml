@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="fr">
   <teiHeader>
     <fileDesc>
       <titleStmt>
         <title>Carte postale de Frédéric Mistral à Camille Saint-Saëns</title>
         <author>Frédéric Mistral</author>
+        <respStmt>
+          <resp>Encodage TEI</resp>
+          <persName>Yury Nataly GARZÓN DÍAZ</persName>
+        </respStmt>
       </titleStmt>
       <publicationStmt>
-        <publisher>Y. Nataly GARZON DIAZ</publisher>
+        <publisher>Yury Nataly GARZÓN DÍAZ</publisher>
+        <date when="2026">2026</date>
         <pubPlace>Mondeville, France</pubPlace>
-        <date>2026</date>
         <availability>
-          <p>Œuvre en libre accès sous licence Creative Commons Attribution 4.0 International.</p>
+          <p>Ce fichier d'encodage TEI peut être utilisé à des fins pédagogiques et non commerciales.</p>
         </availability>
       </publicationStmt>
       <sourceDesc>
@@ -21,23 +25,21 @@
             <title>Carte postale de Frédéric Mistral à Camille Saint-Saëns</title>
             <imprint>
               <pubPlace>Maillane, France</pubPlace>
-              <date>1907</date>
+              <publisher>Ville de Dieppe</publisher>
+              <date when="1907">1907</date>
             </imprint>
           </monogr>
-          <ref target="https://gallica.bnf.fr/ark:/12148/btv1b531998565"/>
-        </biblStruct>
+          <ref target="https://patrimoine.dieppe.fr/idurl/4/16072"/>
+          <note type="rights">
+            <p>Mentions légales : Les documents de la bibliothèque numérique du réseau des bibliothèques-ludothèques de Dieppe sont des reproductions d’œuvres tombées dans le domaine public provenant des collections de la bibliothèque. Conformément à la loi n°78-753 du 17 juillet 1978 (version en vigueur au 16 juillet 2012 ) : La réutilisation non-commerciale est libre et gratuite dans le respect de la législation en vigueur et notamment du maintien de la mention de source : Réseau des bibliothèques-ludothèques de Dieppe.</p>
+          </note></biblStruct>
       </sourceDesc>
     </fileDesc>
   </teiHeader>
   <text>
     <body>
-      <div type="date">
-        <p>
-          <lb n="1"/>4 juin 1907
-        </p>
-      </div>
       <div type="message">
-        <p>
+      <p>
           <lb n="1"/><choice>
             <orig>mes</orig>
             <reg>Mes</reg>
@@ -47,39 +49,36 @@
           <lb n="4"/>et juste en l'honneur
           <lb n="5"/>de <persName>Gounod</persName> !
         </p>
+        <closer>
+          <signed>
+            <persName>
+              <choice><abbr>F.</abbr><expan>Frédéric</expan></choice>
+              Mistral
+            </persName>
+          </signed>
+          <dateline>
+            <placeName>Maillane (Provence)</placeName>
+            <date when="1907-06-04">4 juin 1907</date>
+          </dateline>
+        </closer> 
       </div>
-      <div type="signature">
-        <signed>
-          <persName>
-            <choice>
-              <abbr>F.</abbr>
-              <expan>Frédéric</expan>
-            </choice>
-            Mistral
-          </persName>
-        </signed>
-      </div>
-      <div type="lieu">
-        <p>
-          <lb n="1"/><placeName>Maillane (Provence)</placeName>
-        </p>
-      </div>
-      <div type="adresse">
+      <div type="destinataire">
         <opener>
           <address>
             <addrLine>Monsieur <persName>Saint-Saëns</persName>,</addrLine>
             <addrLine>Membre de l'Institut,</addrLine>
             <addrLine><placeName>Paris</placeName></addrLine>
-            <addrLine>17, <hi rend="underline">Rue</hi> du Long<hi rend="underline">champ</hi></addrLine>
+            <addrLine><hi rend="red">17, <hi rend="underline">Rue</hi> du Long<hi rend="underline">champ</hi></hi></addrLine>
           </address>
         </opener>
       </div>
       <div type="timbres">
         <ab>
-          <stamp>REPUBLIQUE FRANCAISE 10c POSTES</stamp>
-          <stamp>MAILLANE B.-DU-RHÔNE <gap/></stamp>
-          <stamp>MUSÉE DE DIEPPE</stamp>
-          <stamp>8/4</stamp>
+          <stamp n="1">REPUBLIQUE FRANÇAISE 10c POSTES</stamp>
+          <stamp n="2">MAILLANE B.-DU-RHÔNE</stamp>
+          <stamp n="3"><gap unit="chars" quantity="2"/>ILLANE <gap unit="chars" quantity="4"/>U-RHÔNE</stamp>
+          <stamp n="4">MUSÉE DE DIEPPE</stamp>
+          <stamp n="5">8/4</stamp>
         </ab>
       </div>
     </body>

@@ -38,15 +38,15 @@ doi: XX.XXXXX/phen0000
     <dt><b>Compatibilité testée :</b></dt>
     <dd>Windows 10</dd>
     <dt><b>Matériel ou ressources requis :</b></dt>
-    <dd>4 Go de RAM minimum (8 Go recommandés pour les projets multipistes), environ 500 Mo d'espace disque libre pour l'installation (plus pour les projets audio).</dd>
+    <dd>4 Go de RAM minimum (8 Go recommandés pour les projets multipistes).</dd>
     <dt><b>Logiciel et dépendances :</b></dt>
-    <dd markdown="span">Audacity 4 (version 4.0, licence GPLv3). Interface reconstruite sur Qt6, thème sombre/clair, espaces de travail (Modern, Classic, Music). Aucun pilote externe requis ; FFmpeg facultatif pour les formats supplémentaires (M4A, WMA, AC3).</dd>
+    <dd markdown="span">Audacity 4 (version 4.0, licence GPLv3).</dd>
     <dt><b>Données :</b></dt>
-    <dd markdown="span">Fichiers audio aux formats WAV, AIFF, FLAC, MP3, Ogg Vorbis et Opus ; projets enregistrés au nouveau format .aup4 (conversion automatique des projets .aup3 réalisés avec Audacity 3).</dd>
+    <dd markdown="span">INSÉRER LA RÉFÉRENCE pour bach-goldberg-variations.mp3</dd>
     <dt><b>Services externes :</b></dt>
-    <dd>aucun service externe requis ; Audio.com (companion en ligne d'Audacity) est facultatif pour la sauvegarde cloud et le partage de projets.</dd>
+    <dd>Aucun.</dd>
     <dt><b>Informations de test :</b></dt>
-    <dd>Testé lors d'une relecture par les pairs en décembre 2026.</dd>
+    <dd>Testé lors d'une relecture par les pairs en MOIS AAAA.</dd>
   </dl>
 </div>
 
@@ -117,7 +117,7 @@ Vous obtiendrez ce type de résultat :
 
 L’enregistrement original de Bach reste en haut de l’interface, tandis que notre nouvel enregistrement est ajouté en dessous. Par défaut, *Audacity* n'écrase pas l’enregistrement précédent : il isole les deux pistes sonores, ce qui permet de manipuler chaque composante séparément avant de les combiner ensemble dans un enregistrement final. Vous pouvez modifier l’une sans affecter l’autre. Notez que, temporellement, la nouvelle piste commence par défaut au début du projet *Audacity*. Pour l’instant, la piste Bach et la piste de votre voix commencent au même moment. Votre enregistrement peut présenter d’autres imperfections, que nous pouvons corriger en partie.
 
-Enfin, remarquez que, dans notre exemple, la piste de Bach comporte deux formes d’onde, tandis que notre enregistrement vocal n’en a qu’une. L’enregistrement de Bach a été réalisé en *stéréo* (deux canaux d’entrée), alors que le notre est en *mono*. *Audacity* permet d’enregistrer dans les deux formats, et chacun conviendra pour cette leçon. Il n'y a donc pas de quoi s'inquiéter si votre enregistrement apparaît en stéréo. Vous pouvez basculer entre *mono* et *stéréo* en réalisant cliquant sur le bouton « ... » situé dans le menu gauche de la piste, à droite de son nom. Cliquez ensuite sur « Diviser la stéréo en mono Centre ». Vous obtiendrez alors deux pistes mono. Pour en savoir plus sur la différence entre *mono* et *stéréo*, vous pouvez consulter [cet article](https://soundexperts.org/difference-entre-mono-et-stereo/).
+Enfin, remarquez que, dans notre exemple, la piste de Bach comporte deux formes d’onde, tandis que notre enregistrement vocal n’en a qu’une. L’enregistrement de Bach a été réalisé en *stéréo* (deux canaux d’entrée), alors que le notre est en *mono*. *Audacity* permet d’enregistrer dans les deux formats, et chacun conviendra pour cette leçon. Il n'y a donc pas de quoi s'inquiéter si votre enregistrement apparaît en stéréo. Vous pouvez basculer entre *mono* et *stéréo* en cliquant sur le bouton « ... » situé dans le menu gauche de la piste, à droite de son nom. Cliquez ensuite sur « Diviser la stéréo en mono Centre ». Vous obtiendrez alors deux pistes mono. Pour en savoir plus sur la différence entre *mono* et *stéréo*, vous pouvez consulter [cet article](https://soundexperts.org/difference-entre-mono-et-stereo/).
 
 Une petite précision : il peut souvent s'avérer utile de transformer la sortie audio de votre ordinateur en entrée, afin d'enregistrer les sons qu'il diffuse sans être gêné par des bruits ambiants extérieurs, ou pour réenregistrer de l'audio numérique. Pour savoir comment procéder, consultez [Soundflower](https://github.com/mattingalls/Soundflower).
 

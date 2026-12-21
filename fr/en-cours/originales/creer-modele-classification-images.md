@@ -30,14 +30,17 @@ Ce modèle a avant tout une vocation pédagogique et vise à détailler les diff
 Dans ce tutoriel, nous constituerons donc un corpus d’images à partir de la base de connaissances Wikidata. Nous diviserons ce corpus en trois sous-ensembles nécessaires à la construction et à la validation du modèle (entraînement, validation et test). Puis nous appliquerons le modèle créé à un corpus d'images et nous évoquerons les limites et les biais de ce modèle créé. Le jeu de données utilisé dans le cadre de ce tutoriel reste toutefois trop limité et ne permet pas une utilisation en production. Les pistes d'amélioration possibles (augmentation de la taille et de la diversité du corpus) sont présentées dans la conclusion.
 
 
-## Connaissances préalables recommandées
 
-Le tutoriel s'appuyant sur des commandes Unix, l’utilisateur doit disposer d’un accès à un terminal et d’un environnement permettant d’exécuter des commandes shell. Nous préciserons également les principaux prérequis logiciels nécessaires au lancement du fine-tuning, notamment Python, ainsi que les dépendances du projet.
+> **Connaissances préalables recommandées**
+>
+> Vous pouvez remplacer le paragraphe par la version suivante, qui intègre directement les trois leçons :
+>
+> Le tutoriel s’appuyant sur des commandes Unix, vous devez disposer d’un accès à un terminal et d’un environnement permettant d’exécuter des commandes shell. Nous préciserons également les principaux prérequis logiciels nécessaires au lancement du fine-tuning, notamment Python, ainsi que les dépendances du projet. Vous pouvez consulter les leçons consacrées à [l'introduction à Python et installation](https://programminghistorian.org/fr/lecons/introduction-et-installation), à [l’installation de modules Python avec pip](https://programminghistorian.org/fr/lecons/installation-modules-python-pip) et au [Compter et exploiter ses donnees de recherche avec Unix](https://programminghistorian.org/fr/lecons/compter-exploiter-donnees-unix).
 
-## Matériel requis
-
-Pour suivre ce tutoriel, il est recommandé de disposer d’une carte graphique (GPU) avec au moins 8 Go de VRAM.
-
+> **Matériel requis**
+>
+>Pour suivre ce tutoriel, il est recommandé de disposer d’une carte graphique (GPU) avec au moins 8 Go de VRAM.
+>
 ---
 
 ## Création du modèle de classification

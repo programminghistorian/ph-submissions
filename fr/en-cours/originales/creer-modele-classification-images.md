@@ -99,7 +99,7 @@ yolo classify predict model=yolo26n-cls.pt source='https://ultralytics.com/image
 
 Le modèle de classification attribue des scores de probabilité pour chaque catégorie. 
 
-{% include figure.html filename="fr-or-creer-modele-classification-images-11.jpg" alt="Image de test." caption="Figure 1. Image de test" %}
+{% include figure.html filename="fr-or-creer-modele-classification-images-11.jpg" alt="Photographie d’un bus comme image de test." caption="Figure 1. Photographie d’un bus comme image de test" %}
 
 Par exemple, pour l’image du [bus](https://ultralytics.com/images/bus.jpg), le modèle retourne les informations suivantes :
 
@@ -169,7 +169,7 @@ LIMIT 1000
 ```
 Exemple d'exécution de la requête :
 
-{% include figure.html filename="fr-or-creer-modele-classification-images-02.png" alt="Requête en SPARQL exécutée sur l'interface Web de Wikidata permettant d'interroger les données de la base Joconde présente sur Wikidata" caption="Figure 3. Requête Wikidata sur la base de données Joconde" %}
+{% include figure.html filename="fr-or-creer-modele-classification-images-02.png" alt="Requête en SPARQL exécutée sur l'interface Web de Wikidata permettant d'interroger les données de la base Joconde présente sur Wikidata" caption="Figure 3. Requête en SPARQL exécutée sur l'interface Web de Wikidata permettant d'interroger les données de la base Joconde présente sur Wikidata" %}
 
 #### Constitution des données d’apprentissage pour la catégorie Dessin
 
@@ -283,20 +283,20 @@ Explications des options :
 
 Un exemple des tableaux téléchargés
 
-{% include figure.html filename="fr-or-creer-modele-classification-images-03.png" alt="Une capture d'écran de quelques miniatures des tableaux téléchargés présents dans le dossier" caption="Figure 4. Un exemple des tableaux téléchargés" %}
+{% include figure.html filename="fr-or-creer-modele-classification-images-03.png" alt="Une capture d'écran de quelques miniatures des tableaux téléchargés présents dans le dossier" caption="Figure 4. Quelques exemples d'images de tableaux téléchargés" %}
 
 Un exemple des dessins téléchargés
 
-{% include figure.html filename="fr-or-creer-modele-classification-images-04.png" alt="Une capture d'écran de quelques miniatures des dessins téléchargés présents dans le dossier" caption="Figure 5. Un exemple des dessins téléchargés" %}
+{% include figure.html filename="fr-or-creer-modele-classification-images-04.png" alt="Une capture d'écran de quelques miniatures des dessins téléchargés présents dans le dossier" caption="Figure 5. Quelques exemples d'images de dessins téléchargés" %}
 
 
 Un exemple des photos téléchargées
 
-{% include figure.html filename="fr-or-creer-modele-classification-images-05.png" alt="Une capture d'écran de quelques miniatures des photos téléchargées présentes dans le dossier" caption="Figure 6. Un exemple des photos téléchargées" %}
+{% include figure.html filename="fr-or-creer-modele-classification-images-05.png" alt="Une capture d'écran de quelques miniatures des photos téléchargées présentes dans le dossier" caption="Figure 6. Quelques exemples d'images de photos téléchargées" %}
 
 Un exemple des cartes géographiques téléchargées
 
-{% include figure.html filename="fr-or-creer-modele-classification-images-06.png" alt="Une capture d'écran de quelques miniatures des cartes téléchargées présentes dans le dossier" caption="Figure 7. Un exemple des cartes téléchargées" %}
+{% include figure.html filename="fr-or-creer-modele-classification-images-06.png" alt="Une capture d'écran de quelques miniatures des cartes téléchargées présentes dans le dossier" caption="Figure 7. Quelques exemples d'images de cartes téléchargées" %}
 
 
 #### Organisation des données
@@ -429,13 +429,13 @@ yolo task=classify mode=val \
     data=Yolo/ \
     split=test
 ```
-{% include figure.html filename="fr-or-creer-modele-classification-images-13.png" alt="Lancement de la commande d'évaluation" caption="Figure 10. Lancement de la commande d'évaluation" %}
+{% include figure.html filename="fr-or-creer-modele-classification-images-13.png" alt="Lancement de la commande d'évaluation" caption="Figure 10. Lancement de la commande d'évaluation du modèle" %}
 
 Cette commande génère plusieurs graphiques permettant d’analyser les performances du modèle, dont une matrice de confusion, disponible dans le répertoire runs/classify/val.
 
 La matrice de confusion normalisée (confusion_matrix_normalized.png) permet de visualiser la répartition des prédictions pour chacune des quatre catégories et de mettre en évidence les éventuelles confusions entre elles.
 
-{% include figure.html filename="fr-or-creer-modele-classification-images-10.png" alt="Matrice de confusion" caption="Figure 11. Matrice de confusion" %}
+{% include figure.html filename="fr-or-creer-modele-classification-images-10.png" alt="Matrice de confusion sur le jeu de données test" caption="Figure 11. Matrice de confusion sur le jeu de données test" %}
 
 Dans notre cas, les résultats montrent une faible confusion entre les catégories « Tableaux » et « Cartes géographiques ». En effet, certaines images de tableaux sont incorrectement classées comme des cartes géographiques.
 
@@ -443,7 +443,7 @@ Dans notre cas, les résultats montrent une faible confusion entre les catégori
 
 Une fois l’entraînement terminé, nous testons les performances du modèle sur une carte géographique : une [carte de l'Europe](https://magrit.cnrs.fr/example_map_europe_1.png).
 
-{% include figure.html filename="fr-or-creer-modele-classification-images-12.jpg" alt="Image de test." caption="Figure 12. Image de test" %}
+{% include figure.html filename="fr-or-creer-modele-classification-images-12.jpg" alt="Carte de l'Europe utilisée comme test." caption="Figure 12. Carte de l'Europe utilisée comme test" %}
 
 ```bash
 yolo classify predict \
@@ -453,7 +453,7 @@ yolo classify predict \
 
 Réponse :
 
-{% include figure.html filename="fr-or-creer-modele-classification-images-08.png" alt="Capture d'écran de la sortie console du test du modèle sur une carte" caption="Figure 13. Test du modèle" %}
+{% include figure.html filename="fr-or-creer-modele-classification-images-08.png" alt="Capture d'écran de la sortie console du test du modèle sur une carte" caption="Figure 13. Test du modèle sur un fichier représentant une carte de l'Europe" %}
 
 **Interprétation des résultats**
 

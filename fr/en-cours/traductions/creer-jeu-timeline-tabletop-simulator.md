@@ -154,7 +154,7 @@ Chaque commande d'un script dans nanDECK se compose d’un mot-clé, d’un sign
 >
 >Paramètres&nbsp;:
 >
->* &laquo;&nbsp;nom de la police&nbsp;&raquo;&nbsp;: nom de la police de caractères (chaîne)
+>* nom de la police&nbsp;: nom de la police de caractères (chaîne)
 >* taille de la police&nbsp;: taille de la police de caractères, en points typographiques (1 point = 1/72 de pouce)
 > * style&nbsp;: style de la police et options de mise en forme (flag) utilisés&nbsp;; les valeurs acceptées sont&nbsp;: 
 	* B&nbsp;: gras

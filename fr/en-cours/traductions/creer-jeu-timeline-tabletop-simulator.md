@@ -329,13 +329,13 @@ Comprendre l’ordre des éléments dans la syntaxe peut aider à interpréter l
 6. IMAGE="1-{(IMAGES)}",\[IMAGES],0%,0%,100%,60%,0,PTG
 ```
 
-nanDECK peut calculer automatiquement le nombre d'éléments répertoriés dans un champ donné d'une feuille de calcul. Pour ce faire, il utilise une expression encadrée par des accolades. Dans ce cas, l'expression {(IMAGES)} indique à nanDECK de calculer le nombre d'éléments répertoriés dans le champ `IMAGE`. Ici, il y a 59 images, donc {(IMAGES)} renvoie `59`. La ligne 6 de la figure 4 ci-dessous, `IMAGE="1-{(IMAGES)}"` demande ainsi à nanDECK d'imprimer les images correspondant aux lignes 1 à 59.
+nanDECK peut calculer automatiquement le nombre d'éléments répertoriés dans un champ donné d'une feuille de calcul. Pour ce faire, il utilise une expression encadrée par des accolades. Dans ce cas, l'expression {(IMAGES)} indique à nanDECK de calculer le nombre d'éléments répertoriés dans le champ **IMAGE**. Ici, il y a 59 images, donc {(IMAGES)} renvoie `59`. La ligne 6 de la figure 4 ci-dessous, `IMAGE="1-{(IMAGES)}"` demande ainsi à nanDECK d'imprimer les images correspondant aux lignes 1 à 59.
 
 Dans la fenêtre d'instruction, il peut parfois être difficile de déterminer précisément à quel paramètre correspondent les nombres ou les termes listés après chaque commande. Pour identifier le paramètre représenté par une variable, il suffit de passer le curseur de la souris dessus et de consulter le rappel de syntaxe&nbsp;: nanDECK affiche alors en surbrillance le nom du paramètre concerné.
 
 {% include figure.html filename="fr-tr-creer-jeu-timeline-tabletop-simulator-04.png" alt="Le texte en surbrillance correspond à la variable sur laquelle le curseur de la souris est actuellement positionné."  caption="Figure 4. Le texte en surbrillance correspond à la variable sur laquelle le curseur de la souris est actuellement positionné." %}
 
-Le script de la figure 4 demande à nanDECK d'insérer l'image indiquée dans le champ "Image" de la feuille de calcul, de la placer à la position 0,0, et de lui permettre de remplir 100 % de la largeur de la carte, si possible, mais seulement 60 % de sa hauteur, si possible. La sélection de l’option {(P)} indique à nanDECK de conserver les proportions originales de l'image. L’option {(G)} permet de convertir toutes les images en niveaux de gris, afin d’uniformiser l’apparence des cartes du jeu. Le résultat apparaît dans l'exemple ci-dessous, où nanDECK a inséré l'image correspondant au fichier {(Images/revolte-des-esclaves.jpg)}&nbsp;:
+Le script de la figure 4 demande à nanDECK d'insérer l'image indiquée dans le champ **IMAGE** de la feuille de calcul, de la placer à la position 0,0, et de lui permettre de remplir 100 % de la largeur de la carte, si possible, mais seulement 60 % de sa hauteur, si possible. La sélection de l’option {(P)} indique à nanDECK de conserver les proportions originales de l'image. L’option {(G)} permet de convertir toutes les images en niveaux de gris, afin d’uniformiser l’apparence des cartes du jeu. Le résultat apparaît dans l'exemple ci-dessous, où nanDECK a inséré l'image correspondant au fichier {(Images/revolte-des-esclaves.jpg)}&nbsp;:
 
 {% include figure.html filename="fr-tr-creer-jeu-timeline-tabletop-simulator-05.png" alt="Une carte générée avec nanDECK."  caption="Figure 5. Une carte générée avec nanDECK." %}
 
@@ -348,7 +348,7 @@ nanDECK peut utiliser les polices de caractères installées sur votre machine. 
 8. TEXT="1-{(ANNEE)}",\[ANNEE],25%,60%,52%,9%
 9. FONT=Arial,7.5,,#000000
 ```
-À la ligne 7, nanDECK est configuré pour utiliser la police Arial à la taille 14, en gras, sur un fond transparent. La ligne 8 demande à nanDECK de générer le texte du champ `ANNEE` avec cette police, et la ligne 9 réduit la taille de la police à 7,5 lorsqu'elle est appliquée au champ `EVENEMENT` (généré à la ligne 10). Les deux virgules consécutives de la ligne 9 indiquent à nanDECK que le paramètre de `style` est vide, ce qui laisse le texte sans mise en forme particulière.
+À la ligne 7, nanDECK est configuré pour utiliser la police Arial à la taille 14, en gras, sur un fond transparent. La ligne 8 demande à nanDECK de générer le texte du champ **ANNEE** avec cette police, et la ligne 9 réduit la taille de la police à 7,5 lorsqu'elle est appliquée au champ **EVENEMENT** (généré à la ligne 10). Les deux virgules consécutives de la ligne 9 indiquent à nanDECK que le paramètre de `style` est vide, ce qui laisse le texte sans mise en forme particulière.
 
 ### Lignes 8 et 10&nbsp;: TEXTE
 
@@ -365,9 +365,9 @@ Dans cet exemple, la mise en forme du texte est restée simple, mais son positio
 10. TEXT="1-{(EVENEMENT)}",\[EVENEMENT],4.5%,68.5%,91%,30%,CENTER,WORDWRAP
 ```
 
-La ligne 8 du script demande à nanDECK d'écrire l'année pour chaque carte dont le champ `ANNEE` de la feuille de calcul contient une valeur. La ligne 10 demande à nanDECK d'écrire une description de l'événement pour chaque carte dont le champ `EVENEMENT` de la feuille de calcul contient une valeur. Comment ce script permet-il alors de produire les cartes nécessaires pour jouer à *Timeline* ?
+La ligne 8 du script demande à nanDECK d'écrire l'année pour chaque carte dont le champ **ANNEE** de la feuille de calcul contient une valeur. La ligne 10 demande à nanDECK d'écrire une description de l'événement pour chaque carte dont le champ **EVENEMENT** de la feuille de calcul contient une valeur. Comment ce script permet-il alors de produire les cartes nécessaires pour jouer à *Timeline* ?
 
-Plutôt que d'utiliser des scripts complexes pour s'assurer que l'année n'apparaisse que sur une seule face de chaque carte imprimée, il suffit de demander à nanDECK d'imprimer uniquement les informations renseignées dans la feuille de calcul Excel liée. Dans cette feuille de calcul (reproduite dans le tableau ci-dessous), les 59 premières lignes contiennent une image, une description et une année à imprimer sur la face de la carte. Les 59 lignes suivantes ne contiennent qu'une image et une description, le champ &laquo;&nbsp;année&nbsp;&raquo; étant laissé vide.
+Plutôt que d'utiliser des scripts complexes pour s'assurer que l'année n'apparaisse que sur une seule face de chaque carte imprimée, il suffit de demander à nanDECK d'imprimer uniquement les informations renseignées dans la feuille de calcul Excel liée. Dans cette feuille de calcul (reproduite dans le tableau ci-dessous), les 59 premières lignes contiennent une image, une description et une année à imprimer sur la face de la carte. Les 59 lignes suivantes ne contiennent qu'une image et une description, le champ **ANNEE** étant laissé vide.
 
 |                    | A                   | B                   | C                   |
 | --------------------------- | --------------------------- | --------------------------- | --------------------------- |
@@ -449,7 +449,7 @@ La ligne 8 indique que, dans la mesure du possible, les images doivent être pla
 
 La ligne 9 indique à nanDECK quelle police utiliser pour le texte suivant&nbsp;: ici, Arial 14 points en gras et noir, sur un fond transparent.
 
-La ligne 10 indique à nanDECK d'imprimer l'année (`YEAR`) pour chaque ligne de la feuille Google Sheets dont le champ &laquo;&nbsp;année&nbsp;&raquo; est renseigné, en la positionnant horizontalement au centre, mais un peu en dessous de la moitié de la hauteur de la carte.
+La ligne 10 indique à nanDECK d'imprimer l'année (`YEAR`) pour chaque ligne de la feuille Google Sheets dont le champ **ANNEE** est renseigné, en la positionnant horizontalement au centre, mais un peu en dessous de la moitié de la hauteur de la carte.
 
 La ligne 11 modifie la police, passant de 14 points à 7,5 points (Arial), en noir mais sans gras. Elle définit ainsi le style utilisé à la ligne 12, qui imprime, pour les cartes concernées, l’évènement (`FACT`), centré, sous l’année (`YEAR`). La ligne 12 indique également à nanDECK d'ajuster le texte s'il dépasse les dimensions de la carte.
 

@@ -15,7 +15,7 @@ review-ticket: https://github.com/programminghistorian/ph-submissions/issues/689
 difficulty: 1
 activity: presenting
 topics: data-management
-abstract: Short abstract of this lesson
+abstract: Esta lição demonstra como utilizar o Tropy para gerenciar fontes digitais compostas por imagens, permitindo trabalhar com descrições, organização, classificação, anotações e metadados em um corpus visual coeso e historicamente situado.
 avatar_alt: Uma ilustração gravada de uma caixa de fichas em madeira com uma gaveta aberta, mostrando filas de fichas numeradas.
 doi: XX.XXXXX/phen0000
 ---

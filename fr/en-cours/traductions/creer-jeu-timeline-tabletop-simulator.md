@@ -594,7 +594,7 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 [^10]: Cass. 1re civ., 29 novembre 2005, n° 04-12.721, Légifrance.
 [^11]: Richard Malena-Webber, &laquo;&nbsp;Timeline & Stag Hunt&nbsp;&raquo;, épisode 8, 2017, vidéo YouTube, https://www.youtube.com/watch?v=dZbkxMuBR_I.
 [^12]: Zygomatic, &laquo;&nbsp;Games—Dobble&nbsp;&raquo;, consulté le 26 janvier 2024, https://www.zygomatic-games.com/fr/game/timeline/.
-[^13]: R. A. Jones, &laquo;&nbsp;LibGuides: Free Images from Libraries, Museums, and Archives&nbsp;&raquo;, consulté le 26 janvier 2024, https://libguides.lib.msu.edu/c.php?g=138076&p=7641602.
+[^13]: Michigan State University Libraries, &laquo;&nbsp;LibGuides: Free Images from Libraries, Museums, and Archives&nbsp;&raquo;, consulté le 26 janvier 2024, https://libguides.lib.msu.edu/c.php?g=138076&p=7641602.
 [^14]: Code de la propriété intellectuelle, article L. 122-5, Légifrance.
 [^15]: _Ludology_, épisode 203, &laquo;&nbsp;Winging It&nbsp;&raquo;, consulté le 8 octobre 2022, podcast audio, https://ludology.libsyn.com/ludology-episode-203-winging-it. 
 [^16]: Andrea &laquo;&nbsp;Nand&nbsp;&raquo; Nini, manuel du logiciel NanDECK, version 1.28.3, 7 août 2025, https://www.nandeck.com/download/204/.

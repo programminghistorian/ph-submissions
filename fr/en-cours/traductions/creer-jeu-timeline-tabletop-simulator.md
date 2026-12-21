@@ -593,7 +593,7 @@ Cette expérience pourra encourager la création de variantes de jeux existants.
 [^9]: David Leonhardt, &laquo;&nbsp;A New Times Quiz&nbsp;&raquo;, _The New York Times_, 6 août 2023, https://www.nytimes.com/2023/08/06/briefing/a-new-times-quiz.html
 [^10]: Cass. 1re civ., 29 novembre 2005, n° 04-12.721, Légifrance.
 [^11]: Richard Malena-Webber, &laquo;&nbsp;Timeline & Stag Hunt&nbsp;&raquo;, épisode 8, 2017, vidéo YouTube, https://www.youtube.com/watch?v=dZbkxMuBR_I.
-[^12]: Zygomatic, &laquo;&nbsp;Games—Dobble&nbsp;&raquo;, consulté le 26 janvier 2024, https://www.dobblegame.com/en/games/.
+[^12]: Zygomatic, &laquo;&nbsp;Games—Dobble&nbsp;&raquo;, consulté le 26 janvier 2024, https://www.zygomatic-games.com/fr/game/timeline/.
 [^13]: R. A. Jones, &laquo;&nbsp;LibGuides: Free Images from Libraries, Museums, and Archives&nbsp;&raquo;, consulté le 26 janvier 2024, https://libguides.lib.msu.edu/c.php?g=138076&p=7641602.
 [^14]: Code de la propriété intellectuelle, article L. 122-5, Légifrance.
 [^15]: _Ludology_, épisode 203, &laquo;&nbsp;Winging It&nbsp;&raquo;, consulté le 8 octobre 2022, podcast audio, https://ludology.libsyn.com/ludology-episode-203-winging-it. 

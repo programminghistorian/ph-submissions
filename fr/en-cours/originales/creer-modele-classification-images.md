@@ -421,7 +421,7 @@ Une loss qui diminue indique que le modèle s’améliore, et une accuracy Top-1
 
 ### Évaluation finale du modèle
 
-L’évaluation finale est réalisée sur le jeu de test. 
+L’évaluation finale est réalisée sur le jeu de test, qui est constitué d’images qui n’ont été utilisées ni pour la phase d'entraînement du modèle, ni pour la phase de validation. Ces nouvelles données permettent d’évaluer les capacités de prediction du modèle.
 
 ```bash
 yolo task=classify mode=val \

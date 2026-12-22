@@ -57,7 +57,7 @@ Puedes ver una [versión funcional del resultado final](https://felipevaldez.com
 
 Esta lección está diseñada para principiantes. Necesitarás:
 
-- Una cuenta gratuita en [GitHub](https://github.com/). Si nunca has usado GitHub, la lección [Creación de sitios estáticos con Jekyll y GitHub Pages](/es/lecciones/sitios-estaticos-con-jekyll-y-github-pages) ofrece una introducción útil, aunque aquí explicaremos todos los pasos necesarios.
+- Una cuenta gratuita en [GitHub](https://github.com/). Si nunca has usado GitHub, la lección [Creación de sitios estáticos con Jekyll y GitHub Pages](https://programminghistorian.org/es/lecciones/sitios-estaticos-con-jekyll-y-github-pages) ofrece una introducción útil, aunque aquí explicaremos todos los pasos necesarios.
 - Un navegador web moderno y una conexión a internet.
 - No necesitas instalar ningún programa. Editarás los archivos en el navegador con el editor web de GitHub ([github.dev](https://github.dev/)), que es Visual Studio Code ejecutándose en línea. Si ya tienes [Visual Studio Code](https://code.visualstudio.com/) en tu computadora, también puedes usarlo: la interfaz es prácticamente idéntica a la que verás en las imágenes de esta lección.
 
@@ -179,7 +179,7 @@ Detengámonos en las propiedades más importantes:
 Las propiedades `title`, `subtitle`, `byline` y `footer` componen la portada y el pie de la historia. Nota que `footer` admite HTML, así que es el lugar correcto para citar tus fuentes y acreditar las herramientas, una cortesía académica que además exige la buena práctica del software libre.
 
 <div class="alert alert-warning">
-La sintaxis de <code>config.js</code> es estricta. Cada propiedad termina en coma, excepto la última de cada objeto; los textos van entre comillas simples; y si tu texto contiene un apóstrofo (por ejemplo, <em>d'un voyage</em>), debes «escaparlo» anteponiendo una barra invertida: <code>d\'un voyage</code>. Un error de puntuación es la causa más común de que la página aparezca en blanco. Si eso ocurre, abre la consola del navegador (tecla F12) y busca el mensaje de error, que suele indicar la línea exacta del problema.
+La sintaxis de <code>config.js</code> es estricta. Cada propiedad termina en coma, excepto la última de cada objeto; los textos van entre comillas simples; y si tu texto contiene un apóstrofo (por ejemplo, <em>d'un voyage</em>), debes «escaparlo» anteponiendo una barra invertida: <code>d\'un voyage</code>. Un error de puntuación es la causa más común de que la página aparezca en blanco. Si eso ocurre, abre la consola del navegador (tecla F12 en Windows, o la tecla Fn+F12 en un mac) y busca el mensaje de error, que suele indicar la línea exacta del problema.
 </div>
 
 <div class="alert alert-info">
@@ -419,9 +419,9 @@ var externalData = {
 };
 ```
 
-Tres detalles merecen atención. Primero, la fuente contiene el GeoJSON **incrustado** en la propiedad `data`; para conjuntos de datos grandes, podrías en cambio guardar el GeoJSON como archivo aparte en tu repositorio y poner su ruta en `data`. Segundo, el `filter` de cada capa selecciona qué geometrías de la fuente dibuj, la capa de líneas ignora los puntos y viceversa. Tercero —y esto es esencial—, **todas las opacidades comienzan en `0`**: las capas existen desde que carga la página, pero invisibles, esperando a que un capítulo las encienda.
+Tres detalles merecen atención. Primero, la fuente contiene el GeoJSON **incrustado** en la propiedad `data`; para conjuntos de datos grandes, podrías en cambio guardar el GeoJSON como archivo aparte en tu repositorio y poner su ruta en `data`. Segundo, el `filter` de cada capa selecciona qué geometrías de la fuente dibujo, la capa de líneas ignora los puntos y viceversa. Tercero —y esto es esencial—, **todas las opacidades comienzan en `0`**: las capas existen desde que carga la página, pero invisibles, esperando a que un capítulo las encienda.
 
-Ahora sí, la instrucció. Abre el archivo `sources.js` de tu repositorio y reemplaza todo su contenido por el del [`sources.js` de acompañamiento](/assets/narracion-historias-mapas-maplibre/sources.js). Ese archivo contiene, con la estructura que acabas de leer, la fuente completa de la triangulación con sus siete cumbres y sus tres capas, incluida una de tipo `symbol` que muestra los nombres de las cumbres tomándolos de la propiedad `nombre` de cada rasgo, con la expresión `"text-field": ["get", "nombre"]`. Confirma el cambio con **Commit & Push**. Cuando construyas tu propia historia, este será el archivo donde declares tus datos, y el fragmento anterior te servirá de molde.
+Ahora sí, la instrucción. Abre el archivo `sources.js` de tu repositorio y reemplaza todo su contenido por el del [`sources.js` de acompañamiento](https://github.com/programminghistorian/ph-submissions/tree/gh-pages/assets/narracion-historias-mapas-maplibre/sources.js). Ese archivo contiene, con la estructura que acabas de leer, la fuente completa de la triangulación con sus siete cumbres y sus tres capas, incluida una de tipo `symbol` que muestra los nombres de las cumbres tomándolos de la propiedad `nombre` de cada rasgo, con la expresión `"text-field": ["get", "nombre"]`. Confirma el cambio con **Commit & Push**. Cuando construyas tu propia historia, este será el archivo donde declares tus datos, y el fragmento anterior te servirá de molde.
 
 En el [ejemplo terminado](https://felipevaldez.com/mision-geodesica/) puedes ver el mismo patrón extendido a cuatro fuentes: la línea base de Yarouquí con sus dos pirámides, la red de triangulación, la ruta del descenso del Amazonas y el arco meridiano final con los hitos de la expedición.
 
@@ -573,7 +573,7 @@ Nuestra historia de ejemplo termina, de hecho, con una lección sobre esto mismo
 
 En esta lección construiste una aplicación de narración con mapas usando exclusivamente software libre y servicios gratuitos: la biblioteca MapLibre GL JS, el mapa base de OpenFreeMap, una plantilla de código abierto y la publicación con GitHub Pages. En el camino aprendiste los conceptos fundamentales de los mapas web —coordenadas, zoom, cámara, fuentes y capas—, el formato GeoJSON para datos geográficos, y una gramática narrativa para ponerlos al servicio de una historia: la cámara que insinúa, el vuelo que dura lo que el viaje, la capa que aparece cuando el relato la nombra.
 
-Estas habilidades son transferibles. El mismo `config.js` puede contar la migración de una familia, la geografía de una novela, la expansión de una ciudad o el itinerario de un archivo. Y las piezas que aprendiste a manejar —GeoJSON, MapLibre, GitHub Pages— son componentes estándar de un ecosistema abierto mucho más amplio, que otras lecciones de *Programming Historian* te ayudarán a seguir explorando, como [Web Mapping with Python and Leaflet](/en/lessons/mapping-with-python-leaflet) o [Introducción a Map Warper](/es/lecciones/introduccion-map-warper) para georreferenciar los mapas históricos que quizás quieras incorporar a tu próxima historia.
+Estas habilidades son transferibles. El mismo `config.js` puede contar la migración de una familia, la geografía de una novela, la expansión de una ciudad o el itinerario de un archivo. Y las piezas que aprendiste a manejar —GeoJSON, MapLibre, GitHub Pages— son componentes estándar de un ecosistema abierto mucho más amplio, que otras lecciones de *Programming Historian* te ayudarán a seguir explorando, como [Web Mapping with Python and Leaflet](https://programminghistorian.org/en/lessons/mapping-with-python-leaflet) (en inglés) o [Introducción a Map Warper](https://programminghistorian.org/es/lecciones/introduccion-map-warper) para georreferenciar los mapas históricos que quizás quieras incorporar a tu próxima historia.
 
 ## Referencias y recursos
 

@@ -34,7 +34,9 @@ Despite their advantages, LLMs are still predictive models that generate probabl
 
 The core intellectual challenge of working with structured outputs is establishing a data schema, or a structured way of representing the information the model should extract. As many digital scholars have described, computational analysis does not obviate the analytical work of traditional humanities fields. Instead, computational methods foreground the scholar's interpretive choices in the curation of sources, the selective extraction of information, and the interpretation of outputs.[^3] A scholar studying information networks of nineteenth-century physicians might collect letters exchanged between peers and use structured outputs to extract the names of correspondents for use in a network graph. Another scholar studying film advertising might digitize posters and use structured outputs to extract information about image composition. A scholar studying medieval illuminated manuscripts might use structured outputs to create a Boolean (true/false) record of pages containing illumination, and then compare the prevalence of illumination across time and geography. Each scholar is pursuing a research question that will require an entirely different schema and will require experimentation with different models, prompts, and datasets. The example in this lesson uses images, but you can adapt the workflow for text, audio, or video, depending on your research question.
 
-In this lesson, you'll learn to use a language model to extract structured information from images of objects. The same code can process photographs of archival documents or other images of text. If you've already used OCR to extract text from your images, you can apply this method to the text by making a few changes to the code. However, if your research question relates to markup, headings, or tables in documents, the page image may preserve visual information that OCR can lose. To follow or adapt the workflow in this lesson, you'll need a basic knowledge of Python. Depending on your setup and any adaptations to the workflow, you may also need to do additional research on model configuration or make adjustments to the model's settings through a graphical interface.
+In this lesson, you'll learn to use a language model to extract structured information from non-textual sources, specifically, images of objects. The same code can also process photographs of documents or other images that contain text. If you can identify the information you need from the text alone, methods such as regular expressions (regex) or named entity recognition (NER) may serve you better. The approach we'll explore here is particularly useful when the layout of a page helps you identify or interpret information, as in the case of headings, tables or marginalia.
+
+To follow or adapt this workflow, you'll need a basic knowledge of Python. Depending on your computing environment and the adaptations you wish to make, you may also need to consult software documentation and adjust settings through a graphical user interface.
 
 ## Prerequisites
 
@@ -68,25 +70,25 @@ Begin by opening VS Code and navigating to the folder you intend to use as your 
 
 Once your project folder is open, bring up the integrated terminal with the shortcut _Ctrl + \`_. This keeps everything within a single window and ensures any commands you run are scoped to your project directory. From here, initialize a new _uv_ project by running:
 
-```
+```shell
 uv init --no-package
 ```
 
 This sets up the foundational project structure that _uv_ expects. Next, add the dependencies your project will need — `ipykernel` for Jupyter support, `pydantic` for creating a structured data schema, and `lmstudio` for model interactions:
 
-```
+```shell
 uv add ipykernel pydantic lmstudio
 ```
 
 > Alternatively, if you would like to reproduce the exact environment I created when developing this lesson, you can install the packages using the provided [`requirements.txt`](https://github.com/programminghistorian/ph-submissions/blob/gh-pages/assets/structured-data-vision-language-models/requirements.txt) file:
-> 
-> ```
+>
+> ```shell
 > uv pip install -r requirements.txt
 > ```
 
 Next, apply the changes to the environment and activate it:
 
-```
+```shell
 uv sync
 ```
 
@@ -207,6 +209,7 @@ model = lms.llm(model_name, config={"temperature": 0.0})
 Once the model is loaded, we create a `Chat` instance to "converse" with the model. The second line populates the chat with our input, attaching both the text prompt (`prompt_example_1`) and the image (`image_handle`) that we prepared in earlier steps. The third line is where the inference actually happens. Calling `model.respond()` with the `response_format` argument sends the assembled conversation to the LLM and requests a structured response. The final line simply prints the resulting prediction object to the output cell, which is useful for inspection during development.
 
 **Input:**
+
 ```python
 chat = lms.Chat()
 chat.add_user_message(prompt_example_1, images=[image_handle])
@@ -215,12 +218,14 @@ print(prediction)
 ```
 
 **Output:**
+
 ```python
 {
     "color": "green",
     "item_type": "dress"
 }
 ```
+
 > Depending on model selection, model configuration, and LM Studio version, responses may include the model's reasoning trace and structured output in a single string of text. The reasoning and structured output should be separated by an internal marker, such as `__LM_STUDIO_INTERNAL_LSEP_SYNTHETIC_REASONING_END_...`. In my setup, I removed reasoning from the output by opening _Settings → Developer_ in LM Studio and turning off _Enable LM Studio Engine Protocol_.
 >
 > If you are comfortable with basic Python string operations, you can leave the protocol enabled and use `str.partition()` to split the response at the marker.
@@ -228,6 +233,7 @@ print(prediction)
 The block above handled a single image. To process photos at scale, we can extend the same logic to an entire directory of photographs using a "for loop." Iterating over `os.listdir("clothing_images")` yields each filename in turn, and the code reproduces the full processing pipeline for each file. The loop resets the `Chat` instance on every iteration because each photograph can be treated as an independent query. There is no need to carry conversational context forward, and doing so would likely confuse the model by presenting it with an accumulating sequence of unrelated images. The final print statement pairs each filename with its corresponding prediction object, rendering a readable record of what the model inferred about each clothing item.
 
 **Input:**
+
 ```python
 for photo in sorted(os.listdir("clothing_images")):
     image_handle = lms.prepare_image(os.path.join("clothing_images", photo))
@@ -238,6 +244,7 @@ for photo in sorted(os.listdir("clothing_images")):
 ```
 
 **Output:**
+
 ```python
 digital-dress_1384_large.jpg: {
     "color": "green",
@@ -325,3 +332,4 @@ The method presented in this lesson was developed with the support of a grant fr
 [^5]: Quinn Dombrowski et al., “Introduction to Jupyter Notebooks,” _Programming Historian_, no. 8 (2019), <https://doi.org/10.46430/phen0087>.
 
 [^6]: For further discussion of critiques directed at quantification in the humanities, see Dong Nguyen et al., “How We Do Things With Words: Analyzing Text as Social and Cultural Data,” _Frontiers in Artificial Intelligence_ 3 (2020), <https://doi.org/10.3389/frai.2020.00062>; Stephen Marche, “Literature Is Not Data: Against Digital Humanities,” _Los Angeles Review of Books_, October 28, 2012, <https://lareviewofbooks.org/article/literature-is-not-data-against-digital-humanities>; Julia Flanders, “Data and Wisdom: Electronic Editing and the Quantification of Knowledge,” _Literary and Linguistic Computing_ 24, no. 1 (2009): 53–62, <https://doi.org/10.1093/llc/fqn036>.
+

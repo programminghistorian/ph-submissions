@@ -47,9 +47,9 @@ Dans ce tutoriel, nous constituerons donc un corpus d’images à partir de la b
 
 L’objectif est de développer un modèle capable de classifier automatiquement les images. Pour cela, nous avons choisi de nous appuyer sur un modèle de classification de la famille **YOLO**, proposé par **Ultralytics**, plutôt que de construire et d’entraîner un réseau de neurones à partir de zéro. Ces modèles de classification sont pré-entraînés sur le corpus [ImageNet]( https://www.image-net.org/index.php)  corpus d'images annotées destiné à la recherche en vision par ordinateur.
 
-Le modèle utilisé `yolo26n-cls.pt` est un modèle pré-entraîné à **poids ouverts (*open weights*)** destiné à la classification d’images pour un usage généraliste (voitures, chats, aliments). Nous avons opté pour le modèle le plus récent dans sa configuration la plus lègère (nano), parmi les différentes tailles proposées (nano, small, medium, large, xlarge). Ce choix permet au tutorial d'être executé sur un maximum de configurations matérielles,  En effet, le modèle sera fine-tuné pour une tâche simple de classification sur quatre catégories, ce qui est possible sur une architecture légère.
+Le modèle utilisé `yolo26n-cls.pt` est un modèle pré-entraîné à **poids ouverts (*open weights*)** destiné à la classification d’images pour un usage généraliste (voitures, chats, aliments). Nous avons opté pour le modèle le plus récent dans sa configuration la plus lègère (nano), parmi les différentes tailles proposées (nano, small, medium, large, xlarge). Ce choix permet au tutorial d'être executé sur un maximum de configurations matérielles. De plus, une tâche de classification d'images est possible sur une architecture légère.
 
-Pour chaque image, le modèle fine-tuné attribuera une probabilité d’appartenance à quatre nouvelles catégories :
+Pour chaque image, le modèle fine-tuné attribuera une probabilité d’appartenance uniquement à chacune des quatre nouvelles catégories suivantes:
 
 - carte géographique
 - dessin

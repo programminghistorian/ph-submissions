@@ -437,6 +437,8 @@ Cette commande génère plusieurs graphiques permettant d’analyser les perform
 
 La matrice de confusion normalisée (confusion_matrix_normalized.png) permet de visualiser la répartition des prédictions pour chacune des quatre catégories et de mettre en évidence les éventuelles confusions entre elles.
 
+La matrice de confusion normalisée (confusion_matrix_normalized.png) permet de visualiser la répartition des prédictions pour chacune des quatre catégories et de mettre en évidence les éventuelles confusions entre elles. La valeur 1 sur la diagonale de la matrice correspond aux prédictions correctes. La catégorie « background » correspond aux images qui n'ont pu être associées à aucune des catégories définies.
+
 {% include figure.html filename="fr-or-creer-modele-classification-images-10.png" alt="Matrice de confusion sur le jeu de données test" caption="Figure 11. Matrice de confusion sur le jeu de données test" %}
 
 Dans notre cas, les résultats montrent une faible confusion entre les catégories « Tableaux » et « Cartes géographiques ». En effet, certaines images de tableaux sont incorrectement classées comme des cartes géographiques.

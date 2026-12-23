@@ -401,7 +401,7 @@ Il existe de nombreux autres [paramètres](https://docs.ultralytics.com/fr/usage
 
 ### Suivi de l'entraînement et évaluation du modèle
 
-L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 133 époques et environ 24 minutes de calcul.
+L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 133 époques et environ 24 minutes de calcul. Selon les images utilisées, le temps d’entraînement et les résultats peuvent varier.
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-07.png" alt="Capture d'écran de la sortie console de la fin de l'entraînement du modèle" caption="Figure 8. Fin de l'entraînement du modèle" %}
 
@@ -436,7 +436,7 @@ La matrice de confusion normalisée (confusion_matrix_normalized.png) permet de 
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-10.png" alt="Matrice de confusion sur le jeu de données test" caption="Figure 11. Matrice de confusion sur le jeu de données test" %}
 
-Sur le jeu de test, la matrice de confusion montre que toutes les images sont correctement classées.
+Sur le jeu de test, la matrice de confusion montre que toutes les images sont correctement classées. Ce résultat parfait peut s'expliquer par le fait que les images de test proviennent des mêmes sources que les images d'entraînement.
 
 ### Application du modèle sur une nouvelle image
 

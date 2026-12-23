@@ -23,16 +23,16 @@ doi: XX.XXXXX/phen0000
 Ce tutoriel a pour objectif de présenter les étapes pour fine-tuner un modèle de classification d’images permettant de distinguer quatre catégories : les cartes géographiques, les dessins, les photographies et les tableaux. Le modèle sera ensuite appliqué sur des collections de données volumineuses, telles que des livres numériques contenant plusieurs milliers d’images.
 
 
-Ce modèle répond à un besoin du projet TOPAMA: repérer, dans de grands corpus de livres numériques, les cartes susceptibles d'enrichir ses sources. Le projet TOPAMA est un système d’information géographique couvrant l’Europe occidentale et l’Afrique du Nord entre l’Antiquité et le Moyen Âge. Il permet de localiser et d’analyser des données historiques (évêchés, monastères, territoires, etc.). Il propose plus d’une centaine de cartes géographiques au format ouvert, modifiables par tous les utilisateurs. Ces cartes géographiques sont en partie issues de la vectorisation de grandes séries documentaires, comme le livre *Géographie de la Gaule au VIe siècle*, écrit par Auguste Longnon (1878). Toutes les données intégrées font l’objet d’une validation scientifique rigoureuse.
+Ce modèle répond à un besoin du projet TOPAMA : repérer, dans de grands corpus de livres numériques, les cartes susceptibles d'enrichir ses sources. Le projet TOPAMA est un système d’information géographique couvrant l’Europe occidentale et l’Afrique du Nord entre l’Antiquité et le Moyen Âge. Il permet de localiser et d’analyser des données historiques (évêchés, monastères, territoires, etc.). Il propose plus d’une centaine de cartes géographiques au format ouvert, modifiables par tous les utilisateurs. Ces cartes géographiques sont en partie issues de la vectorisation de grandes séries documentaires, comme le livre *Géographie de la Gaule au VIe siècle*, écrit par Auguste Longnon (1878). Toutes les données intégrées font l’objet d’une validation scientifique rigoureuse.
 
-Ce modèle a avant tout une vocation pédagogique et vise à détailler les différentes étapes de création d’un modèle de classification, de la constitution d'un jeu de données, à son évaluation et à son application sur un corpus d’images. Bien qu’une classification binaire distinguant les cartes des images non cartographiques puisse suffire à répondre aux besoins techniques du projet, le choix d’une classification en quatre catégories permet d’approfondir les mécanismes d’apprentissage du modèle. Cela vise notamment à mieux comprendre la manière dont le modèle exploite les caractéristiques visuelles des images et les erreurs de classification qu’il peut produire.
+Ce modèle a avant tout une vocation pédagogique et vise à détailler les différentes étapes de création d’un modèle de classification, de la constitution d'un jeu de données à son évaluation et à son application sur un corpus d’images. Bien qu’une classification binaire distinguant les cartes des images non cartographiques puisse suffire à répondre aux besoins techniques du projet, le choix d’une classification en quatre catégories permet d’approfondir les mécanismes d’apprentissage du modèle. Cela vise notamment à mieux comprendre la manière dont le modèle exploite les caractéristiques visuelles des images et les erreurs de classification qu’il peut produire.
 
-Dans ce tutoriel, nous constituerons un corpus d’images à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page). Nous détaillerons les différentes étapes permettant d'extraire des images correspondant aux catégories recherchées et présentant des caractéristiques variées. Nous diviserons ce corpus en trois sous-ensembles nécessaires à la construction et à la validation du modèle (entraînement, validation et test). Puis nous appliquerons le modèle créé à un corpus d'images et nous évoquerons les limites et les biais de ce modèle créé. Le jeu de données utilisé dans le cadre de ce tutoriel reste toutefois trop limité et ne permet pas une utilisation en production. Les pistes d'amélioration possibles (augmentation de la taille et de la diversité du corpus) sont présentées dans la conclusion.
+Dans ce tutoriel, nous constituerons un corpus d’images à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page). Nous détaillerons les différentes étapes permettant d'extraire des images correspondant aux catégories recherchées et présentant des caractéristiques variées. Nous diviserons ce corpus en trois sous-ensembles nécessaires à la construction et à la validation du modèle (entraînement, validation et test). Puis nous appliquerons le modèle créé à un corpus d'images et nous évoquerons les limites et les biais de ce modèle. Le jeu de données utilisé dans le cadre de ce tutoriel reste toutefois trop limité et ne permet pas une utilisation en production. Les pistes d'amélioration possibles (augmentation de la taille et de la diversité du corpus) sont présentées dans la conclusion.
 
 
 > **Connaissances préalables recommandées**
 >
-> Le tutoriel s’appuyant sur des commandes Unix, vous devez disposer d’un accès à un terminal et d’un environnement permettant d’exécuter des commandes shell. Nous préciserons également les principaux prérequis logiciels nécessaires au lancement du fine-tuning, notamment Python, ainsi que les dépendances du projet. Vous pouvez consulter les leçons consacrées à [l'introduction à Python et installation](https://programminghistorian.org/fr/lecons/introduction-et-installation), à [l’installation de modules Python avec pip](https://programminghistorian.org/fr/lecons/installation-modules-python-pip), à la leçon [Compter et exploiter ses données de recherche avec Unix](https://programminghistorian.org/fr/lecons/compter-exploiter-donnees-unix) et enfin [La vision par ordinateur pour les sciences humaines : introduction à la classification d'images par apprentissage profond (partie 1)](https://programminghistorian.org/fr/lecons/vision-par-ordinateur-apprentissage-profond-pt1).
+> Le tutoriel s’appuyant sur des commandes Unix, vous devez disposer d’un accès à un terminal et d’un environnement permettant d’exécuter des commandes shell. Nous préciserons également les principaux prérequis logiciels nécessaires au lancement du fine-tuning, notamment Python, ainsi que les dépendances du projet. Vous pouvez consulter les leçons consacrées à [l'introduction à Python et installation](https://programminghistorian.org/fr/lecons/introduction-et-installation), à [l’installation de modules Python avec pip](https://programminghistorian.org/fr/lecons/installation-modules-python-pip), à la leçon [Compter et exploiter ses données de recherche avec Unix](https://programminghistorian.org/fr/lecons/compter-exploiter-donnees-unix) et enfin à [La vision par ordinateur pour les sciences humaines : introduction à la classification d'images par apprentissage profond (partie 1)](https://programminghistorian.org/fr/lecons/vision-par-ordinateur-apprentissage-profond-pt1).
 
 > **Matériel requis**
 >
@@ -48,7 +48,7 @@ Pour cela, nous avons choisi de nous appuyer sur un modèle de classification de
 
 Le modèle utilisé `yolo26n-cls.pt` est un modèle pré-entraîné à **poids ouverts (*open weights*)** destiné à la classification d’images pour un usage généraliste (voitures, chats, aliments). Nous avons opté pour le modèle le plus récent dans sa configuration la plus légère (nano), parmi les différentes tailles proposées (nano, small, medium, large, xlarge). Ce choix permet au tutoriel d'être exécuté sur un maximum de configurations matérielles. De plus, une tâche de classification d'images est possible sur une architecture légère.
 
-Pour chaque image, le modèle fine-tuné attribuera une probabilité d’appartenance uniquement à chacune des quatre nouvelles catégories suivantes:
+Pour chaque image, le modèle fine-tuné attribuera une probabilité d’appartenance uniquement à chacune des quatre nouvelles catégories suivantes :
 
 - carte géographique
 - dessin
@@ -69,13 +69,13 @@ Ultralytics YOLO26 nécessite un environnement Python 3.8 ou supérieur, ainsi q
 
 #### Création d’un environnement virtuel Python (recommandé pour isoler les dépendances) :
 
-```python
+```bash
 python3 -m venv .
 ```
 
 #### Activation de l’environnement :
 
-```python
+```bash
 source bin/activate
 ```
 
@@ -88,7 +88,7 @@ La bibliothèque ultralytics est nécessaire à la création du modèle et la bi
 
 ### Validation de l'installation et test du modèle par défaut
 
-Pour vérifier que l'installation s'est déroulée correctement, nous allons utiliser le modèle de classification par défaut. Ce modèle peut reconnaître une large variété de catégories d'images pour un usage généraliste (voitures, chats, aliments, etc).
+Pour vérifier que l'installation s'est déroulée correctement, nous allons utiliser le modèle de classification par défaut. Ce modèle peut reconnaître une large variété de catégories d'images pour un usage généraliste (voitures, chats, aliments, etc.).
 
 **Exécution d'un test de démonstration**
 
@@ -104,9 +104,9 @@ Par exemple, pour l’image du [bus](https://ultralytics.com/images/bus.jpg), le
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-01.png" alt="Sortie dans une console de la commande de test proposée pour la bibliothèque YOLO avec l'analyse d'une photo comprenant un bus." caption="Figure 2. Test de la bibliothèque YOLO" %}
 
-0.52 pour la catégorie mini-bus
+0,52 pour la catégorie mini-bus
 
-0.37 pour la catégorie police_van
+0,37 pour la catégorie police_van
 
 Ces scores indiquent la confiance du modèle dans sa prédiction. Plus le score est proche de 1, plus le modèle est certain que l'image appartient à cette catégorie.
 
@@ -146,9 +146,7 @@ Voici les étapes à suivre :
 2. Exécuter les différentes requêtes SPARQL fournies ci-dessous pour chaque catégorie.
 3. Télécharger les résultats des requêtes au format CSV.
 
-Les requêtes SPARQL sont décrites dans la leçon [Introduction aux principes des données ouvertes liées](https://programminghistorian.org/fr/lecons/intro-donnees-ouvertes-liees)
-
-Il est possible d'interroger la base Wikidata à travers une interface SPARQL.
+Les requêtes SPARQL sont décrites dans la leçon [Introduction aux principes des données ouvertes liées](https://programminghistorian.org/fr/lecons/intro-donnees-ouvertes-liees).
 
 #### Constitution des données d'apprentissage pour la catégorie Tableau
 
@@ -178,7 +176,7 @@ Pour constituer cette catégorie, nous avons choisi de réutiliser les numérisa
 
 **Requête SPARQL pour extraire une liste des dessins de plusieurs auteurs**
 
-Cette requête SPARQL permet de récupérer les images des œuvres de Sawrey Gilpin, Fúlvia Gonçalves, James Ensor, Johan Tobias Sergel, Thomas Hastings, Robert Smirke, John Flaxman, Jean-Louis Forain, Jean-Auguste-Dominique Ingres, Edme Bouchardon disponibles sur Wikimedia Commons.
+Cette requête SPARQL permet de récupérer les images des œuvres de Sawrey Gilpin, Fúlvia Gonçalves, James Ensor, Johan Tobias Sergel, Thomas Hastings, Robert Smirke, John Flaxman, Jean-Louis Forain, Jean-Auguste-Dominique Ingres et Edme Bouchardon disponibles sur Wikimedia Commons.
 
 ```sparql
 SELECT ?image
@@ -403,7 +401,7 @@ Il existe de nombreux autres [paramètres](https://docs.ultralytics.com/fr/usage
 
 ### Suivi de l'entraînement et évaluation du modèle
 
-L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 133 époques, environ 24 minutes.
+L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 133 époques et environ 24 minutes.
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-07.png" alt="Capture d'écran de la sortie console de la fin de l'entraînement du modèle" caption="Figure 8. Fin de l'entraînement du modèle" %}
 
@@ -499,6 +497,8 @@ Les commandes suivantes permettent de télécharger les fichiers EPUB et d'en ex
 
 ```bash
 wget https://www.gutenberg.org/ebooks/48451.epub3.images
+
+mkdir -p Epub
 
 unzip 48451.epub3.images -d Epub/48451.epub3
 

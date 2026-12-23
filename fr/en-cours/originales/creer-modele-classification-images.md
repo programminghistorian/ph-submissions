@@ -30,12 +30,9 @@ Ce modèle a avant tout une vocation pédagogique et vise à détailler les diff
 Dans ce tutoriel, nous constituerons donc un corpus d’images à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus [Commons Wikimedia](https://commons.wikimedia.org/wiki/Main_Page). Nous détaillerons les différentes étapes permettant d'extraire des images correspondant aux catégories recherchées et présentant des caractéristiques variées. Nous diviserons ce corpus en trois sous-ensembles nécessaires à la construction et à la validation du modèle (entraînement, validation et test). Puis nous appliquerons le modèle créé à un corpus d'images et nous évoquerons les limites et les biais de ce modèle créé. Le jeu de données utilisé dans le cadre de ce tutoriel reste toutefois trop limité et ne permet pas une utilisation en production. Les pistes d'amélioration possibles (augmentation de la taille et de la diversité du corpus) sont présentées dans la conclusion.
 
 
-
 > **Connaissances préalables recommandées**
 >
-> Vous pouvez remplacer le paragraphe par la version suivante, qui intègre directement les trois leçons :
->
-> Le tutoriel s’appuyant sur des commandes Unix, vous devez disposer d’un accès à un terminal et d’un environnement permettant d’exécuter des commandes shell. Nous préciserons également les principaux prérequis logiciels nécessaires au lancement du fine-tuning, notamment Python, ainsi que les dépendances du projet. Vous pouvez consulter les leçons consacrées à [l'introduction à Python et installation](https://programminghistorian.org/fr/lecons/introduction-et-installation), à [l’installation de modules Python avec pip](https://programminghistorian.org/fr/lecons/installation-modules-python-pip) et au [Compter et exploiter ses donnees de recherche avec Unix](https://programminghistorian.org/fr/lecons/compter-exploiter-donnees-unix).
+> Le tutoriel s’appuyant sur des commandes Unix, vous devez disposer d’un accès à un terminal et d’un environnement permettant d’exécuter des commandes shell. Nous préciserons également les principaux prérequis logiciels nécessaires au lancement du fine-tuning, notamment Python, ainsi que les dépendances du projet. Vous pouvez consulter les leçons consacrées à [l'introduction à Python et installation](https://programminghistorian.org/fr/lecons/introduction-et-installation), à [l’installation de modules Python avec pip](https://programminghistorian.org/fr/lecons/installation-modules-python-pip), au [Compter et exploiter ses données de recherche avec Unix](https://programminghistorian.org/fr/lecons/compter-exploiter-donnees-unix) et enfin [La vision par ordinateur pour les sciences humaines : introduction à la classification d'images par apprentissage profond (partie 1)](https://programminghistorian.github.io/ph-submissions/fr/en-cours/originales/creer-modele-classification-images).
 
 > **Matériel requis**
 >
@@ -47,9 +44,9 @@ Dans ce tutoriel, nous constituerons donc un corpus d’images à partir de la b
 
 L’objectif est de développer un modèle capable de classifier automatiquement les images. Concrètement, cela consiste à calculer un score d'appartenance pour chacune des catégories prédéfinies, afin de déterminer celle qui correspond le mieux à l'image.
 
-Pour cela, nous avons choisi de nous appuyer sur un modèle de classification de la famille **YOLO**, proposé par **Ultralytics**, plutôt que de construire et d’entraîner un réseau de neurones à partir de zéro. Ces modèles de classification sont pré-entraînés sur le corpus [ImageNet]( https://www.image-net.org/index.php)  corpus d'images annotées destiné à la recherche en vision par ordinateur.
+Pour cela, nous avons choisi de nous appuyer sur un modèle de classification de la famille **YOLO**, proposé par **Ultralytics**, plutôt que de construire et d’entraîner un réseau de neurones à partir de zéro. Ces modèles de classification sont pré-entraînés sur le corpus [ImageNet]( https://www.image-net.org/index.php), corpus d'images annotées destiné à la recherche en vision par ordinateur.
 
-Le modèle utilisé `yolo26n-cls.pt` est un modèle pré-entraîné à **poids ouverts (*open weights*)** destiné à la classification d’images pour un usage généraliste (voitures, chats, aliments). Nous avons opté pour le modèle le plus récent dans sa configuration la plus lègère (nano), parmi les différentes tailles proposées (nano, small, medium, large, xlarge). Ce choix permet au tutorial d'être executé sur un maximum de configurations matérielles. De plus, une tâche de classification d'images est possible sur une architecture légère.
+Le modèle utilisé `yolo26n-cls.pt` est un modèle pré-entraîné à **poids ouverts (*open weights*)** destiné à la classification d’images pour un usage généraliste (voitures, chats, aliments). Nous avons opté pour le modèle le plus récent dans sa configuration la plus légère (nano), parmi les différentes tailles proposées (nano, small, medium, large, xlarge). Ce choix permet au tutorial d'être exécuté sur un maximum de configurations matérielles. De plus, une tâche de classification d'images est possible sur une architecture légère.
 
 Pour chaque image, le modèle fine-tuné attribuera une probabilité d’appartenance uniquement à chacune des quatre nouvelles catégories suivantes:
 
@@ -134,6 +131,8 @@ Pour ce tutoriel, nous choisirons quatre catégories (Dessin, Tableau, Photo, Ca
 Wikidata est une base de connaissances libre et collaborative qui permet d'interroger des données structurées grâce au langage SPARQL. À l'aide de différentes requêtes, nous allons utiliser Wikidata pour récupérer des listes d’images correspondant à nos quatre catégories.
 
 Ces images sont hébergées sur Wikimedia Commons et librement accessibles.
+
+>**Suivant la taille des images sélectionnées, le téléchargement peut être long. Il est possible de télécharger un jeu d'images déjà constitué sur [Zenodo : 10.5281/zenodo.25576088](https://zenodo.org/records/25576089).**
 
 ### Exécution de requêtes SPARQL et téléchargement des résultats
 
@@ -267,10 +266,10 @@ Nous utiliserons la commande wget avec des paramètres adaptés pour respecter c
 
 ```bash
 mkdir -p Data/Dessin; mkdir -p Data/Tableau; mkdir -p Data/Photo; mkdir -p Data/Carte
-wget -i dessin_final.csv -P Data/Dessin/ -nc --limit-rate=1M --user-agent="tutorial création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
-wget -i tableau_final.csv -P Data/Tableau/ -nc --limit-rate=1M --user-agent="tutorial création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
-wget -i photo_final.csv -P Data/Photo/ -nc --limit-rate=1M --user-agent="tutorial création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
-wget -i carte_final.csv -P Data/Carte/ -nc --limit-rate=1M --user-agent="tutorial création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
+wget -i dessin_final.csv -P Data/Dessin/ -nc --limit-rate=1M --user-agent="tutoriel création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
+wget -i tableau_final.csv -P Data/Tableau/ -nc --limit-rate=1M --user-agent="tutoriel création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
+wget -i photo_final.csv -P Data/Photo/ -nc --limit-rate=1M --user-agent="tutoriel création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
+wget -i carte_final.csv -P Data/Carte/ -nc --limit-rate=1M --user-agent="tutoriel création d’un modèle de classification d’images /1.0 (https://programminghistorian.org/; archive@lamop.fr)" -w 1
 ```
 
 Explications des options :
@@ -326,7 +325,7 @@ Data/
 
 ## Création de notre modèle à partir des images issues de Wikimedia Commons
 
-Dans cette partie, nous répartissons les images en trois jeux (entraînement, validation, test), nous lançons le fine-tuning du modèle, puis nous l'évaluons sur des images inédites.
+Dans cette partie, nous répartissons les images en trois jeux (entraînement, validation, test), nous lançons le fine-tuning du modèle, c'est-à-dire nous réentraînons le modèle fourni par défaut sur nos propres données, puis nous l'évaluons sur des images inédites.
 
 ### Préparation et organisation du dataset
 
@@ -351,7 +350,7 @@ Yolo/
     └── Dessin/
 ```
 
-Le dossier **train** et ses sous-dossiers regroupent les images utilisées pour l’entraînement du modèle. Le dossier **val** contient les images destinées à comparer les performances du modèle à chaque époque et à sélectionner la version la plus performante. Enfin, le dossier **test** et ses sous-dossiers contiennent les images utilisées pour évaluer le modèle final sur des données inédites. Ces trois dossiers correspondent aux trois ensembles de données utilisés lors du fine-tuning d’un modèle : l’entraînement (train), la validation (val) et le test (test).
+Le dossier **train** et ses sous-dossiers regroupent les images utilisées pour l’entraînement du modèle. Le dossier **val** contient les images destinées à comparer les performances du modèle à chaque passage complet sur les images d'entraînement (époque) et à sélectionner la version la plus performante. Enfin, le dossier **test** et ses sous-dossiers contiennent les images utilisées pour évaluer le modèle final sur des données inédites. Ces trois dossiers correspondent aux trois ensembles de données utilisés lors du fine-tuning d’un modèle : l’entraînement (train), la validation (val) et le test (test).
 
 ### Construction du dataset :
 
@@ -408,7 +407,7 @@ L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 G
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-07.png" alt="Capture d'écran de la sortie console de la fin de l'entraînement du modèle" caption="Figure 8. Fin de l'entraînement du modèle" %}
 
-À l'issue de chaque epoque, le modèle est évalué sur le jeu de validation. La bibliothèque YOLO conserve automatiquement les poids correspondant à l'epoch ayant obtenu les meilleures performances. Ce modèle est sauvegardé dans le fichier best.pt, qui sera utilisé pour l'évaluation finale sur le jeu de test ( le fichier runs/classify/train7/weights/best.pt ).
+À l'issue de chaque époque, le modèle est évalué sur le jeu de validation. La bibliothèque YOLO conserve automatiquement les poids correspondant à l'époque ayant obtenu les meilleures performances. Ce modèle est sauvegardé dans le fichier best.pt, qui sera utilisé pour l'évaluation finale sur le jeu de test (le fichier runs/classify/train7/weights/best.pt, le nom du dossier trainXXX dépend du nombre d'éxecutions effectuées).
 
 Le graphique produit par la bibliothèque YOLO à la fin du fine-tuning permet d'analyser le meilleur modèle à l'aide de différents indicateurs.
 
@@ -423,7 +422,7 @@ Une loss qui diminue indique que le modèle s’améliore, et une accuracy Top-1
 
 ### Évaluation finale du modèle
 
-L’évaluation finale est réalisée sur le jeu de test, qui est constitué d’images qui n’ont été utilisées ni pour la phase d'entraînement du modèle, ni pour la phase de validation. Ces nouvelles données permettent d’évaluer les capacités de prediction du modèle.
+L’évaluation finale est réalisée sur le jeu de test, qui est constitué d’images qui n’ont été utilisées ni pour la phase d'entraînement du modèle, ni pour la phase de validation. Ces nouvelles données permettent d’évaluer les capacités de prédiction du modèle.
 
 ```bash
 yolo task=classify mode=val \
@@ -435,9 +434,7 @@ yolo task=classify mode=val \
 
 Cette commande génère plusieurs graphiques permettant d’analyser les performances du modèle, dont une matrice de confusion, disponible dans le répertoire runs/classify/val.
 
-La matrice de confusion normalisée (confusion_matrix_normalized.png) permet de visualiser la répartition des prédictions pour chacune des quatre catégories et de mettre en évidence les éventuelles confusions entre elles.
-
-La matrice de confusion normalisée (confusion_matrix_normalized.png) permet de visualiser la répartition des prédictions pour chacune des quatre catégories et de mettre en évidence les éventuelles confusions entre elles. La valeur 1 sur la diagonale de la matrice correspond aux prédictions correctes. La catégorie « background » correspond aux images qui n'ont pu être associées à aucune des catégories définies.
+La matrice de confusion normalisée (confusion_matrix_normalized.png) permet de visualiser la répartition des prédictions pour chacune des quatre catégories et de mettre en évidence les éventuelles confusions entre elles. La valeur 1 sur la diagonale de la matrice correspond aux prédictions correctes. Les éléments « background » sont inutiles et proviennent des autres usages de la bibliothèque.
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-10.png" alt="Matrice de confusion sur le jeu de données test" caption="Figure 11. Matrice de confusion sur le jeu de données test" %}
 
@@ -593,7 +590,9 @@ Le modèle apprend donc des éléments visuels propres aux sources utilisées, e
 
 ## Conclusion
 
-Pour améliorer les performances de notre modèle, il est nécessaire d’enrichir le jeu de données :
+Dans ce tutoriel, nous avons constitué un jeu d'images annotées à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus Commons Wikimedia, puis nous avons réparti ces données selon trois ensembles (entraînement, validation, test). Nous avons ensuite fine-tuné un modèle pour qu'il soit capable de distinguer quatre catégories. Enfin, nous l'avons appliqué aux images disponibles dans deux livres au format numérique.
+
+Cependant les résultats du modèle sont à nuancer. Pour améliorer les performances de notre modèle, il est nécessaire d’enrichir le jeu de données :
 
 - en intégrant davantage d’exemples variés.
 

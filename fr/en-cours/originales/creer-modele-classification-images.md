@@ -27,7 +27,7 @@ Ce modèle répond à un besoin du projet TOPAMA: repérer, dans de grands corpu
 
 Ce modèle a avant tout une vocation pédagogique et vise à détailler les différentes étapes de création d’un modèle de classification, de la constitution d'un jeu de données, à son évaluation et à son application sur un corpus d’images. Bien qu’une classification binaire distinguant les cartes des images non cartographiques puisse suffire à répondre aux besoins techniques du projet, le choix d’une classification en quatre catégories permet d’approfondir les mécanismes d’apprentissage du modèle. Cela vise notamment à mieux comprendre la manière dont le modèle exploite les caractéristiques visuelles des images et les erreurs de classification qu’il peut produire.
 
-Dans ce tutoriel, nous constituerons un corpus d’images à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus [Commons Wikimedia](https://commons.wikimedia.org/wiki/Main_Page). Nous détaillerons les différentes étapes permettant d'extraire des images correspondant aux catégories recherchées et présentant des caractéristiques variées. Nous diviserons ce corpus en trois sous-ensembles nécessaires à la construction et à la validation du modèle (entraînement, validation et test). Puis nous appliquerons le modèle créé à un corpus d'images et nous évoquerons les limites et les biais de ce modèle créé. Le jeu de données utilisé dans le cadre de ce tutoriel reste toutefois trop limité et ne permet pas une utilisation en production. Les pistes d'amélioration possibles (augmentation de la taille et de la diversité du corpus) sont présentées dans la conclusion.
+Dans ce tutoriel, nous constituerons un corpus d’images à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page). Nous détaillerons les différentes étapes permettant d'extraire des images correspondant aux catégories recherchées et présentant des caractéristiques variées. Nous diviserons ce corpus en trois sous-ensembles nécessaires à la construction et à la validation du modèle (entraînement, validation et test). Puis nous appliquerons le modèle créé à un corpus d'images et nous évoquerons les limites et les biais de ce modèle créé. Le jeu de données utilisé dans le cadre de ce tutoriel reste toutefois trop limité et ne permet pas une utilisation en production. Les pistes d'amélioration possibles (augmentation de la taille et de la diversité du corpus) sont présentées dans la conclusion.
 
 
 > **Connaissances préalables recommandées**
@@ -82,7 +82,7 @@ source bin/activate
 #### Installation des bibliothèques nécessaires au projet :
 
 ```python
-pip install ultralytics==8.4.6 split-folders==0.6.1
+pip install ultralytics==8.4.254 split-folders==0.6.1
 ```
 La bibliothèque ultralytics est nécessaire à la création du modèle et la bibliothèque splitfolders à la création des jeux de données.
 
@@ -403,7 +403,7 @@ Il existe de nombreux autres [paramètres](https://docs.ultralytics.com/fr/usage
 
 ### Suivi de l'entraînement et évaluation du modèle
 
-L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 108 époques et 1,2 heure de calcul.
+L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 133 époques, environ 24 minutes.
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-07.png" alt="Capture d'écran de la sortie console de la fin de l'entraînement du modèle" caption="Figure 8. Fin de l'entraînement du modèle" %}
 
@@ -434,11 +434,11 @@ yolo task=classify mode=val \
 
 Cette commande génère plusieurs graphiques permettant d’analyser les performances du modèle, dont une matrice de confusion, disponible dans le répertoire runs/classify/val.
 
-La matrice de confusion normalisée (confusion_matrix_normalized.png) permet de visualiser la répartition des prédictions pour chacune des quatre catégories et de mettre en évidence les éventuelles confusions entre elles. La valeur 1 sur la diagonale de la matrice correspond aux prédictions correctes. Les éléments « background » sont inutiles et proviennent des autres usages de la bibliothèque.
+La matrice de confusion normalisée (confusion_matrix_normalized.png) permet de visualiser la répartition des prédictions pour chacune des quatre catégories et de mettre en évidence les éventuelles confusions entre elles. La valeur 1 sur la diagonale de la matrice correspond aux prédictions correctes.
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-10.png" alt="Matrice de confusion sur le jeu de données test" caption="Figure 11. Matrice de confusion sur le jeu de données test" %}
 
-Dans notre cas, les résultats montrent que toutes les images sont correctement évaluées.
+Sur le jeu de test, la matrice de confusion montre que toutes les images sont correctement classées.
 
 ### Application du modèle sur une nouvelle image
 
@@ -462,7 +462,7 @@ Carte 1.00 : le modèle attribue un score de confiance de 1,00 à la catégorie 
 
 Tableau 0.00, Photo 0.00, Dessin 0.00 : Aucune probabilité n’est attribuée aux autres catégories.
 
-43,6 ms : Temps nécessaire pour traiter l’image.
+9,1 ms : Temps nécessaire pour traiter l’image.
 
 ---
 

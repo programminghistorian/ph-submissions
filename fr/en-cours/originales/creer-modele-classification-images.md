@@ -27,12 +27,12 @@ Ce modèle répond à un besoin du projet TOPAMA: repérer, dans de grands corpu
 
 Ce modèle a avant tout une vocation pédagogique et vise à détailler les différentes étapes de création d’un modèle de classification, de la constitution d'un jeu de données, à son évaluation et à son application sur un corpus d’images. Bien qu’une classification binaire distinguant les cartes des images non cartographiques puisse suffire à répondre aux besoins techniques du projet, le choix d’une classification en quatre catégories permet d’approfondir les mécanismes d’apprentissage du modèle. Cela vise notamment à mieux comprendre la manière dont le modèle exploite les caractéristiques visuelles des images et les erreurs de classification qu’il peut produire.
 
-Dans ce tutoriel, nous constituerons donc un corpus d’images à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus [Commons Wikimedia](https://commons.wikimedia.org/wiki/Main_Page). Nous détaillerons les différentes étapes permettant d'extraire des images correspondant aux catégories recherchées et présentant des caractéristiques variées. Nous diviserons ce corpus en trois sous-ensembles nécessaires à la construction et à la validation du modèle (entraînement, validation et test). Puis nous appliquerons le modèle créé à un corpus d'images et nous évoquerons les limites et les biais de ce modèle créé. Le jeu de données utilisé dans le cadre de ce tutoriel reste toutefois trop limité et ne permet pas une utilisation en production. Les pistes d'amélioration possibles (augmentation de la taille et de la diversité du corpus) sont présentées dans la conclusion.
+Dans ce tutoriel, nous constituerons un corpus d’images à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus [Commons Wikimedia](https://commons.wikimedia.org/wiki/Main_Page). Nous détaillerons les différentes étapes permettant d'extraire des images correspondant aux catégories recherchées et présentant des caractéristiques variées. Nous diviserons ce corpus en trois sous-ensembles nécessaires à la construction et à la validation du modèle (entraînement, validation et test). Puis nous appliquerons le modèle créé à un corpus d'images et nous évoquerons les limites et les biais de ce modèle créé. Le jeu de données utilisé dans le cadre de ce tutoriel reste toutefois trop limité et ne permet pas une utilisation en production. Les pistes d'amélioration possibles (augmentation de la taille et de la diversité du corpus) sont présentées dans la conclusion.
 
 
 > **Connaissances préalables recommandées**
 >
-> Le tutoriel s’appuyant sur des commandes Unix, vous devez disposer d’un accès à un terminal et d’un environnement permettant d’exécuter des commandes shell. Nous préciserons également les principaux prérequis logiciels nécessaires au lancement du fine-tuning, notamment Python, ainsi que les dépendances du projet. Vous pouvez consulter les leçons consacrées à [l'introduction à Python et installation](https://programminghistorian.org/fr/lecons/introduction-et-installation), à [l’installation de modules Python avec pip](https://programminghistorian.org/fr/lecons/installation-modules-python-pip), au [Compter et exploiter ses données de recherche avec Unix](https://programminghistorian.org/fr/lecons/compter-exploiter-donnees-unix) et enfin [La vision par ordinateur pour les sciences humaines : introduction à la classification d'images par apprentissage profond (partie 1)](https://programminghistorian.github.io/ph-submissions/fr/en-cours/originales/creer-modele-classification-images).
+> Le tutoriel s’appuyant sur des commandes Unix, vous devez disposer d’un accès à un terminal et d’un environnement permettant d’exécuter des commandes shell. Nous préciserons également les principaux prérequis logiciels nécessaires au lancement du fine-tuning, notamment Python, ainsi que les dépendances du projet. Vous pouvez consulter les leçons consacrées à [l'introduction à Python et installation](https://programminghistorian.org/fr/lecons/introduction-et-installation), à [l’installation de modules Python avec pip](https://programminghistorian.org/fr/lecons/installation-modules-python-pip), à la leçon [Compter et exploiter ses données de recherche avec Unix](https://programminghistorian.org/fr/lecons/compter-exploiter-donnees-unix) et enfin [La vision par ordinateur pour les sciences humaines : introduction à la classification d'images par apprentissage profond (partie 1)](https://programminghistorian.org/fr/lecons/vision-par-ordinateur-apprentissage-profond-pt1).
 
 > **Matériel requis**
 >
@@ -46,7 +46,7 @@ L’objectif est de développer un modèle capable de classifier automatiquement
 
 Pour cela, nous avons choisi de nous appuyer sur un modèle de classification de la famille **YOLO**, proposé par **Ultralytics**, plutôt que de construire et d’entraîner un réseau de neurones à partir de zéro. Ces modèles de classification sont pré-entraînés sur le corpus [ImageNet]( https://www.image-net.org/index.php), corpus d'images annotées destiné à la recherche en vision par ordinateur.
 
-Le modèle utilisé `yolo26n-cls.pt` est un modèle pré-entraîné à **poids ouverts (*open weights*)** destiné à la classification d’images pour un usage généraliste (voitures, chats, aliments). Nous avons opté pour le modèle le plus récent dans sa configuration la plus légère (nano), parmi les différentes tailles proposées (nano, small, medium, large, xlarge). Ce choix permet au tutorial d'être exécuté sur un maximum de configurations matérielles. De plus, une tâche de classification d'images est possible sur une architecture légère.
+Le modèle utilisé `yolo26n-cls.pt` est un modèle pré-entraîné à **poids ouverts (*open weights*)** destiné à la classification d’images pour un usage généraliste (voitures, chats, aliments). Nous avons opté pour le modèle le plus récent dans sa configuration la plus légère (nano), parmi les différentes tailles proposées (nano, small, medium, large, xlarge). Ce choix permet au tutoriel d'être exécuté sur un maximum de configurations matérielles. De plus, une tâche de classification d'images est possible sur une architecture légère.
 
 Pour chaque image, le modèle fine-tuné attribuera une probabilité d’appartenance uniquement à chacune des quatre nouvelles catégories suivantes:
 
@@ -132,7 +132,7 @@ Wikidata est une base de connaissances libre et collaborative qui permet d'inter
 
 Ces images sont hébergées sur Wikimedia Commons et librement accessibles.
 
->**Suivant la taille des images sélectionnées, le téléchargement peut être long. Il est possible de télécharger un jeu d'images déjà constitué sur [Zenodo : 10.5281/zenodo.25576088](https://zenodo.org/records/25576089).**
+>Suivant la taille des images sélectionnées, le téléchargement peut être long. Il est possible de télécharger un jeu d'images déjà constitué sur [Zenodo : 10.5281/zenodo.25576088](https://zenodo.org/records/25576089).
 
 ### Exécution de requêtes SPARQL et téléchargement des résultats
 
@@ -403,11 +403,11 @@ Il existe de nombreux autres [paramètres](https://docs.ultralytics.com/fr/usage
 
 ### Suivi de l'entraînement et évaluation du modèle
 
-L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 108 epoques et 1,2 heure de calcul.
+L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 108 époques et 1,2 heure de calcul.
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-07.png" alt="Capture d'écran de la sortie console de la fin de l'entraînement du modèle" caption="Figure 8. Fin de l'entraînement du modèle" %}
 
-À l'issue de chaque époque, le modèle est évalué sur le jeu de validation. La bibliothèque YOLO conserve automatiquement les poids correspondant à l'époque ayant obtenu les meilleures performances. Ce modèle est sauvegardé dans le fichier best.pt, qui sera utilisé pour l'évaluation finale sur le jeu de test (le fichier runs/classify/train7/weights/best.pt, le nom du dossier trainXXX dépend du nombre d'éxecutions effectuées).
+À l'issue de chaque époque, le modèle est évalué sur le jeu de validation. La bibliothèque YOLO conserve automatiquement les poids correspondant à l'époque ayant obtenu les meilleures performances. Ce modèle est sauvegardé dans le fichier best.pt, qui sera utilisé pour l'évaluation finale sur le jeu de test (le fichier runs/classify/train7/weights/best.pt, le nom du dossier trainXXX dépend du nombre d’exécutions effectuées).
 
 Le graphique produit par la bibliothèque YOLO à la fin du fine-tuning permet d'analyser le meilleur modèle à l'aide de différents indicateurs.
 
@@ -590,7 +590,7 @@ Le modèle apprend donc des éléments visuels propres aux sources utilisées, e
 
 ## Conclusion
 
-Dans ce tutoriel, nous avons constitué un jeu d'images annotées à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus Commons Wikimedia, puis nous avons réparti ces données selon trois ensembles (entraînement, validation, test). Nous avons ensuite fine-tuné un modèle pour qu'il soit capable de distinguer quatre catégories. Enfin, nous l'avons appliqué aux images disponibles dans deux livres au format numérique.
+Dans ce tutoriel, nous avons constitué un jeu d'images annotées à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus Wikimedia Commons, puis nous avons réparti ces données selon trois ensembles (entraînement, validation, test). Nous avons ensuite fine-tuné un modèle pour qu'il soit capable de distinguer quatre catégories. Enfin, nous l'avons appliqué aux images disponibles dans deux livres au format numérique.
 
 Cependant les résultats du modèle sont à nuancer. Pour améliorer les performances de notre modèle, il est nécessaire d’enrichir le jeu de données :
 

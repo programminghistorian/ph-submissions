@@ -407,7 +407,7 @@ L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 G
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-07.png" alt="Capture d'écran de la sortie console de la fin de l'entraînement du modèle" caption="Figure 8. Fin de l'entraînement du modèle" %}
 
-À l'issue de chaque époque, le modèle est évalué sur le jeu de validation. La bibliothèque YOLO conserve automatiquement les poids correspondant à l'époque ayant obtenu les meilleures performances. Ce modèle est sauvegardé dans le fichier best.pt, qui sera utilisé pour l'évaluation finale sur le jeu de test (le fichier runs/classify/train7/weights/best.pt, le nom du dossier trainXXX dépend du nombre d’exécutions effectuées).
+À l'issue de chaque époque, le modèle est évalué sur le jeu de validation. La bibliothèque YOLO conserve automatiquement les poids correspondant à l'époque ayant obtenu les meilleures performances. Ce modèle est sauvegardé dans le fichier best.pt, qui sera utilisé pour l'évaluation finale sur le jeu de test (le fichier runs/classify/train/weights/best.pt).
 
 Le graphique produit par la bibliothèque YOLO à la fin du fine-tuning permet d'analyser le meilleur modèle à l'aide de différents indicateurs.
 
@@ -426,7 +426,7 @@ L’évaluation finale est réalisée sur le jeu de test, qui est constitué d�
 
 ```bash
 yolo task=classify mode=val \
-    model=runs/classify/train7/weights/best.pt \
+    model=runs/classify/train/weights/best.pt \
     data=Yolo/ \
     split=test
 ```
@@ -438,7 +438,7 @@ La matrice de confusion normalisée (confusion_matrix_normalized.png) permet de 
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-10.png" alt="Matrice de confusion sur le jeu de données test" caption="Figure 11. Matrice de confusion sur le jeu de données test" %}
 
-Dans notre cas, les résultats montrent une faible confusion entre les catégories « Tableaux » et « Cartes géographiques ». En effet, certaines images de tableaux sont incorrectement classées comme des cartes géographiques.
+Dans notre cas, les résultats montrent que toutes les images sont correctement évaluées.
 
 ### Application du modèle sur une nouvelle image
 
@@ -448,7 +448,7 @@ Une fois l’entraînement terminé, nous testons les performances du modèle su
 
 ```bash
 yolo classify predict \
-    model=runs/classify/train7/weights/best.pt \
+    model=runs/classify/train/weights/best.pt \
     source='https://magrit.cnrs.fr/example_map_europe_1.png'
 ```
 
@@ -536,7 +536,7 @@ def main():
     dossier_epub = "./Epub/"
     dossier_json = "./Json/"
     repertoires_epub = [os.path.join(dossier_epub, dir, "OEBPS") for dir in os.listdir(dossier_epub)]
-    model = YOLO("./runs/classify/train7/weights/best.pt")
+    model = YOLO("./runs/classify/train/weights/best.pt")
     for repertoire_epub in repertoires_epub:
         fichiers_jpg = [os.path.join(repertoire_epub, f) for f in os.listdir(repertoire_epub) if f.lower().endswith(('.jpg', '.png'))]
         if len(fichiers_jpg) > 0:

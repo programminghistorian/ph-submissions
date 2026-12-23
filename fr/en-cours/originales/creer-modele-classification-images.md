@@ -81,7 +81,7 @@ source bin/activate
 
 #### Installation des bibliothèques nécessaires au projet :
 
-```python
+```bash
 pip install ultralytics==8.4.254 split-folders==0.6.1
 ```
 La bibliothèque ultralytics est nécessaire à la création du modèle et la bibliothèque splitfolders à la création des jeux de données.
@@ -401,7 +401,7 @@ Il existe de nombreux autres [paramètres](https://docs.ultralytics.com/fr/usage
 
 ### Suivi de l'entraînement et évaluation du modèle
 
-L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 133 époques et environ 24 minutes.
+L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 Go de VRAM), a requis 133 époques et environ 24 minutes de calcul.
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-07.png" alt="Capture d'écran de la sortie console de la fin de l'entraînement du modèle" caption="Figure 8. Fin de l'entraînement du modèle" %}
 

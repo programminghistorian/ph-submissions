@@ -22,40 +22,40 @@ doi: XX.XXXXX/phen0000
 
 {% include toc.html %}
 
-## Objetivos da Lição
+## Objetivos da lição
 
-Esta lição articula discussões sobre manipulação e visualização de dados com Python, temas já abordados no *Programming Historian* [^1]. Mais especificamente, apresentaremos o processo geral de construção de aplicações *web* interativas com o *framework* [Streamlit](https://streamlit.io/).
+Esta lição articula discussões sobre manipulação e visualização de dados com Python, temas já abordados no *Programming Historian* [^1]. Mais especificamente, apresentaremos o processo geral de construção de aplicações web interativas com o *framework* [Streamlit](https://streamlit.io/).
 
-Para acompanhar esta lição, pressupõe-se conhecimento intermediário ou avançado de Python, incluindo:
+Para acompanhar esta lição, pressupõe-se conhecimento intermédio ou avançado de Python, incluindo:
 
-- Conhecimento dos principais métodos dos *Built-in Types* da linguagem, sobretudo de dicionários e listas;
+- Conhecimento dos principais métodos dos *Built-in Types* da linguagem, sobretudo, de dicionários e listas;
 - Gerenciamento de contexto com `with`, como em `with open()`;
 - Experiência com estruturas de repetição (*loops*), tanto `while` quanto `for`;
 - Construção de funções, incluindo argumentos, tipagem, tratamento de erros e uso de `return` condicional;
 - Manipulação básica de arquivos, utilizando recursos como `with open()`, `pathlib` e `json`;
-- Familiaridade básica com `requests.get()` e suas respectivas *exceptions*;
-- Conhecimento intermediário ou avançado de `pandas`;
-- Noções de desenvolvimento de *software*, especialmente no que diz respeito à separação e à integração entre *front-end* (interface do usuário) e *back-end* (lógica por trás da interface).
+- Familiaridade básica com `requests.get()` e as suas respectivas *exceptions* (em português, exceções);
+- Conhecimento intermédio ou avançado de `pandas`;
+- Noções de desenvolvimento de software, especialmente, no que diz respeito à separação e à integração entre *front-end* (interface do usuário) e *back-end* (lógica por trás da interface).
 
-Além dos conhecimentos de Python, é desejável familiaridade com algum terminal (*PowerShell*, *Git Bash* etc.), uma vez que comandos como `cd` serão úteis para reproduzir os procedimentos apresentados nesta lição.
+Além dos conhecimentos de Python, é desejável familiaridade com algum terminal (por exemplo, *PowerShell*, *Git Bash*, entre outros), uma vez que comandos como `cd` serão úteis para reproduzir os procedimentos apresentados nesta lição.
 
-Ao final, seremos capazes de integrar manipulação, visualização e apresentação de dados em um único fluxo de trabalho, reprodutível e voltado à construção de aplicações interativas para pesquisas em Humanidades Digitais. Mais especificamente, veremos como diferentes etapas da pesquisa nessa área podem ser articuladas em aplicações *web* desenvolvidas com Streamlit.
+No final, seremos capazes de integrar a manipulação, visualização e apresentação de dados num único fluxo de trabalho, reprodutível e voltado para a construção de aplicações interativas para pesquisas em Humanidades Digitais. Mais especificamente, veremos como diferentes etapas da pesquisa nesta área podem ser articuladas em aplicações web desenvolvidas com Streamlit.
 
 Para isso, pretende-se oferecer uma visão geral e orientada sobre conceitos, possibilidades e procedimentos relevantes para o desenvolvimento de aplicações com o *framework*, tomando como referência um caso prático. O código da aplicação está escrito em inglês, seguindo as convenções da programação, mas os demais exemplos e comentários serão apresentados em português.
 
 ## Introdução
 
-É comum que visualizações de dados sejam desenvolvidas por meio de ferramentas prontas, como interfaces pré-configuradas ou plataformas *low-code*. Embora essas alternativas sejam úteis em diversos contextos, utilizar uma linguagem de programação para construir visualizações oferece vantagens importantes para a pesquisa científica. Entre elas, destacam-se o maior controle e conhecimento sobre as diferentes etapas da pesquisa — da "coleta" ou produção dos dados à sua visualização —, a possibilidade de personalizar a interface conforme as demandas e os objetivos do estudo, além de maior transparência e segurança na maneira como os dados são manipulados, armazenados e apresentados.
+É comum que as visualizações de dados sejam desenvolvidas por meio de ferramentas prontas, como interfaces pré-configuradas ou plataformas *low-code*. Embora essas alternativas sejam úteis em diversos contextos, utilizar uma linguagem de programação para construir visualizações oferece vantagens importantes para a pesquisa científica. Entre elas, destacam-se o maior controle e conhecimento sobre as diferentes etapas da pesquisa — da "coleta" ou produção dos dados à sua visualização —, a possibilidade de personalizar a interface conforme as demandas e os objetivos do estudo, além de maior transparência e segurança na maneira como os dados são manipulados, armazenados e apresentados.
 
-É nesse contexto que os *frameworks* [^2] se tornam relevantes. O Streamlit, por exemplo, é um *framework* de código aberto (*open-source*) que transforma *scripts* Python em aplicações *web* interativas (Streamlit, 2026). Com ele, não precisamos configurar uma *Application Programming Interface* (API), desenvolver códigos em JavaScript ou lidar com outros aspectos mais específicos do desenvolvimento *web*. Isso nos permite concentrar esforços na lógica do *software*, no processamento dos dados e na implementação de componentes interativos (*widgets*).
+É neste contexto que os *frameworks* [^2] se tornam relevantes. Por exemplo, o Streamlit é um *framework* de código aberto (*open-source*) que transforma scripts Python em aplicações web interativas (Streamlit, 2026). Com ele, não precisamos de configurar uma Interface de Programação de Aplicações (*Application Programming Interface* ou API), desenvolver códigos em JavaScript ou lidar com outros aspectos mais específicos do desenvolvimento web. Isto permite-nos concentrar esforços na lógica do software, no processamento dos dados e na implementação de componentes interativos (*widgets*).
 
-Para compreender o funcionamento do Streamlit e explorar parte de suas possibilidades, esta lição acompanha o desenvolvimento de um exemplo de visualização baseado nas despesas de deputados federais brasileiros. Ao longo do processo, serão apresentadas e discutidas as motivações por trás das principais decisões tomadas durante a construção da aplicação (*app*).
+Para compreender o funcionamento do Streamlit e explorar parte das suas possibilidades, esta lição acompanha o desenvolvimento de um exemplo de visualização baseado nas despesas de deputados federais brasileiros. Ao longo do processo, serão apresentadas e discutidas as motivações por trás das principais decisões tomadas durante a construção da aplicação (*app*).
 
 ## Como reproduzir a lição
 
-A aplicação foi desenvolvida utilizando a versão [Python 3.14.4](https://www.python.org/downloads/release/python-3144/), tendo como versão mínima testada a [Python 3.11.9](https://www.python.org/downloads/release/python-3119/). Em ambos os casos, foi utilizada a versão `1.56.0` do Streamlit.
+A aplicação foi desenvolvida utilizando a versão [Python 3.14.4](https://www.python.org/downloads/release/python-3144/), tendo como versão mínima testada a [Python 3.11.9](https://www.python.org/downloads/release/python-3119/). Em ambos os casos, foi utilizada a versão 1.56.0 do Streamlit.
 
-Para verificar a compatibilidade dos procedimentos apresentados com a versão do Python instalada em seu ambiente local, avance até a sexta etapa e execute o seguinte comando:
+Para verificar a compatibilidade dos procedimentos apresentados com a versão do Python instalada no seu ambiente local, avance até à sexta etapa e execute o seguinte comando:
 
 ```bash
 py -VERSÃO -m pip install --dry-run -r requirements.txt # Windows
@@ -67,7 +67,7 @@ Lembre-se de substituir `VERSÃO` por uma versão válida do Python — como `py
 
 1) Baixe o arquivo [`licao.zip`](https://github.com/programminghistorian/ph-submissions/raw/gh-pages/assets/streamlit-para-analise-exploratoria-de-dados/licao.zip).
 
-2) Extraia o conteúdo de `licao.zip` para o diretório de sua preferência, como `~/Documents/licao/`.
+2) Extraia o conteúdo de `licao.zip` para o diretório da sua preferência, como `~/Documents/licao/`.
 
 Na pasta extraída, deverá constar a seguinte estrutura:
 
@@ -97,13 +97,13 @@ licao/
         └───example_deputies_expenses.json
 ```
 
-Feito isso, precisamos preparar o ambiente de desenvolvimento e executar a aplicação localmente. Embora o processo seja semelhante entre diferentes sistemas operacionais, é importante observar as particularidades do terminal utilizado (*PowerShell*, *Git Bash*, terminal nativo do Linux etc.).
+Feito isto, precisamos de preparar o ambiente de desenvolvimento e executar a aplicação localmente. Embora o processo seja semelhante nos diferentes sistemas operacionais, é importante observar as particularidades do terminal utilizado (*PowerShell*, *Git Bash*, terminal nativo do Linux, etc.).
 
-Em geral, as principais dificuldades estão relacionadas às diferenças na representação dos caminhos de arquivos e diretórios entre sistemas operacionais e terminais. Para contornar esse problema, recomendo utilizar a tecla `Tab` para autocompletar nomes de diretórios e arquivos, reduzindo erros de digitação e facilitando a identificação dos caminhos corretos.
+Em geral, as principais dificuldades estão relacionadas com as diferenças na representação dos caminhos de arquivos e diretórios entre sistemas operacionais e terminais. Para contornar este problema, recomendo utilizar a tecla `Tab` para autocompletar nomes de diretórios e arquivos, reduzindo erros de digitação e facilitando a identificação dos caminhos corretos.
 
-3) Abra o terminal de sua preferência
+3) Abra o terminal de sua preferência.
 
-4) Navegue até o diretório no qual os arquivos da lição se encontram (como `C:\Users\Seu_Usuario\Documents\licao\`) com o comando `cd`
+4) Navegue até ao diretório no qual os arquivos da lição se encontram (como `C:\Users\Seu_Usuario\Documents\licao\`) com o comando `cd`:
 
 ```bash
 cd ~/Documents/licao
@@ -117,7 +117,7 @@ python -m venv .venv # Windows
 python3 -m venv .venv # Linux/macOS
 ```
 
-6) Ative o ambiente
+6) Ative o ambiente:
 
 ```bash
 .\.venv\Scripts\Activate.ps1 # Windows (PowerShell)
@@ -127,9 +127,9 @@ source .venv/bin/activate # Linux/macOS
 
 Verifique se o indicador `(.venv)` aparece no início ou no final da linha do terminal, como no exemplo `(.venv) PS C:\Users\SeuUsuario\Documents\licao>` (PowerShell). Caso contrário, repita a quinta etapa ou verifique se alguma etapa anterior foi ignorada.
 
-7) Instale as dependências do projeto
+7) Instale as dependências do projeto:
 
-*Caso queira atualizar o gerenciador de pacotes que utilizaremos ([`pip`](https://pypi.org/project/pip/)), execute `python.exe -m pip install --upgrade pip` antes*.
+> Nota: caso queira atualizar o gerenciador de pacotes que utilizaremos ([`pip`](https://pypi.org/project/pip/)), execute `python.exe -m pip install --upgrade pip` antes.
 
 ```bash
 pip install -r .\requirements.txt # Windows (PowerShell)
@@ -145,9 +145,9 @@ streamlit run .\app.py # Windows (PowerShell)
 streamlit run app.py # Linux/macOS
 ```
 
-Assim, o Streamlit iniciará um servidor local — geralmente disponível na porta [8501](http://localhost:8501) —, e a aplicação estará pronta para uso no navegador. Para interrompê-la, retorne ao terminal em que foi executado o comando da oitava etapa e pressione `Ctrl + C`.
+Assim, o Streamlit iniciará um servidor local — geralmente disponível na porta [8501](http://localhost:8501) —, e a aplicação estará pronta para ser utilizada no navegador. Para interrompê-la, regresse ao terminal em que foi executado o comando da oitava etapa e pressione `Ctrl + C`.
 
-Nas próximas etapas, exploraremos como cada parte da aplicação se organiza, funciona e se relaciona com as demais.
+Nas próximas etapas, exploraremos como cada parte da aplicação está organizada, como funciona e como se relaciona com as demais.
 
 ## Como desenvolver um programa de análise de dados?
 

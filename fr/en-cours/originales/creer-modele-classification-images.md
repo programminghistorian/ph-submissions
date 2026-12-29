@@ -20,7 +20,7 @@ avatar_alt: Visual description of lesson image
 doi: XX.XXXXX/phen0000
 ---
 
-Ce tutoriel a pour objectif de présenter les étapes pour fine-tuner un modèle de classification d’images permettant de distinguer quatre catégories : les cartes géographiques, les dessins, les photographies et les tableaux. Le modèle sera ensuite appliqué sur des collections de données volumineuses, telles que des livres numériques contenant plusieurs milliers d’images.
+Ce tutoriel a pour objectif de présenter les étapes pour affiner (fine-tuning) un modèle de classification d’images permettant de distinguer quatre catégories : les cartes géographiques, les dessins, les photographies et les tableaux. Le modèle sera ensuite appliqué sur des collections de données volumineuses, telles que des livres numériques contenant plusieurs milliers d’images.
 
 
 Ce modèle répond à un besoin du projet TOPAMA : repérer, dans de grands corpus de livres numériques, les cartes susceptibles d'enrichir ses sources. Le projet TOPAMA est un système d’information géographique couvrant l’Europe occidentale et l’Afrique du Nord entre l’Antiquité et le Moyen Âge. Il permet de localiser et d’analyser des données historiques (évêchés, monastères, territoires, etc.). Il propose plus d’une centaine de cartes géographiques au format ouvert, modifiables par tous les utilisateurs. Ces cartes géographiques sont en partie issues de la vectorisation de grandes séries documentaires, comme le livre *Géographie de la Gaule au VIe siècle*, écrit par Auguste Longnon (1878). Toutes les données intégrées font l’objet d’une validation scientifique rigoureuse.
@@ -48,7 +48,7 @@ Pour cela, nous avons choisi de nous appuyer sur un modèle de classification de
 
 Le modèle utilisé `yolo26n-cls.pt` est un modèle pré-entraîné à **poids ouverts (*open weights*)** destiné à la classification d’images pour un usage généraliste (voitures, chats, aliments). Nous avons opté pour le modèle le plus récent dans sa configuration la plus légère (nano), parmi les différentes tailles proposées (nano, small, medium, large, xlarge). Ce choix permet au tutoriel d'être exécuté sur un maximum de configurations matérielles. De plus, une tâche de classification d'images est possible sur une architecture légère.
 
-Pour chaque image, le modèle fine-tuné attribuera une probabilité d’appartenance uniquement à chacune des quatre nouvelles catégories suivantes :
+Pour chaque image, le modèle affiné attribuera une probabilité d’appartenance uniquement à chacune des quatre nouvelles catégories suivantes :
 
 - carte géographique
 - dessin
@@ -543,7 +543,7 @@ def main():
     # Parcourt chaque dossier des EPUB
     for repertoire_epub in repertoires_epub:
         fichiers_jpg = [os.path.join(repertoire_epub, f) for f in os.listdir(repertoire_epub) if f.lower().endswith(('.jpg', '.png'))]
-        # Execute le process s'il y a au moins une image
+        # Lance la classification s'il y a au moins une image
         if len(fichiers_jpg) > 0:
             results = model(fichiers_jpg, stream=True)
             for result in results:
@@ -596,7 +596,7 @@ Le modèle apprend donc des éléments visuels propres aux sources utilisées, e
 
 ## Conclusion
 
-Dans ce tutoriel, nous avons constitué un jeu d'images annotées à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus Wikimedia Commons, puis nous avons réparti ces données selon trois ensembles (entraînement, validation, test). Nous avons ensuite fine-tuné un modèle pour qu'il soit capable de distinguer quatre catégories. Enfin, nous l'avons appliqué aux images disponibles dans deux livres au format numérique.
+Dans ce tutoriel, nous avons constitué un jeu d'images annotées à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus Wikimedia Commons, puis nous avons réparti ces données selon trois ensembles (entraînement, validation, test). Nous avons ensuite affiné un modèle pour qu'il soit capable de distinguer quatre catégories. Enfin, nous l'avons appliqué aux images disponibles dans deux livres au format numérique.
 
 Cependant les résultats du modèle sont à nuancer. Pour améliorer les performances de notre modèle, il est nécessaire d’enrichir le jeu de données :
 

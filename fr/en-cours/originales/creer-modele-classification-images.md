@@ -27,12 +27,12 @@ Ce modèle répond à un besoin du projet TOPAMA : repérer, dans de grands corp
 
 Ce modèle a avant tout une vocation pédagogique et vise à détailler les différentes étapes de création d’un modèle de classification, de la constitution d'un jeu de données à son évaluation et à son application sur un corpus d’images. Bien qu’une classification binaire distinguant les cartes des images non cartographiques puisse suffire à répondre aux besoins techniques du projet, le choix d’une classification en quatre catégories permet d’approfondir les mécanismes d’apprentissage du modèle. Cela vise notamment à mieux comprendre la manière dont le modèle exploite les caractéristiques visuelles des images et les erreurs de classification qu’il peut produire.
 
-Dans ce tutoriel, nous constituerons un corpus d’images à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page). Nous détaillerons les différentes étapes permettant d'extraire des images correspondant aux catégories recherchées et présentant des caractéristiques variées. Nous diviserons ce corpus en trois sous-ensembles nécessaires à la construction et à la validation du modèle (entraînement, validation et test). Puis nous appliquerons le modèle créé à un corpus d'images et nous évoquerons les limites et les biais de ce modèle. Le jeu de données utilisé dans le cadre de ce tutoriel reste toutefois trop limité et ne permet pas une utilisation en production. Les pistes d'amélioration possibles (augmentation de la taille et de la diversité du corpus) sont présentées dans la conclusion.
+Dans ce tutoriel, nous constituerons un corpus d’images à partir de la base de connaissances Wikidata et de la médiathèque multilingue de contenus [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page). Nous détaillerons les différentes étapes permettant d'extraire des images correspondant aux catégories recherchées et présentant des caractéristiques variées. Nous diviserons ce corpus en trois sous-ensembles nécessaires à la construction et à la validation du modèle (entraînement, validation et test). Puis nous appliquerons le modèle créé à un corpus d'images et nous évoquerons les limites et les biais de ce modèle. Les pistes d'amélioration possibles (augmentation de la taille et de la diversité du corpus) sont présentées dans la conclusion.
 
 
 > **Connaissances préalables recommandées**
 >
-> Le tutoriel s’appuyant sur des commandes Unix, vous devez disposer d’un accès à un terminal et d’un environnement permettant d’exécuter des commandes shell. Nous préciserons également les principaux prérequis logiciels nécessaires au lancement du fine-tuning, notamment Python, ainsi que les dépendances du projet. Vous pouvez consulter les leçons consacrées à [l'introduction à Python et installation](https://programminghistorian.org/fr/lecons/introduction-et-installation), à [l’installation de modules Python avec pip](https://programminghistorian.org/fr/lecons/installation-modules-python-pip), à la leçon [Compter et exploiter ses données de recherche avec Unix](https://programminghistorian.org/fr/lecons/compter-exploiter-donnees-unix) et enfin à [La vision par ordinateur pour les sciences humaines : introduction à la classification d'images par apprentissage profond (partie 1)](https://programminghistorian.org/fr/lecons/vision-par-ordinateur-apprentissage-profond-pt1).
+> Le tutoriel s’appuyant sur des commandes Unix, vous devez disposer d’un accès à un terminal et d’un environnement permettant d’exécuter des commandes shell. Nous préciserons également les principaux prérequis logiciels nécessaires au lancement de l'affinage (fine-tuning), notamment Python, ainsi que les dépendances du projet. Vous pouvez consulter les leçons consacrées à [l'introduction à Python et installation](https://programminghistorian.org/fr/lecons/introduction-et-installation), à [l’installation de modules Python avec pip](https://programminghistorian.org/fr/lecons/installation-modules-python-pip), à la leçon [Compter et exploiter ses données de recherche avec Unix](https://programminghistorian.org/fr/lecons/compter-exploiter-donnees-unix) et enfin à [La vision par ordinateur pour les sciences humaines : introduction à la classification d'images par apprentissage profond (partie 1)](https://programminghistorian.org/fr/lecons/vision-par-ordinateur-apprentissage-profond-pt1).
 
 > **Matériel requis**
 >
@@ -59,7 +59,7 @@ Ainsi ce nouveau modèle permettra d’identifier rapidement les cartes géograp
 
 ### Installation du framework Yolo
 
-Pour entraîner et déployer notre modèle, nous utiliserons la bibliothèque Ultralytics YOLO26, un framework d’intelligence artificielle modulaire et performant, spécialisé dans les tâches de vision par ordinateur. La bibliothèque **Ultralytics** fournit l'environnement nécessaire pour charger ce modèle, configurer son entraînement, effectuer le fine-tuning sur notre jeu de données et évaluer ses performances.
+Pour entraîner et déployer notre modèle, nous utiliserons la bibliothèque Ultralytics YOLO26, un framework d’intelligence artificielle modulaire et performant, spécialisé dans les tâches de vision par ordinateur. La bibliothèque **Ultralytics** fournit l'environnement nécessaire pour charger ce modèle, configurer son entraînement, effectuer l'affinage sur notre jeu de données et évaluer ses performances.
 
 Bien que le framework YOLO puisse fonctionner sur des configurations modestes, l’utilisation d’une carte graphique (GPU) est fortement recommandée pour accélérer les phases d’entraînement du modèle. Cependant, il est tout à fait possible de réaliser ce tutoriel avec le processeur de son ordinateur (CPU) standard, même si les temps de calcul seront plus longs.
 
@@ -114,7 +114,7 @@ Ces scores indiquent la confiance du modèle dans sa prédiction. Plus le score 
 
 ## Constitution des données d'apprentissage
 
-Pour entraîner notre modèle de classification pour notre usage sur des données patrimoniales, la deuxième étape consiste à construire un corpus d’images représentatif et équilibré destiné à trois usages : le jeu de données d’apprentissage permettant la spécialisation du modèle, le jeu de données de validation permettant de tester les performances du modèle et enfin le jeu de données de test permettant d'évaluer le modèle final.
+Pour entraîner notre modèle de classification pour notre usage sur des données patrimoniales, la deuxième étape consiste à construire un corpus d’images représentatif et équilibré destiné à trois usages : le jeu de données d’apprentissage permettant l'affinage du modèle, le jeu de données de validation permettant de tester les performances du modèle et enfin le jeu de données de test permettant d'évaluer le modèle final.
 
 De la qualité des données d'apprentissage va dépendre la qualité du modèle ainsi créé. Nous nous appuierons sur Wikimedia Commons pour plusieurs raisons :
 
@@ -323,7 +323,7 @@ Data/
 
 ## Création de notre modèle à partir des images issues de Wikimedia Commons
 
-Dans cette partie, nous répartissons les images en trois jeux (entraînement, validation, test), nous lançons le fine-tuning du modèle, c'est-à-dire nous réentraînons le modèle fourni par défaut sur nos propres données, puis nous l'évaluons sur des images inédites.
+Dans cette partie, nous répartissons les images en trois jeux (entraînement, validation, test), nous lançons l'affinage du modèle, c'est-à-dire nous réentraînons le modèle fourni par défaut sur nos propres données, puis nous l'évaluons sur des images inédites.
 
 ### Préparation et organisation du dataset
 
@@ -348,7 +348,7 @@ Yolo/
     └── Dessin/
 ```
 
-Le dossier **train** et ses sous-dossiers regroupent les images utilisées pour l’entraînement du modèle. Le dossier **val** contient les images destinées à comparer les performances du modèle à chaque passage complet sur les images d'entraînement (époque) et à sélectionner la version la plus performante. Enfin, le dossier **test** et ses sous-dossiers contiennent les images utilisées pour évaluer le modèle final sur des données inédites. Ces trois dossiers correspondent aux trois ensembles de données utilisés lors du fine-tuning d’un modèle : l’entraînement (train), la validation (val) et le test (test).
+Le dossier **train** et ses sous-dossiers regroupent les images utilisées pour l’entraînement du modèle. Le dossier **val** contient les images destinées à comparer les performances du modèle à chaque passage complet sur les images d'entraînement (époque) et à sélectionner la version la plus performante. Enfin, le dossier **test** et ses sous-dossiers contiennent les images utilisées pour évaluer le modèle final sur des données inédites. Ces trois dossiers correspondent aux trois ensembles de données utilisés lors de l'affinage d’un modèle : l’entraînement (train), la validation (val) et le test (test).
 
 ### Construction du dataset :
 
@@ -361,7 +361,7 @@ splitfolders --output Yolo --seed 42 --ratio .8 .1 .1 -- Data
 
 ### Entraînement du modèle YOLO26
 
-Nous lançons en ligne de commande la spécialisation (fine-tuning) du modèle de classification `yolo26n-cls.pt`. Il s’agit de partir du modèle de base fourni par la société Ultralytics, puis de le spécialiser sur nos données d’apprentissage.
+Nous lançons en ligne de commande l'affinage (fine-tuning) du modèle de classification `yolo26n-cls.pt`. Il s’agit de partir du modèle de base fourni par la société Ultralytics, puis de le spécialiser sur nos données d’apprentissage.
 
 L’entraînement est réalisé sur 200 époques (epochs). À chaque époque, les poids du modèle créé sont progressivement ajustés puis évalués sur le jeu de données de validation. Le modèle obtenant les meilleures performances est sélectionné. Les métriques finales sont calculées avec le jeu de données de test indépendant.
 
@@ -380,7 +380,7 @@ yolo mode=train task=classify \
 
 mode=train task=classify : Nous entraînons un modèle pour une tâche de classification.
 
-model=yolo26n-cls.pt : Spécifie le modèle de base utilisé pour le fine-tuning.
+model=yolo26n-cls.pt : Spécifie le modèle de base utilisé pour l'affinage.
 
 data=Yolo/ : Chemin vers le dossier contenant les données organisées selon la structure définie précédemment.
 
@@ -394,7 +394,7 @@ patience=100 : Nombre d’époques à attendre avant d’arrêter l’entraînem
 
 workers=8 : Nombre de processus parallèles utilisés pour charger les données, optimisant ainsi la vitesse d’entraînement.
 
-Il existe de nombreux autres [paramètres](https://docs.ultralytics.com/fr/usage/cfg) pour ajuster le processus de spécialisation.
+Il existe de nombreux autres [paramètres](https://docs.ultralytics.com/fr/usage/cfg) pour ajuster le processus d'affinage.
 
 ---
 
@@ -407,7 +407,7 @@ L’entraînement, effectué sur une carte graphique (NVIDIA RTX 2060 SUPER, 8 G
 
 À l'issue de chaque époque, le modèle est évalué sur le jeu de validation. La bibliothèque YOLO conserve automatiquement les poids correspondant à l'époque ayant obtenu les meilleures performances. Ce modèle est sauvegardé dans le fichier best.pt, qui sera utilisé pour l'évaluation finale sur le jeu de test (le fichier runs/classify/train/weights/best.pt).
 
-Le graphique produit par la bibliothèque YOLO à la fin du fine-tuning permet d'analyser le meilleur modèle à l'aide de différents indicateurs.
+Le graphique produit par la bibliothèque YOLO à la fin de l'affinage permet d'analyser le meilleur modèle à l'aide de différents indicateurs.
 
 {% include figure.html filename="fr-or-creer-modele-classification-images-09.png" alt="Les graphiques produits par la bibliothèque YOLO" caption="Figure 9. Les graphiques produits par la bibliothèque YOLO" %}
 
@@ -536,9 +536,14 @@ def main():
     dossier_epub = "./Epub/"
     dossier_json = "./Json/"
     repertoires_epub = [os.path.join(dossier_epub, dir, "OEBPS") for dir in os.listdir(dossier_epub)]
+    
+    # Charge le modèle YOLO de classification entraîné
     model = YOLO("./runs/classify/train/weights/best.pt")
+
+    # Parcourt chaque dossier des EPUB
     for repertoire_epub in repertoires_epub:
         fichiers_jpg = [os.path.join(repertoire_epub, f) for f in os.listdir(repertoire_epub) if f.lower().endswith(('.jpg', '.png'))]
+        # Execute le process s'il y a au moins une image
         if len(fichiers_jpg) > 0:
             results = model(fichiers_jpg, stream=True)
             for result in results:
@@ -548,7 +553,8 @@ def main():
                 liste_data.append(dict_data)
 
     os.makedirs(dossier_json, exist_ok=True)
-
+    
+    # Écrit tous les résultats dans un fichier JSON
     with open(os.path.join(dossier_json, "data.json"), "w") as f:
         json.dump(liste_data, f, indent=4)
 

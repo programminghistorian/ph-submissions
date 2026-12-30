@@ -34,10 +34,10 @@ Para acompanhar esta lição, pressupõe-se conhecimento intermédio ou avançad
 - Construção de funções, incluindo argumentos, tipagem, tratamento de erros e uso de `return` condicional;
 - Manipulação básica de arquivos, utilizando recursos como `with open()`, `pathlib` e `json`;
 - Familiaridade básica com `requests.get()` e as suas respectivas *exceptions* (em português, exceções);
-- Conhecimento intermédio ou avançado de `pandas`;
+- Conhecimento intermédio ou avançado de pandas;
 - Noções de desenvolvimento de *software*, especialmente, no que diz respeito à separação e à integração entre *front-end* (interface do usuário) e *back-end* (lógica por trás da interface).
 
-Além dos conhecimentos de Python, é desejável familiaridade com algum terminal (por exemplo, *PowerShell*, *Git Bash*, entre outros), uma vez que comandos como `cd` serão úteis para reproduzir os procedimentos apresentados nesta lição.
+Além dos conhecimentos de Python, é desejável familiaridade com algum terminal (por exemplo, PowerShell, Git Bash, entre outros), uma vez que comandos como `cd` serão úteis para reproduzir os procedimentos apresentados nesta lição.
 
 No final, seremos capazes de integrar a manipulação, visualização e apresentação de dados num único fluxo de trabalho, reprodutível e voltado para a construção de aplicações interativas para pesquisas em Humanidades Digitais. Mais especificamente, veremos como diferentes etapas da pesquisa nesta área podem ser articuladas em aplicações web desenvolvidas com Streamlit.
 
@@ -45,7 +45,7 @@ Para isso, pretende-se oferecer uma visão geral e orientada sobre conceitos, po
 
 ## Introdução
 
-É comum que as visualizações de dados sejam desenvolvidas por meio de ferramentas prontas, como interfaces pré-configuradas ou plataformas *low-code*. Embora essas alternativas sejam úteis em diversos contextos, utilizar uma linguagem de programação para construir visualizações oferece vantagens importantes para a pesquisa científica. Entre elas, destacam-se o maior controle e conhecimento sobre as diferentes etapas da pesquisa — da "coleta" ou produção dos dados à sua visualização —, a possibilidade de personalizar a interface conforme as demandas e os objetivos do estudo, além de maior transparência e segurança na maneira como os dados são manipulados, armazenados e apresentados.
+É comum que as visualizações de dados sejam desenvolvidas por meio de ferramentas prontas, como interfaces pré-configuradas ou plataformas *low-code*. Embora essas alternativas sejam úteis em diversos contextos, utilizar uma linguagem de programação para construir visualizações oferece vantagens importantes para a pesquisa científica. Entre elas, destacam-se o maior controle e conhecimento sobre as diferentes etapas da pesquisa — da coleta ou produção dos dados à sua visualização —, a possibilidade de personalizar a interface conforme as demandas e os objetivos do estudo, além de maior transparência e segurança na maneira como os dados são manipulados, armazenados e apresentados.
 
 É neste contexto que os *frameworks* [^2] se tornam relevantes. Por exemplo, o Streamlit é um *framework* de código aberto (*open-source*) que transforma *scripts* Python em aplicações web interativas (Streamlit, 2026). Com ele, não precisamos de configurar uma Interface de Programação de Aplicações (em inglês, *Application Programming Interface* ou API), desenvolver códigos em JavaScript ou lidar com outros aspectos mais específicos do desenvolvimento web. Isto permite-nos concentrar esforços na lógica do *software*, no processamento dos dados e na implementação de componentes interativos (*widgets*).
 
@@ -63,7 +63,7 @@ py -VERSÃO -m pip install --dry-run -r requirements.txt # Windows
 pythonVERSÃO -m pip install --dry-run -r requirements.txt # Linux/macOS
 ```
 
-Lembre-se de substituir `VERSÃO` por uma versão válida do Python — como `py -3.11` (Windows) e `python3.11` (Linux/macOS) — e de adaptar o comando ao terminal utilizado.
+Lembre-se de substituir 'VERSÃO' por uma versão válida do Python — como `py -3.11` (Windows) e `python3.11` (Linux/macOS) — e de adaptar o comando ao terminal utilizado.
 
 1) Baixe o arquivo [`licao.zip`](https://github.com/programminghistorian/ph-submissions/raw/gh-pages/assets/streamlit-para-analise-exploratoria-de-dados/licao.zip).
 
@@ -97,7 +97,7 @@ licao/
         └───example_deputies_expenses.json
 ```
 
-Feito isto, precisamos de preparar o ambiente de desenvolvimento e executar a aplicação localmente. Embora o processo seja semelhante nos diferentes sistemas operacionais, é importante observar as particularidades do terminal utilizado (*PowerShell*, *Git Bash*, terminal nativo do Linux, etc.).
+Feito isto, precisamos de preparar o ambiente de desenvolvimento e executar a aplicação localmente. Embora o processo seja semelhante nos diferentes sistemas operacionais, é importante observar as particularidades do terminal utilizado (PowerShell, Git Bash, terminal nativo do Linux, etc.).
 
 Em geral, as principais dificuldades estão relacionadas com as diferenças na representação dos caminhos de arquivos e diretórios entre sistemas operacionais e terminais. Para contornar este problema, recomendo utilizar a tecla *Tab* para autocompletar nomes de diretórios e arquivos, reduzindo erros de digitação e facilitando a identificação dos caminhos corretos.
 
@@ -163,7 +163,7 @@ Mas se, por um lado, o nosso acrónimo encobre as dificuldades do percurso que e
 
 Assim, um aspecto fundamental para desenvolvermos uma aplicação como esta — e, na verdade, qualquer outra — é refletir sobre os nossos objetivos, as configurações (em inglês, *features*) desejadas e até onde pretendemos avançar na estruturação do projeto. Isto significa, antes de começar, avaliar criticamente até que ponto podemos, conseguimos e precisamos de investir na elaboração de um código desacoplado, organizado em camadas, estruturado em serviços, entidades, etc.
 
-Em termos mais práticos, o que buscamos é um equilíbrio entre o [*future-proofing*](https://en.wikipedia.org/wiki/Future-proof) (em português, à prova ou preparar para o futuro) e a [*over-engineering*](https://en.wikipedia.org/wiki/Overengineering) (em português, engenharia excessiva). Naturalmente, esta decisão depende, em alguma medida, das nossas disposições sociais e das condições em que organizamos o nosso fluxo de trabalho. Neste sentido, deixo uma sugestão ao leitor: em vez de se angustiar tentando encontrar o caminho ideal para desenvolver um *software* — "começo pelo *front-end* ou pelo *back-end*?", por exemplo [^5] —, simplesmente comece pelo que lhe parecer mais produtivo, simples ou familiar. Este foi o verdadeiro [*leitmotiv*](https://pt.wikipedia.org/wiki/Leitmotiv) (em português, motivo condutor) que orientou a construção da aplicação apresentada nesta lição.
+Em termos mais práticos, o que buscamos é um equilíbrio entre o [*future-proofing*](https://en.wikipedia.org/wiki/Future-proof) (em português, à prova ou preparar para o futuro) e a [*over-engineering*](https://en.wikipedia.org/wiki/Overengineering) (em português, engenharia excessiva). Naturalmente, esta decisão depende, em alguma medida, das nossas disposições sociais e das condições em que organizamos o nosso fluxo de trabalho. Neste sentido, deixo uma sugestão ao leitor: em vez de se angustiar tentando encontrar o caminho ideal para desenvolver um *software* — 'começo pelo *front-end* ou pelo *back-end*?', por exemplo [^5] —, simplesmente comece pelo que lhe parecer mais produtivo, simples ou familiar. Este foi o verdadeiro [*leitmotiv*](https://pt.wikipedia.org/wiki/Leitmotiv) (em português, motivo condutor) que orientou a construção da aplicação apresentada nesta lição.
 
 Portanto, considerando este conjunto de questões, foram tomadas as seguintes decisões ao longo do processo:
 
@@ -399,7 +399,7 @@ def get_deputies_expenses(
     return data
 ```
 
-O código implementa duas funções para a extração de dados da API da Câmara dos Deputados, utilizando requisições HTTP (Hypertext Transfer Protocol. Em português, Protocolo de Transferência de Hipertexto) por meio da biblioteca `requests`. Ambas permitem recuperar informações de maneira paginada, combinando estruturas de repetição (`while`) com o incremento do número de páginas (`pages`). Além disso, tratam possíveis erros durante a comunicação com a API e reúnem os resultados em estruturas de dados do Python: uma lista (`list[dict[str, Any]]`) e um dicionário (`dict[str, list[dict[str, Any]]]`), respectivamente.
+O código implementa duas funções para a extração de dados da API da Câmara dos Deputados, utilizando requisições HTTP (*Hypertext Transfer Protocol*; em português, Protocolo de Transferência de Hipertexto) por meio da biblioteca `requests`. Ambas permitem recuperar informações de maneira paginada, combinando estruturas de repetição (`while`) com o incremento do número de páginas (`pages`). Além disso, tratam possíveis erros durante a comunicação com a API e reúnem os resultados em estruturas de dados do Python: uma lista (`list[dict[str, Any]]`) e um dicionário (`dict[str, list[dict[str, Any]]]`), respectivamente.
 
 Inicialmente, utilizámos `format_api()` para normalizar a URL fornecida, removendo eventuais barras (`/`) no final do endereço e evitando problemas na construção das URLs utilizadas nas requisições. Em seguida, temos `get_deputies()`, que recebe como parâmetros o endereço da API e, opcionalmente, uma lista de legislaturas. Quando fornecida, esta lista permite filtrar a consulta pelas legislaturas especificadas. Caso contrário, a função retorna os deputados que estão em exercício no momento da requisição.
 
@@ -710,11 +710,11 @@ def save_csv(
         return f"Error saving the CSV file {file} — {error}"
 ```
 
-`save_json()` salva dados estruturados em formato JSON: recebe um dicionário ou uma lista, o caminho do arquivo e, opcionalmente, a codificação de caracteres utilizada. Antes de realizar a gravação, verifica se o caminho fornecido é uma instância de `Path`, utiliza a biblioteca `json` para serializar os dados, aplicando indentação de quatro espaços e preservando caracteres não *[ASCII](https://en.wikipedia.org/wiki/ASCII)* (em inglês. American Standard Code for Information Interchange ou, em português, Código Padrão Americano para o Intercâmbio de Informação), e retorna `True` (em caso de sucesso) ou uma mensagem descritiva (caso ocorra algum erro durante a gravação).
+`save_json()` salva dados estruturados em formato JSON: recebe um dicionário ou uma lista, o caminho do arquivo e, opcionalmente, a codificação de caracteres utilizada. Antes de realizar a gravação, verifica se o caminho fornecido é uma instância de `Path`, utiliza a biblioteca `json` para serializar os dados, aplicando indentação de quatro espaços e preservando caracteres não [ASCII](https://en.wikipedia.org/wiki/ASCII) (*American Standard Code for Information Interchange*; em português, Código Padrão Americano para o Intercâmbio de Informação), e retorna `True` (em caso de sucesso) ou uma mensagem descritiva (caso ocorra algum erro durante a gravação).
 
 Já `read_json()` realiza a operação inversa, carregando dados armazenados em arquivos JSON. Recebe o caminho do arquivo e a codificação desejada, verifica se o caminho corresponde a uma instância de `Path` e utiliza `json.load()` para interpretar o conteúdo do arquivo. Os dados são retornados como um dicionário ou uma lista, conforme sua estrutura original, ou como *string* caso ocorram erros de leitura, problemas de codificação ou conteúdo JSON inválido.
 
-Finalmente, `save_csv()` exporta um *DataFrame* do Pandas para um arquivo no formato CSV. Tem como parâmetros o conjunto de dados, o caminho de destino e a codificação de caracteres, utilizando o método `to_csv()` para realizar a gravação — que não inclui o índice do *DataFrame* como uma coluna adicional no arquivo —, retornando `True` quando a operação é concluída com sucesso, ou uma mensagem erro.
+Finalmente, `save_csv()` exporta um *DataFrame* do Pandas para um arquivo no formato .csv. Tem como parâmetros o conjunto de dados, o caminho de destino e a codificação de caracteres, utilizando o método `to_csv()` para realizar a gravação — que não inclui o índice do *DataFrame* como uma coluna adicional no arquivo —, retornando `True` quando a operação é concluída com sucesso, ou uma mensagem erro.
 
 A principal vantagem de utilizar esstas funções é padronizar as operações de leitura e gravação de arquivos, centralizando tanto a execução dos procedimentos quanto o tratamento de possíveis erros. Dessa forma, evita-se a repetição de trechos de código em diferentes partes do projeto, tornando a sua implementação mais enxuta e consistente. Para além disso, a padronização dos retornos facilita a identificação de falhas e permite que outras funções utilizem esses métodos sem precisar de implementar individualmente mecanismos de validação e tratamento de exceções, o que contribui para a modularidade e manutenção do projeto.
 
@@ -1081,7 +1081,7 @@ with st.expander( # <- Painel expansível
 
 {% include figure.html filename="pt-or-streamlit-para-analise-exploratoria-de-dados-01.png" alt="Interface da aplicação com parâmetros de extração expandidos na barra lateral e com um texto informativo no centro da aplicação." caption="Figura 1. Interface da aplicação com parâmetros de extração expandidos." %}
 
-Como se pode perceber, estes componentes podem ser combinados e aninhados, permitindo construir estruturas mais elaboradas sem necessariamente recorrer a HTML ou CSS (Cascading Style Sheets; em português, Folhas de Estilo em Cascata). Esta flexibilidade permite adaptar a interface às necessidades de cada funcionalidade, mantendo uma estrutura relativamente simples e legível no código.
+Como se pode perceber, estes componentes podem ser combinados e aninhados, permitindo construir estruturas mais elaboradas sem necessariamente recorrer a HTML (*HyperText Markup Language*; em português Linguagem de Marcação de Hipertexto) ou CSS (*Cascading Style Sheets*; em português, Folhas de Estilo em Cascata). Esta flexibilidade permite adaptar a interface às necessidades de cada funcionalidade, mantendo uma estrutura relativamente simples e legível no código.
 
 Também importa referir que a escolha dos componentes não deve ser orientada apenas por questões estéticas, pois influencia a maneira como o usuário compreende as informações, identifica funcionalidades e navega pela aplicação. Sendo assim, é interessante pensar na disposição dos elementos considerando a sua relação lógica, a frequência de utilização e a importância para o objetivo geral do *software*. Vejamos um caso mais explícito cuja construção da interface se preocupou mais com a usabilidade do que a com estética do programa:
 
@@ -1214,7 +1214,7 @@ Em seguida, um segundo laço percorre as duas posições disponíveis em cada pa
 
 Desde que a coluna especificada em `subject_column` exista no *dataframe*, que a filtragem retorne pelo menos um registo e que os campos **siglaPartido**, **urlFoto** e **uri** contenham dados válidos, o *script* prossegue com a construção do *card* (em português, cartão) individual do deputado. Para isso, utiliza um *container* com bordas, altura fixa e alinhamento vertical, no qual são exibidos a fotografia, o nome, a sigla de partido político e um *link* para o registo na API da Câmara dos Deputados.
 
-Quando há dados de despesas, disponibilizamos uma secção expansível com um panorama financeiro do parlamentar. Nesta, a função `calculate_total_expenses()` retorna os indicadores financeiros para cada categoria de despesa e os resultados são percorridos dinamicamente por meio de outro laço, que cria *containers* individuais para cada categoria, apresenta a sua identificação e disponibiliza os indicadores em `st.metric`, organizados em duas colunas por linha. A formatação visual diferencia valores positivos e negativos por meio de cores (`f":green[variavel]"`, por exemplo), enquanto o saldo e o total absoluto recebem uma identificação cromática condicionada à presença de sinal negativo.
+Quando há dados de despesas, disponibilizamos uma secção expansível com um panorama financeiro do parlamentar. Nesta, a função `calculate_total_expenses()` retorna os indicadores financeiros para cada categoria de despesa e os resultados são percorridos dinamicamente por meio de outro laço, que cria *containers* individuais para cada categoria, apresenta a sua identificação e disponibiliza os indicadores em `st.metric`, organizados em duas colunas por linha. A formatação visual diferencia valores positivos e negativos por meio de cores (por exemplo, `f":green[variavel]"`), enquanto o saldo e o total absoluto recebem uma identificação cromática condicionada à presença de sinal negativo.
 
 Em outras palavras, a interface não depende de uma estrutura previamente definida para cada deputado ou categoria de despesa: os seus elementos são construídos em tempo de execução a partir dos dados disponíveis, permitindo que a quantidade de cartões, categorias e indicadores apresentados varie conforme os resultados da extração e as configurações selecionadas pelo usuário — e, como os gráficos do Streamlit permitem interação e redimensionamento, incluindo a aplicação de *zoom*, não há grandes problemas caso ocupem espaços relativamente pequenos na hierarquia do *layout*.
 
@@ -1276,7 +1276,7 @@ def render_main_section():
             render_data_visualization(df=st.session_state["data"])
 ```
 
-Ou seja, as funções de "renderização" permitem encapsular blocos de construção da interface em unidades reutilizáveis, contribuindo para a organização do projeto e para a separação de responsabilidades. Em vez de concentrar toda a lógica de construção da interface no `app.py`, podemos distribuir essas responsabilidades entre diferentes arquivos e importar apenas as funções necessárias. Perceba que seguimos fiéis à máxima que atravessa toda a nossa discussão: tornar o código mais organizado, facilitar a sua manutenção e reutilizar componentes da interface em diferentes partes da aplicação.
+Ou seja, as funções de 'renderização' permitem encapsular blocos de construção da interface em unidades reutilizáveis, contribuindo para a organização do projeto e para a separação de responsabilidades. Em vez de concentrar toda a lógica de construção da interface no `app.py`, podemos distribuir essas responsabilidades entre diferentes arquivos e importar apenas as funções necessárias. Perceba que seguimos fiéis à máxima que atravessa toda a nossa discussão: tornar o código mais organizado, facilitar a sua manutenção e reutilizar componentes da interface em diferentes partes da aplicação.
 
 ## Um panorama da aplicação de exemplo
 
@@ -1322,7 +1322,7 @@ Por fim, deixo aqui uma das recomendações mais úteis (e simples) para quem de
 
 ### Uso de inteligência artificial
 
-Durante o desenvolvimento da lição foi utilizada a ferramenta de inteligência artificial generativa [**ChatGPT**](https://chatgpt.com/) (GPT-6) para auxiliar na revisão e avaliação dos códigos apresentados, bem como na revisão textual do documento, incluindo correções ortográficas, gramaticais e de concordância.
+Durante o desenvolvimento da lição foi utilizada a ferramenta de inteligência artificial generativa [ChatGPT](https://chatgpt.com/) (GPT-6) para auxiliar na revisão e avaliação dos códigos apresentados, bem como na revisão textual do documento, incluindo correções ortográficas, gramaticais e de concordância.
 
 A ferramenta não teve contato direto com os dados dos deputados, nem acesso aos arquivos locais ou autonomia para executar tarefas — não tendo sido aplicada, portanto, de maneira agêntica. Por isso, o seu papel restringiu-se ao de ferramenta auxiliar. A seleção, revisão, validação e implementação dos códigos, assim como a elaboração e aprovação da versão final do texto, permanecem sob responsabilidade do autor, que reconhece e assume a responsabilidade pelas fragilidades e lacunas presentes em ambas as dimensões da lição.
 

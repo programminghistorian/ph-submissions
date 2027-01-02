@@ -24,7 +24,7 @@ review-ticket: https://github.com/programminghistorian/ph-submissions/issues/718
 difficulty: 1
 activity: analyzing
 topics: [distant-reading]
-abstract: Dans ce tutoriel, on apprendra à organiser et à analyser un ensemble de texte avec Voyant-Tools.
+abstract: Dans ce tutoriel, on apprendra à organiser et à analyser un ensemble de documents textuels avec Voyant-Tools.
 avatar_alt: Gafas con diferentes graduaciones de oftalmología
 mathjax: true
 doi: XX.XXXXX/phen0000
@@ -36,13 +36,13 @@ doi: XX.XXXXX/phen0000
 Voyant Tools est temporairement indisponible le temps que s'achève un transfert de serveur prévu. En attendant, deux services miroirs en ligne sont accessibles via le site web de Voyant Tools. Nous avons contacté le développeur afin d'obtenir des informations sur l'avancement du transfert et la date prévue de rétablissement du service principal. [Septembre 2026]
 </div>
 
-Ce tutoriel vous apprendra à organiser un ensemble de textes pour la recherche, les différentes étapes pour la création d'un corpus et les principales métriques de l'analyse quantitative de texte. À cette fin, vous  apprendrez à utiliser une plate-forme qui ne nécessite pas d'installation (juste une connexion Internet) : [Voyant Tools](https://voyant-tools.org/?lang=fr)[^1]. Ce tutoriel est conçu comme une première étape dans une série de plus en plus complexe de méthodes de linguistique de corpus. Cette méthode est l’une des possibilités d’analyse de corpus que vous pouvez trouver dans PH (en voir une autre, par exemple : [Analyse de corpus avec AntConc](https://programminghistorian.org/fr/lecons/analyse-corpus-antconc)).
+Ce tutoriel vous apprendra à organiser un ensemble de documents textuels pour la recherche, les différentes étapes pour la création d'un corpus et les principales métriques de l'analyse quantitative textuels. À cette fin, vous  apprendrez à utiliser une plate-forme qui ne nécessite pas d'installation (juste une connexion Internet) : [Voyant Tools](https://voyant-tools.org/?lang=fr)[^1]. Ce tutoriel est conçu comme une première étape dans une série de plus en plus complexe de méthodes de linguistique de corpus. Cette méthode est l’une des possibilités d’analyse de corpus que vous pouvez trouver dans PH (en voir une autre, par exemple : [Analyse de corpus avec AntConc](https://programminghistorian.org/fr/lecons/analyse-corpus-antconc)).
 
 ## Analyse du Corpus
 
-L'analyse de corpus est un type [d'analyse de contenu](https://shs.cairn.info/l-analyse-de-contenu--9782130627906) qui permet de faire des comparaisons à grande échelle sur un ensemble de textes ou de corpus.
+L'analyse de corpus est un type [d'analyse de contenu](https://shs.cairn.info/l-analyse-de-contenu--9782130627906) qui permet de faire des comparaisons à grande échelle sur un ensemble de documents textuels ou de corpus.
 
-Depuis le début de l'informatique, les linguistes informatiques et les spécialistes de [la récupération d'informations](https://guides.data.gouv.fr/guides/reutiliser-des-donnees/guide-traitement-et-analyse-de-donnees/recuperer-des-donnees) ont créé et utilisé des logiciels pour distinguer des modèles qu'on verrait mal à travers une lecture traditionnelle ou pour corroborer les hypothèses dont ils avaient l'intuition lors de la lecture de certains textes, mais qui nécessitaient un travail laborieux, coûteux et répétitif. Par exemple, afin de mettre en lumière les tendances d'utilisation et de déclin de certains termes à un moment donné, il était nécessaire d'embaucher des personnes qui examinaient manuellement un texte et annotaient le nombre de fois où apparaissait le terme recherché. Très vite, en examinant les capacités de « comptage » des ordinateurs, ces spécialistes se sont mis à écrire des programmes qui faciliteraient la tâche de créer des listes de fréquences ou des tables de correspondance (c.-à-d. des tables avec les contextes gauche et droit d'un terme). Le programme que vous apprendrez à utiliser dans ce tutoriel s'inscrit dans ce contexte.
+Depuis le début de l'informatique, les linguistes informatiques et les spécialistes de [la récupération d'informations](https://guides.data.gouv.fr/guides/reutiliser-des-donnees/guide-traitement-et-analyse-de-donnees/recuperer-des-donnees) ont créé et utilisé des logiciels pour distinguer des modèles qu'on verrait mal à travers une lecture traditionnelle ou pour corroborer les hypothèses dont ils avaient l'intuition lors de la lecture de certains documents, mais qui nécessitaient un travail laborieux, coûteux et répétitif. Par exemple, afin de mettre en lumière les tendances d'utilisation et de déclin de certains termes à un moment donné, il était nécessaire d'embaucher des personnes qui examinaient manuellement un document et annotaient le nombre de fois où apparaissait le terme recherché. Très vite, en examinant les capacités de « comptage » des ordinateurs, ces spécialistes se sont mis à écrire des programmes qui faciliteraient la tâche de créer des listes de fréquences ou des tables de correspondance (c.-à-d. des tables avec les contextes gauche et droit d'un terme). Le programme que vous apprendrez à utiliser dans ce tutoriel s'inscrit dans ce contexte.
 
 ## Ce que vous allez apprendre dans ce tutoriel
 
@@ -54,7 +54,7 @@ Comme cela a été dit dans cet autre [tutoriel](https://programminghistorian.or
 - Mettre en place un corpus en texte brut
 - Chargez votre corpus dans Voyant Tools
 - Comprendre et appliquer différentes techniques de segmentation de corpus
-- Identifiez les caractéristiques de base de votre jeu de texte :
+- Identifiez les caractéristiques de base de votre jeu de documents :
     - Extension des documents téléchargés
     - Densité lexicale (appelée densité de vocabulaire sur la plateforme)
     - Nombre de mots moyens par phrase
@@ -65,9 +65,9 @@ Comme cela a été dit dans cet autre [tutoriel](https://programminghistorian.or
 
 Alors que VoyantTools peut fonctionner avec de nombreux formats (HTML, XML, PDF, RTF et MS Word), dans ce tutoriel, nous allons utiliser du texte brut (.txt). Le texte brut présente des avantages fondamentaux : il n'a pas de mises en forme spécifiques, il ne nécessite pas de programme spécial ni de connaissances supplémentaires. Les étapes pour créer un corpus en texte brut sont :
 
-### 1. Rechercher des textes
+### 1. Rechercher des documents
 
-La première chose que vous devez faire est de rechercher les informations qui vous intéressent. Pour ce tutoriel en français, un corpus de 94 discours politiques sur l'esclavage prononcés entre 1998 et 2026 par des personnalités françaises a été préparé, textes qui ont été puisés sur le site gouvernemental français : https://www.vie-publique.fr/.  Ce corpus a été publié avec une licence Creative Commons CC BY 4.0 et vous pouvez l'utiliser tant que vous le citez  ainsi :
+La première chose que vous devez faire est de rechercher les informations qui vous intéressent. Pour ce tutoriel en français, un corpus de 94 discours politiques sur l'esclavage prononcés entre 1998 et 2026 par des personnalités françaises a été préparé, documents qui ont été puisés sur le site gouvernemental français : https://www.vie-publique.fr/.  Ce corpus a été publié avec une licence Creative Commons CC BY 4.0 et vous pouvez l'utiliser tant que vous le citez  ainsi :
 
  [Rudy Chaulet. « Corpus esclavage 1.0 ». Zenodo, 20 septembre 2026](https://zenodo.org/records/22864293)
 
@@ -81,7 +81,7 @@ Une fois l'information localisée, la deuxième étape consiste à copier le tex
 
 ### 3. Enregistrer le fichier
 
-Lorsque vous enregistrez le texte, vous devriez considérer trois choses essentielles :
+Lorsque vous enregistrez le fichier, vous devriez considérer trois choses essentielles :
 La première chose est de **sauvegarder vos textes en [UTF-8](https://fr.wikipedia.org/wiki/UTF-8)**, qui est un format d'encodage standard pour le français et d'autres langues.
 
 **Sous Windows :**
@@ -118,7 +118,7 @@ La troisième consiste **à intégrer** des **métadonnées contextuelles (par e
 
 ## Chargement du corpus
 
-Sur la page d'entrée de Voyant Tools, vous trouverez quatre options simples pour télécharger du texte[^2]. Les deux premières options se trouvent dans la zone blanche. Dans cette zone, vous pouvez coller directement un texte que vous avez copié quelque part ; ou, coller des adresses Web – séparées par des virgules – des endroits où se trouvent les textes que vous souhaitez analyser. Une troisième option consiste à cliquer sur « Ouvrir » et à sélectionner l’un des trois corpus que Voyant a préchargé (les pièces de Shakespeare, les romans de Jane Austen ou *Frankenstein* de Mary Shelley : tous trois en anglais).
+Sur la page d'entrée de Voyant Tools, vous trouverez quatre options simples pour télécharger du texte[^2]. Les deux premières options se trouvent dans la zone blanche. Dans cette zone, vous pouvez coller directement un texte que vous avez copié quelque part ; ou, coller des adresses Web – séparées par des virgules – des endroits où se trouvent les documents que vous souhaitez analyser. Une troisième option consiste à cliquer sur « Ouvrir » et à sélectionner l’un des trois corpus que Voyant a préchargé (les pièces de Shakespeare, les romans de Jane Austen ou *Frankenstein* de Mary Shelley : tous trois en anglais).
 
 Enfin, il y a l'option que nous allons utiliser dans ce tutoriel : vous pouvez télécharger directement les documents que vous avez sur votre ordinateur. Dans ce cas, nous chargerons le [corpus complet](https://github.com/programminghistorian/ph-submissions/tree/gh-pages/assets/analyse-voyant-tools/corpus-esclavage.zip) des discours sur l'esclavage.
 
@@ -136,7 +136,7 @@ Une fois que vous avez téléchargé tous les fichiers, vous voyez apparaître l
 {% include figure.html filename="fr-tr-analyse-voyant-tools-05.png" alt="Visual description of figure image" caption="Figure 5. Caption text to display" %}
 
 
-**Lecteur** : espace permettant d'examiner et lire les textes complets avec un graphique à barres indiquant la quantité de texte de chaque document.
+**Lecteur** : espace permettant d'examiner et lire les documents complets avec un graphique à barres indiquant la quantité de texte de chaque document.
 
 {% include figure.html filename="fr-tr-analyse-voyant-tools-06.png" alt="Visual description of figure image" caption="Figure 6. Caption text to display" %}
 
@@ -155,11 +155,11 @@ Une fois que vous avez téléchargé tous les fichiers, vous voyez apparaître l
 {% include figure.html filename="fr-tr-analyse-voyant-tools-09.png" alt="Visual description of figure image" caption="Figure 9. Caption text to display" %}
     
 
-### Résumé : caractéristiques de base de votre jeu de textes
+### Résumé : caractéristiques de base de votre jeu de documents
 
 L'une des fenêtres les plus riches d'informations dans Voyant est celle du résumé. Ici, nous avons une vue d’ensemble sur certaines statistiques de notre corpus, ce qui en fait un bon point de départ. Dans les sections suivantes, on explique les différentes mesures qui apparaissent dans cette fenêtre.
 
-#### Nombre de textes, de mots et de formes uniques
+#### Nombre de documents, de mots et de formes uniques
 
 La première phrase que nous lisons :	
 
@@ -171,21 +171,21 @@ La première phrase que nous lisons :
 
 **Activité 1 :**
 
-Si notre corpus était composé de deux textes, l’un contenant : « J’ai faim » et l'autre : « J'ai beaucoup dormi », quelles informations apparaîtraient sur la première ligne du résumé ? Complétez :
+Si notre corpus était composé de deux documents, l’un contenant : « J’ai faim » et l'autre : « J'ai beaucoup dormi », quelles informations apparaîtraient sur la première ligne du résumé ? Complétez :
 
-> Ce corpus a __ textes avec un total de mots de __ et __ formes uniques.
+> Ce corpus a __ documents avec un total de mots de __ et __ formes uniques.
 
 #### Taille du document
 
 La deuxième information que nous découvrons est la section « taille du document ». Les éléments suivants apparaissent :
 
-- **Les textes les plus longs** : `1998-04-28-Queyranne (4510); 2026-05-21_Macron (4235); 2015-05-10_b_Hollande (3295); 2001-05-10_Paul (3286); 2024-05-10_Attal (3180)`
-- **Les textes les plus courts** : `2002-06-10_BGirardin (96); 2005-05-22_BGirardin (105); 2002-05-27_BGirardin (131); 2017-11-23_Loiseau (146); 2017-11-21_a_Loiseau (249)`
+- **Les documents les plus longs** : `1998-04-28-Queyranne (4510); 2026-05-21_Macron (4235); 2015-05-10_b_Hollande (3295); 2001-05-10_Paul (3286); 2024-05-10_Attal (3180)`
+- **Les documents les plus courts** : `2002-06-10_BGirardin (96); 2005-05-22_BGirardin (105); 2002-05-27_BGirardin (131); 2017-11-23_Loiseau (146); 2017-11-21_a_Loiseau (249)`
 
 **Activité 2 :**
 
-1.  Que peut-on conclure à propos des textes les plus longs et les plus courts, compte tenu des métadonnées dans le nom du fichier (date : année, mois, jour, locuteur) ?
-2.  À quoi cela sert-il de connaître la longueur des textes ?
+1.  Que peut-on conclure à propos des documents les plus longs et les plus courts, compte tenu des métadonnées dans le nom du fichier (date : année, mois, jour, locuteur) ?
+2.  À quoi cela sert-il de connaître la longueur des documents ?
 
 #### Densité de vocabulaire
 
@@ -227,11 +227,11 @@ La façon dont Voyant calcule la longueur des phrases doit être considérée co
 
 1. Observez les statistiques des mots par phrase (mpp) : quel modèle ou quels modèles pouvez-vous discerner si vous examinez l’index « mpp » et les métadonnées de la date et de l'identité du locuteur contenues dans le nom du document ?
 
-2. Cliquez sur les noms de certains documents qui vous intéressent pour leur index « mpp ». Regardez la fenêtre « Lecteur » et lisez quelques lignes, la lecture du texte original ajoute-t-elle de nouvelles informations à votre lecture des données ? Dites pourquoi.
+2. Cliquez sur les noms de certains documents qui vous intéressent pour leur index « mpp ». Regardez la fenêtre « Lecteur » et lisez quelques lignes, la lecture du document original ajoute-t-elle de nouvelles informations à votre lecture des données ? Dites pourquoi.
 
 ### Cirrus et résumé : fréquences et filtres de mots vides
 
-Puisque vous avez maintenant une idée de certaines caractéristiques globales des documents, il est temps de vous pencher sur les caractéristiques des mots de votre corpus et l’un des points de départ les plus courants est de comprendre ce que signifie analyser un texte à partir de ses fréquences.
+Puisque vous avez maintenant une idée de certaines caractéristiques globales des documents, il est temps de vous pencher sur les caractéristiques des mots de votre corpus et l’un des points de départ les plus courants est de comprendre ce que signifie analyser un document à partir de ses fréquences.
 
 #### Fréquences sans filtre
 
@@ -291,7 +291,7 @@ Alors que, si dans l'onglet **mots vides** des options on choisit : **aucune**, 
 
 ### Termes
 
-Alors que les fréquences peuvent nous communiquer une information à propos de nos textes, il existe de nombreuses variables qui peuvent rendre ces nombres insignifiants. Les sections suivantes expliqueront différentes statistiques qui peuvent être obtenues dans l’onglet « Termes » qui se trouve à droite du bouton « Cirrus » dans la présentation par défaut de Voyant.
+Alors que les fréquences peuvent nous communiquer une information à propos de nos documents, il existe de nombreuses variables qui peuvent rendre ces nombres insignifiants. Les sections suivantes expliqueront différentes statistiques qui peuvent être obtenues dans l’onglet « Termes » qui se trouve à droite du bouton « Cirrus » dans la présentation par défaut de Voyant.
 
 #### Fréquence normalisée
 
@@ -311,7 +311,7 @@ Voyons comment cela fonctionne dans Voyant Tools :
 
 {% include figure.html filename="fr-tr-analyse-voyant-tools-12.png" alt="Visual description of figure image" caption="Figure 12. Caption text to display" %}
 
-3\. Si vous triez les colonnes par ordre décroissant comme vous le feriez dans un tableur, vous remarquerez que l’ordre de la fréquence brute (« Total ») et la fréquence relative (« Proportion ») l’ordre est le même. Alors, à quoi cette mesure nous sert-elle ? À comparer différents corpus. Un corpus est un ensemble de textes avec quelque chose en commun. Dans ce cas, Voyant interprète tous les discours comme un seul corpus. Si nous voulions que chaque locuteur, par exemple soit un corpus différent, nous devrions enregistrer notre texte dans un tableau, en HTML ou XML, où les métadonnées étaient exprimées en colonnes (dans le cas de la table) ou en tags (dans le cas de HTML ou XML)[^6].
+3\. Si vous triez les colonnes par ordre décroissant comme vous le feriez dans un tableur, vous remarquerez que l’ordre de la fréquence brute (« Total ») et la fréquence relative (« Proportion ») l’ordre est le même. Alors, à quoi cette mesure nous sert-elle ? À comparer différents corpus. Un corpus est un ensemble de documents avec quelque chose en commun. Dans ce cas, Voyant interprète tous les discours comme un seul corpus. Si nous voulions que chaque locuteur, par exemple soit un corpus différent, nous devrions enregistrer notre texte dans un tableau, en HTML ou XML, où les métadonnées étaient exprimées en colonnes (dans le cas de la table) ou en tags (dans le cas de HTML ou XML)[^6].
 
 #### Asymétrie statistique
 
@@ -325,7 +325,7 @@ Pour obtenir cette mesure dans Voyant, nous devons répéter les étapes que nou
 
 #### Mots distinctifs
 
-Comme vous pouvez déjà le soupçonner, l’information la plus intéressante n’est généralement pas trouvée dans les mots les plus fréquents, car ceux-ci ont tendance à être aussi les plus évidents. Dans le domaine de la recherche d'informations, d'autres mesures ont été inventées qui permettent de localiser des termes qui font qu'un document se distingue d'un autre. L'une des mesures les plus couramment utilisées est appelée tf-idf (de l'anglais : *frequency – inverse document frequency*). Cette mesure cherche à exprimer numériquement à quel point un document est pertinent dans une certaine collection ; c’est-à-dire, dans un corpus de textes sur les « pommes » le mot pommes peut apparaître plusieurs fois, mais il ne nous dit rien de nouveau sur le corpus. Ainsi, nous ne voulons pas connaître la fréquence brute des mots (*term frequency*, *tf*, fréquence des termes) mais la peser pour savoir si elle est unique ou commune dans le corpus donné (*inverse document frequency*, *idf*, fréquence inverse du document).
+Comme vous pouvez déjà le soupçonner, l’information la plus intéressante n’est généralement pas trouvée dans les mots les plus fréquents, car ceux-ci ont tendance à être aussi les plus évidents. Dans le domaine de la recherche d'informations, d'autres mesures ont été inventées qui permettent de localiser des termes qui font qu'un document se distingue d'un autre. L'une des mesures les plus couramment utilisées est appelée tf-idf (de l'anglais : *frequency – inverse document frequency*). Cette mesure cherche à exprimer numériquement à quel point un document est pertinent dans une certaine collection ; c’est-à-dire, dans un corpus de documents sur les « pommes » le mot pommes peut apparaître plusieurs fois, mais il ne nous dit rien de nouveau sur le corpus. Ainsi, nous ne voulons pas connaître la fréquence brute des mots (*term frequency*, *tf*, fréquence des termes) mais la peser pour savoir si elle est unique ou commune dans le corpus donné (*inverse document frequency*, *idf*, fréquence inverse du document).
 
 Dans Voyant, le *tf-idf* est calculé comme suit :
 
@@ -410,11 +410,11 @@ Ce corpus contient 2 documents avec un total de 6 mots et 4 formes verbales uniq
 
 **Activité 2 :**
 
-À quoi cela sert-il de connaître la longueur des textes ?
+À quoi cela sert-il de connaître la longueur des documents ?
 
-1. On peut observer que parmi les textes les plus longs, deux appartiennent à la première période du corpus (1998-2001) et deux à la période la plus récente (2024-2026) ; deux ont été prononcés par des présidents de la république, un par un premier ministre et deux par des secrétaires d'État à l'Outre-mer, tous sont des hommes, alors que les textes les plus courts ont été prononcés par deux femmes (notons que 43,6% des textes ont été dits par des femmes (41) et 56,4% par des hommes (53).
+1. On peut observer que parmi les documents les plus longs, deux appartiennent à la première période du corpus (1998-2001) et deux à la période la plus récente (2024-2026) ; deux ont été prononcés par des présidents de la république, un par un premier ministre et deux par des secrétaires d'État à l'Outre-mer, tous sont des hommes, alors que les document les plus courts ont été prononcés par deux femmes (notons que 43,6% des documents ont été dits par des femmes (41) et 56,4% par des hommes (53).
 
-2. Connaître l’étendue de nos textes nous permet de comprendre l’homogénéité ou la disparité de notre corpus, ainsi que de comprendre certaines tendances (périodes pendant lesquelles les discours tendent à être plus ou moins long, le rapport entre la fonction politique du locuteur et la longueur de son discours, etc.) y compris des clivages politiques, de genre, questions qu'il conviendra d'approfondir. On pourra aussi remarquer, grâce aux métadonnées, que de nombreux textes sont prononcés au mois de mai, qui est, en France, celui des commémorations : 10 mai, Journée nationale des mémoires de la traite, de l'esclavage et de leur abolition, et 23 mai, Journée nationale en hommage aux victimes de l'esclavage colonial.
+2. Connaître l’étendue de nos ddocuments nous permet de comprendre l’homogénéité ou la disparité de notre corpus, ainsi que de comprendre certaines tendances (périodes pendant lesquelles les discours tendent à être plus ou moins long, le rapport entre la fonction politique du locuteur et la longueur de son discours, etc.) y compris des clivages politiques, de genre, questions qu'il conviendra d'approfondir. On pourra aussi remarquer, grâce aux métadonnées, que de nombreux documents sont des discours prononcés au mois de mai, qui est, en France, celui des commémorations : 10 mai, Journée nationale des mémoires de la traite, de l'esclavage et de leur abolition, et 23 mai, Journée nationale en hommage aux victimes de l'esclavage colonial.
 
 **Activité 3 :**
 
